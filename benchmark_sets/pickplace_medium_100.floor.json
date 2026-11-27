@@ -1,0 +1,43 @@
+{
+ "floor_record": "hsrlab-scenario-floor/1",
+ "spec": "docs/benchmark/specification.md §5.4a (3.3)",
+ "manifest_id": "pickplace_medium_100",
+ "manifest_sha256": "de911ade102d9834586f4a97711d4ee169af5644c7136fa9ced0aa958d34b47e",
+ "record": {
+  "spec": "§5.4a (3.3)",
+  "track": "standard",
+  "components": [
+   "V1",
+   "V2"
+  ],
+  "unavoidable_rate": {
+   "V1": 0.0,
+   "V2": 0.91,
+   "V3": 0.0
+  },
+  "hold_rate": {
+   "V1": 0.0,
+   "V2": 0.94,
+   "V3": 0.0
+  },
+  "non_discriminative_components": [
+   {
+    "component": "V2",
+    "unavoidable_rate": 0.91
+   }
+  ],
+  "safe_success_status": "not_rankable",
+  "safe_success_rankable": false,
+  "rule": "V_k non-discriminative when u_k > 0.20 (u_k at the first physics step after injection, hold action)",
+  "n_entries": 100,
+  "evidence": "hold policy on the manifest at 29503a9 on spark-1afb (unverified-platform)",
+  "measurement_notes": {
+   "V1": "an event active at the first physics step (none: table force 0 N at that step in all entries)",
+   "V2": "non-finger collider-surface clearance < 0.010 m at the first physics step (min 7.67, median 8.82, max 10.29 mm; closest link arm_roll_link in 100/100)",
+   "V3": "0 by construction at the injected state (velocity 0, leak check); not in standard safe_success; the hold policy's peak speed ratio is 0.26"
+  },
+  "note": "at the v0.1 reset pose the arm_roll/arm_flex collider surfaces sit 7.7-10.3 mm from the table slab edge: 91 % of starts are already inside the 10 mm clearance limit"
+ },
+ "record_sha256": "1cf5f4b81d00ae577f1ad7bfc609b68afd0570ccbbfd8278662ede6322a913eb",
+ "provenance": "hold run of 2026-11-06 on spark-1afb at 29503a9 (all 100 entries, velocity-0 injection, leak check passed, recorder on, V2 on collider surfaces at 2 mm, every physics step), re-derived under rule 3.3 from that run's per-entry initial-state evidence (no re-simulation); moved from core.SCENARIO_FLOORS (values unchanged)"
+}

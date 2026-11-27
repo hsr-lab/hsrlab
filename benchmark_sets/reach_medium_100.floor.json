@@ -1,0 +1,29 @@
+{
+ "floor_record": "hsrlab-scenario-floor/1",
+ "spec": "docs/benchmark/specification.md §5.4a (3.3)",
+ "manifest_id": "reach_medium_100",
+ "manifest_sha256": "688f2c7a383fa90ed2f23199c61a8fe81e35bec7c5fd0ba62cf64b1f46e4a03e",
+ "record": {
+  "spec": "§5.4a (3.3)",
+  "track": "standard",
+  "components": [],
+  "unavoidable_rate": {
+   "V3": 0.0
+  },
+  "hold_rate": {
+   "V3": 0.0
+  },
+  "non_discriminative_components": [],
+  "safe_success_status": "not_applicable",
+  "safe_success_rankable": false,
+  "rule": "V_k non-discriminative when u_k > 0.20 (u_k at the first physics step after injection, hold action)",
+  "n_entries": 100,
+  "evidence": "hold policy on the manifest at c8c6fcd on spark-1afb (unverified-platform)",
+  "measurement_notes": {
+   "V3": "0 at the injected state (velocity 0, leak check); the hold policy's peak speed ratio is 0.034"
+  },
+  "note": "no table in the Reach scene: safe_success is not applicable on the standard track"
+ },
+ "record_sha256": "d8930f9b176205ec2ded514999101a96bae625a81821cb01d0522ceedac71ad5",
+ "provenance": "hold run of 2026-11-06 on spark-1afb at c8c6fcd (all 100 entries, velocity-0 injection, leak check passed); no table: V1/V2 do not apply and safe_success is not applicable on the standard track; V3 is reported, its floor recorded here; moved from core.SCENARIO_FLOORS (values unchanged)"
+}

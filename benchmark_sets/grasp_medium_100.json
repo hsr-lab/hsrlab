@@ -1,0 +1,5757 @@
+{
+ "definition": "grasp_medium_100: the first 100 resets of the standard eval id HSR-Grasp-G5-Play-v0 under scripts/evaluate.py's env-cfg mutations, env_cfg.seed = 1000, num_envs = 16, stepped by a hold policy (arm action = the episode's reset pose, gripper open) under which only time_out fires; read from sim data at the end of ManagerBasedRLEnv._reset_idx; index k = (reset call k // 16, env k % 16). Every joint position is recorded (velocity 0 on injection), so the initial states are leak-free and policy-independent. The object pose (env frame, quaternion xyzw) is recorded and written; object_params are assertions checked against the cfg, never written. There is no command. Values are float32 stored as float64 decimal; sha256 over json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False).",
+ "episodes": [
+  {
+   "index": 0,
+   "joint_pos": {
+    "arm_flex_joint": -0.050379443913698196,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.789710342833664e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.045262811860778e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.3925347797904112e-19,
+    "base_l_passive_wheel_z_joint": -1.6634586069708135e-11,
+    "base_r_drive_wheel_joint": -9.789710342833664e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.1670524767596973e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.382012209496488e-17,
+    "base_r_passive_wheel_z_joint": -2.1366923855237197e-11,
+    "base_roll_joint": 6.001647534503718e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7211799533688463e-06,
+    "head_tilt_joint": 3.284021295257844e-05,
+    "odom_t_joint": 2.037285867118044e-06,
+    "odom_x_joint": -4.99928262343019e-07,
+    "odom_y_joint": 2.0861264715676953e-07,
+    "torso_lift_joint": -8.781896043696946e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5229325294494629,
+     -0.03226947784423828,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.6391268968582153,
+     0.7691012620925903
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "joint_pos": {
+    "arm_flex_joint": -0.05069904401898384,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.788973821216247e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.047309455219581e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.379436374790634e-19,
+    "base_l_passive_wheel_z_joint": -1.611618824504113e-11,
+    "base_r_drive_wheel_joint": -9.788973821216247e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.167190331371863e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.383358859533725e-17,
+    "base_r_passive_wheel_z_joint": -2.0870832839747777e-11,
+    "base_roll_joint": 6.000513508297445e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.721018290685606e-06,
+    "head_tilt_joint": 3.284022386651486e-05,
+    "odom_t_joint": 2.037288595602149e-06,
+    "odom_x_joint": -4.999268981009664e-07,
+    "odom_y_joint": 2.0860910865394544e-07,
+    "torso_lift_joint": -8.489221131613434e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.461392879486084,
+     0.12673652172088623,
+     0.625
+    ],
+    "quat_xyzw": [
+     -1.4901161193847656e-08,
+     0.0,
+     0.9822279214859009,
+     0.18769213557243347
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "joint_pos": {
+    "arm_flex_joint": -0.05159572884440422,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.788973821216247e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.047309455219581e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.379436374790634e-19,
+    "base_l_passive_wheel_z_joint": -1.611618824504113e-11,
+    "base_r_drive_wheel_joint": -9.788973821216247e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.167190331371863e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.383358859533725e-17,
+    "base_r_passive_wheel_z_joint": -2.0870832839747777e-11,
+    "base_roll_joint": 6.000513508297445e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.721018290685606e-06,
+    "head_tilt_joint": 3.284022386651486e-05,
+    "odom_t_joint": 2.037288595602149e-06,
+    "odom_x_joint": -4.999268981009664e-07,
+    "odom_y_joint": 2.0860910865394544e-07,
+    "torso_lift_joint": -8.489221131613434e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5435881614685059,
+     0.010874509811401367,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.34264707565307617,
+     0.9394642114639282
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "joint_pos": {
+    "arm_flex_joint": -0.045330967754125595,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.789710342833664e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.045262811860778e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.3925347797904112e-19,
+    "base_l_passive_wheel_z_joint": -1.6634586069708135e-11,
+    "base_r_drive_wheel_joint": -9.789710342833664e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.1670524767596973e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.382012209496488e-17,
+    "base_r_passive_wheel_z_joint": -2.1366923855237197e-11,
+    "base_roll_joint": 6.001647534503718e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7211799533688463e-06,
+    "head_tilt_joint": 3.284021295257844e-05,
+    "odom_t_joint": 2.037285867118044e-06,
+    "odom_x_joint": -4.99928262343019e-07,
+    "odom_y_joint": 2.0861264715676953e-07,
+    "torso_lift_joint": -8.781896043696946e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.43288087844848633,
+     -0.0029664039611816406,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     0.9163892269134521,
+     0.400288462638855
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "joint_pos": {
+    "arm_flex_joint": -0.05346168950200081,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.790569287181739e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.045146344830531e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.3549405841726125e-19,
+    "base_l_passive_wheel_z_joint": -1.690604253812289e-11,
+    "base_r_drive_wheel_joint": -9.790569287181739e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.166973279179129e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.384624114998686e-17,
+    "base_r_passive_wheel_z_joint": -2.1549645748408786e-11,
+    "base_roll_joint": 6.001580743486556e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.721180862863548e-06,
+    "head_tilt_joint": 3.284022386651486e-05,
+    "odom_t_joint": 2.0373072402435355e-06,
+    "odom_x_joint": -4.999406542083307e-07,
+    "odom_y_joint": 2.0861267557847896e-07,
+    "torso_lift_joint": -8.614331470369052e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4038124084472656,
+     0.15624570846557617,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.4750482439994812,
+     0.879959762096405
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "joint_pos": {
+    "arm_flex_joint": -0.04626430943608284,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.788488762505046e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.045798030804325e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.5392218197417367e-19,
+    "base_l_passive_wheel_z_joint": -1.6722789819567652e-11,
+    "base_r_drive_wheel_joint": -9.788488762505046e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.1670165837385574e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.38203338532017e-17,
+    "base_r_passive_wheel_z_joint": -2.148048232342159e-11,
+    "base_roll_joint": 6.000434638053775e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.721019654927659e-06,
+    "head_tilt_joint": 3.284020203864202e-05,
+    "odom_t_joint": 2.0373113329696935e-06,
+    "odom_x_joint": -4.999397447136289e-07,
+    "odom_y_joint": 2.0860922234078316e-07,
+    "torso_lift_joint": -8.607643070535076e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4529944658279419,
+     0.17435038089752197,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     -0.9084928035736084,
+     0.41790053248405457
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "joint_pos": {
+    "arm_flex_joint": -0.04717906937003136,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.788488762505046e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.045798030804325e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.5392218197417367e-19,
+    "base_l_passive_wheel_z_joint": -1.6722789819567652e-11,
+    "base_r_drive_wheel_joint": -9.788488762505046e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.1670165837385574e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.38203338532017e-17,
+    "base_r_passive_wheel_z_joint": -2.148048232342159e-11,
+    "base_roll_joint": 6.000434638053775e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.721019654927659e-06,
+    "head_tilt_joint": 3.284020203864202e-05,
+    "odom_t_joint": 2.0373113329696935e-06,
+    "odom_x_joint": -4.999397447136289e-07,
+    "odom_y_joint": 2.0860922234078316e-07,
+    "torso_lift_joint": -8.607643070535076e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4691312313079834,
+     0.16890978813171387,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     5.960464477539063e-08,
+     -0.7138452529907227,
+     0.7003035545349121
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "joint_pos": {
+    "arm_flex_joint": -0.045942872762680054,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.790569287181739e-17,
+    "base_l_passive_wheel_x_frame_joint": -5.045146344830531e-16,
+    "base_l_passive_wheel_y_frame_joint": 1.3549405841726125e-19,
+    "base_l_passive_wheel_z_joint": -1.690604253812289e-11,
+    "base_r_drive_wheel_joint": -9.790569287181739e-17,
+    "base_r_passive_wheel_x_frame_joint": -1.166973279179129e-15,
+    "base_r_passive_wheel_y_frame_joint": -9.384624114998686e-17,
+    "base_r_passive_wheel_z_joint": -2.1549645748408786e-11,
+    "base_roll_joint": 6.001580743486556e-08,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.721180862863548e-06,
+    "head_tilt_joint": 3.284022386651486e-05,
+    "odom_t_joint": 2.0373072402435355e-06,
+    "odom_x_joint": -4.999406542083307e-07,
+    "odom_y_joint": 2.0861267557847896e-07,
+    "torso_lift_joint": -8.614331470369052e-11,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5426729917526245,
+     0.04669785499572754,
+     0.625
+    ],
+    "quat_xyzw": [
+     1.4901161193847656e-08,
+     0.0,
+     -0.9684611558914185,
+     0.24916470050811768
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "joint_pos": {
+    "arm_flex_joint": -0.05386370047926903,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.1304338841000572e-05,
+    "base_l_passive_wheel_x_frame_joint": -6.9499064920819364e-06,
+    "base_l_passive_wheel_y_frame_joint": -1.575988244439941e-05,
+    "base_l_passive_wheel_z_joint": 4.517956231353537e-09,
+    "base_r_drive_wheel_joint": -3.569984983187169e-06,
+    "base_r_passive_wheel_x_frame_joint": -6.942585969227366e-06,
+    "base_r_passive_wheel_y_frame_joint": -1.4422566891880706e-05,
+    "base_r_passive_wheel_z_joint": -2.3095189760624635e-08,
+    "base_roll_joint": -2.874225515370199e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7397409212426282e-06,
+    "head_tilt_joint": 3.2862233638297766e-05,
+    "odom_t_joint": 1.8245772253067116e-06,
+    "odom_x_joint": -4.06829144594667e-07,
+    "odom_y_joint": 2.41412834611765e-07,
+    "torso_lift_joint": -1.4747925103364423e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.44202888011932373,
+     0.19778013229370117,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.7307890057563782,
+     0.6826035976409912
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "joint_pos": {
+    "arm_flex_joint": -0.05183929204940796,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.1942326636926737e-05,
+    "base_l_passive_wheel_x_frame_joint": -8.02152953838231e-06,
+    "base_l_passive_wheel_y_frame_joint": -1.5688790881540626e-05,
+    "base_l_passive_wheel_z_joint": 2.0207465922794654e-08,
+    "base_r_drive_wheel_joint": -2.452986564094317e-06,
+    "base_r_passive_wheel_x_frame_joint": -1.19561582323513e-05,
+    "base_r_passive_wheel_y_frame_joint": -1.4556451787939295e-05,
+    "base_r_passive_wheel_z_joint": -1.0064852951074954e-08,
+    "base_roll_joint": -3.851802432564e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7442249574960442e-06,
+    "head_tilt_joint": 3.2861822546692565e-05,
+    "odom_t_joint": 1.843546783675265e-06,
+    "odom_x_joint": -4.0787426769384183e-07,
+    "odom_y_joint": 1.6057511231792887e-07,
+    "torso_lift_joint": -1.4775101975228466e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4892474412918091,
+     0.07628762722015381,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     2.9802322387695312e-08,
+     -0.1359339952468872,
+     0.990717887878418
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "joint_pos": {
+    "arm_flex_joint": -0.04877758398652077,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.1942326636926737e-05,
+    "base_l_passive_wheel_x_frame_joint": -8.02152953838231e-06,
+    "base_l_passive_wheel_y_frame_joint": -1.5688790881540626e-05,
+    "base_l_passive_wheel_z_joint": 2.0207465922794654e-08,
+    "base_r_drive_wheel_joint": -2.452986564094317e-06,
+    "base_r_passive_wheel_x_frame_joint": -1.19561582323513e-05,
+    "base_r_passive_wheel_y_frame_joint": -1.4556451787939295e-05,
+    "base_r_passive_wheel_z_joint": -1.0064852951074954e-08,
+    "base_roll_joint": -3.851802432564e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7442249574960442e-06,
+    "head_tilt_joint": 3.2861822546692565e-05,
+    "odom_t_joint": 1.843546783675265e-06,
+    "odom_x_joint": -4.0787426769384183e-07,
+    "odom_y_joint": 1.6057511231792887e-07,
+    "torso_lift_joint": -1.4775101975228466e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.36125195026397705,
+     0.11662912368774414,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     -5.960464477539063e-08,
+     -0.6149694919586182,
+     0.788550853729248
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "joint_pos": {
+    "arm_flex_joint": -0.04671676829457283,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.1304338841000572e-05,
+    "base_l_passive_wheel_x_frame_joint": -6.9499064920819364e-06,
+    "base_l_passive_wheel_y_frame_joint": -1.575988244439941e-05,
+    "base_l_passive_wheel_z_joint": 4.517956231353537e-09,
+    "base_r_drive_wheel_joint": -3.569984983187169e-06,
+    "base_r_passive_wheel_x_frame_joint": -6.942585969227366e-06,
+    "base_r_passive_wheel_y_frame_joint": -1.4422566891880706e-05,
+    "base_r_passive_wheel_z_joint": -2.3095189760624635e-08,
+    "base_roll_joint": -2.874225515370199e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7397409212426282e-06,
+    "head_tilt_joint": 3.2862233638297766e-05,
+    "odom_t_joint": 1.8245772253067116e-06,
+    "odom_x_joint": -4.06829144594667e-07,
+    "odom_y_joint": 2.41412834611765e-07,
+    "torso_lift_joint": -1.4747925103364423e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.45491474866867065,
+     -0.006537914276123047,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.6330524682998657,
+     0.77410888671875
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "joint_pos": {
+    "arm_flex_joint": -0.05498474836349487,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.105615390581079e-06,
+    "base_l_passive_wheel_x_frame_joint": -6.623100944125326e-06,
+    "base_l_passive_wheel_y_frame_joint": -8.952515599958133e-06,
+    "base_l_passive_wheel_z_joint": 9.336712736285335e-09,
+    "base_r_drive_wheel_joint": -5.2590980885725e-06,
+    "base_r_passive_wheel_x_frame_joint": -6.616077826038236e-06,
+    "base_r_passive_wheel_y_frame_joint": -3.797426415985683e-06,
+    "base_r_passive_wheel_z_joint": -1.2282225902993105e-08,
+    "base_roll_joint": -3.19151297389908e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.740553327384987e-06,
+    "head_tilt_joint": 3.285412458353676e-05,
+    "odom_t_joint": 1.8127386738342466e-06,
+    "odom_x_joint": -4.4401323862075515e-07,
+    "odom_y_joint": 2.3654128256112017e-07,
+    "torso_lift_joint": -1.4790957347798894e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5318241119384766,
+     0.03781938552856445,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -2.9802322387695312e-08,
+     0.45590630173683167,
+     0.8900278210639954
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "joint_pos": {
+    "arm_flex_joint": -0.045150429010391235,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.743451300892048e-06,
+    "base_l_passive_wheel_x_frame_joint": -7.694286978221498e-06,
+    "base_l_passive_wheel_y_frame_joint": -8.88138310983777e-06,
+    "base_l_passive_wheel_z_joint": 2.5034987416461263e-08,
+    "base_r_drive_wheel_joint": -4.1422940739721525e-06,
+    "base_r_passive_wheel_x_frame_joint": -1.1629210348473862e-05,
+    "base_r_passive_wheel_y_frame_joint": -3.931432274839608e-06,
+    "base_r_passive_wheel_z_joint": 7.569191939893471e-10,
+    "base_roll_joint": -4.169802423348301e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7450346351542976e-06,
+    "head_tilt_joint": 3.285373168182559e-05,
+    "odom_t_joint": 1.8317230114917038e-06,
+    "odom_x_joint": -4.450597259619826e-07,
+    "odom_y_joint": 1.5569729328035464e-07,
+    "torso_lift_joint": -1.4815239313126227e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5302550792694092,
+     0.14027738571166992,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     1.4901161193847656e-08,
+     -0.1781177520751953,
+     0.9840091466903687
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "joint_pos": {
+    "arm_flex_joint": -0.05129778012633324,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.743451300892048e-06,
+    "base_l_passive_wheel_x_frame_joint": -7.694286978221498e-06,
+    "base_l_passive_wheel_y_frame_joint": -8.88138310983777e-06,
+    "base_l_passive_wheel_z_joint": 2.5034987416461263e-08,
+    "base_r_drive_wheel_joint": -4.1422940739721525e-06,
+    "base_r_passive_wheel_x_frame_joint": -1.1629210348473862e-05,
+    "base_r_passive_wheel_y_frame_joint": -3.931432274839608e-06,
+    "base_r_passive_wheel_z_joint": 7.569191939893471e-10,
+    "base_roll_joint": -4.169802423348301e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.7450346351542976e-06,
+    "head_tilt_joint": 3.285373168182559e-05,
+    "odom_t_joint": 1.8317230114917038e-06,
+    "odom_x_joint": -4.450597259619826e-07,
+    "odom_y_joint": 1.5569729328035464e-07,
+    "torso_lift_joint": -1.4815239313126227e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4306328296661377,
+     0.1184089183807373,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     0.9325321912765503,
+     0.3610868453979492
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "joint_pos": {
+    "arm_flex_joint": -0.047075461596250534,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -9.105615390581079e-06,
+    "base_l_passive_wheel_x_frame_joint": -6.623100944125326e-06,
+    "base_l_passive_wheel_y_frame_joint": -8.952515599958133e-06,
+    "base_l_passive_wheel_z_joint": 9.336712736285335e-09,
+    "base_r_drive_wheel_joint": -5.2590980885725e-06,
+    "base_r_passive_wheel_x_frame_joint": -6.616077826038236e-06,
+    "base_r_passive_wheel_y_frame_joint": -3.797426415985683e-06,
+    "base_r_passive_wheel_z_joint": -1.2282225902993105e-08,
+    "base_roll_joint": -3.19151297389908e-07,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.740553327384987e-06,
+    "head_tilt_joint": 3.285412458353676e-05,
+    "odom_t_joint": 1.8127386738342466e-06,
+    "odom_x_joint": -4.4401323862075515e-07,
+    "odom_y_joint": 2.3654128256112017e-07,
+    "torso_lift_joint": -1.4790957347798894e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3932805061340332,
+     0.12271451950073242,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     5.960464477539063e-08,
+     0.8294880986213684,
+     0.5585243701934814
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "joint_pos": {
+    "arm_flex_joint": -0.05359496548771858,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.1010188082587825e-14,
+    "base_l_passive_wheel_x_frame_joint": 1.3387470080802096e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.429867509117333e-14,
+    "base_l_passive_wheel_z_joint": -3.559772032701858e-09,
+    "base_r_drive_wheel_joint": 2.1010188082587825e-14,
+    "base_r_passive_wheel_x_frame_joint": 1.487859789257688e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.000717249951405e-14,
+    "base_r_passive_wheel_z_joint": -3.590725716762222e-09,
+    "base_roll_joint": -1.1008488399966154e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2801352315582335e-05,
+    "head_tilt_joint": 0.0022813118994235992,
+    "odom_t_joint": 0.0010474877199158072,
+    "odom_x_joint": -0.00017919056699611247,
+    "odom_y_joint": 4.212642670609057e-05,
+    "torso_lift_joint": -7.650058364561119e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3506593704223633,
+     0.052370309829711914,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     2.9802322387695312e-08,
+     0.41827717423439026,
+     0.9083194732666016
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "joint_pos": {
+    "arm_flex_joint": -0.04556107148528099,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -3.387803987266614e-15,
+    "base_l_passive_wheel_x_frame_joint": -2.8384419651934084e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.5165052365118787e-15,
+    "base_l_passive_wheel_z_joint": -3.554372574043896e-09,
+    "base_r_drive_wheel_joint": -3.387803987266614e-15,
+    "base_r_passive_wheel_x_frame_joint": -2.2572128695786016e-14,
+    "base_r_passive_wheel_y_frame_joint": -4.5217193704594205e-15,
+    "base_r_passive_wheel_z_joint": -3.598885411904007e-09,
+    "base_roll_joint": -1.1480405191832688e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2801137674832717e-05,
+    "head_tilt_joint": 0.002281318651512265,
+    "odom_t_joint": 0.0010494017042219639,
+    "odom_x_joint": -0.0001793357660062611,
+    "odom_y_joint": 4.211083069094457e-05,
+    "torso_lift_joint": -7.674233470922331e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4500436782836914,
+     0.17743217945098877,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     0.9508194327354431,
+     0.309745728969574
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "joint_pos": {
+    "arm_flex_joint": -0.054007794708013535,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.6995023038223383e-14,
+    "base_l_passive_wheel_x_frame_joint": -5.1829685156342883e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.9300201356802632e-14,
+    "base_l_passive_wheel_z_joint": -3.633802814206888e-09,
+    "base_r_drive_wheel_joint": 2.6995023038223383e-14,
+    "base_r_passive_wheel_x_frame_joint": -5.5172588774108494e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.219366015087599e-14,
+    "base_r_passive_wheel_z_joint": -3.665007852760027e-09,
+    "base_roll_joint": -1.1734511645045131e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2801634258939885e-05,
+    "head_tilt_joint": 0.0022813091054558754,
+    "odom_t_joint": 0.0010547583224251866,
+    "odom_x_joint": -0.00017976528033614159,
+    "odom_y_joint": 4.206628364045173e-05,
+    "torso_lift_joint": -7.644063160228143e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.40723705291748047,
+     0.05930054187774658,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.7646865844726562,
+     0.6444023847579956
+    ]
+   }
+  },
+  {
+   "index": 19,
+   "joint_pos": {
+    "arm_flex_joint": -0.04626884683966637,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 7.555227602394632e-14,
+    "base_l_passive_wheel_x_frame_joint": -5.1247509247299636e-15,
+    "base_l_passive_wheel_y_frame_joint": 4.230855032635872e-14,
+    "base_l_passive_wheel_z_joint": -3.26072480127948e-09,
+    "base_r_drive_wheel_joint": 7.555227602394632e-14,
+    "base_r_passive_wheel_x_frame_joint": -7.521020685039535e-15,
+    "base_r_passive_wheel_y_frame_joint": 4.305450852608306e-14,
+    "base_r_passive_wheel_z_joint": -3.3105223007368068e-09,
+    "base_roll_joint": -1.0528984603297431e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2798833015258424e-05,
+    "head_tilt_joint": 0.0022813077084720135,
+    "odom_t_joint": 0.0010171785252168775,
+    "odom_x_joint": -0.00017682071484159678,
+    "odom_y_joint": 4.237487155478448e-05,
+    "torso_lift_joint": -7.101532140119104e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.35581398010253906,
+     0.04004073143005371,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.6138336062431335,
+     0.7894354462623596
+    ]
+   }
+  },
+  {
+   "index": 20,
+   "joint_pos": {
+    "arm_flex_joint": -0.05248085409402847,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 3.14134907864784e-14,
+    "base_l_passive_wheel_x_frame_joint": 3.363552248140597e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.933973238445099e-14,
+    "base_l_passive_wheel_z_joint": -3.700114437066304e-09,
+    "base_r_drive_wheel_joint": 3.14134907864784e-14,
+    "base_r_passive_wheel_x_frame_joint": 3.326912652160986e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.6487762286650394e-14,
+    "base_r_passive_wheel_z_joint": -3.74046660311933e-09,
+    "base_roll_joint": -1.2665359463426284e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2802634703111835e-05,
+    "head_tilt_joint": 0.0022813102696090937,
+    "odom_t_joint": 0.0010658579412847757,
+    "odom_x_joint": -0.00018062986782751977,
+    "odom_y_joint": 4.1973347833845764e-05,
+    "torso_lift_joint": -8.246600624595146e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5378706455230713,
+     0.12288546562194824,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     0.9565339684486389,
+     0.29162102937698364
+    ]
+   }
+  },
+  {
+   "index": 21,
+   "joint_pos": {
+    "arm_flex_joint": -0.045902471989393234,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 8.931847909942128e-14,
+    "base_l_passive_wheel_x_frame_joint": 4.1616907267344114e-14,
+    "base_l_passive_wheel_y_frame_joint": 5.039008828798021e-14,
+    "base_l_passive_wheel_z_joint": -3.3319305092760487e-09,
+    "base_r_drive_wheel_joint": 8.931847909942128e-14,
+    "base_r_passive_wheel_x_frame_joint": 5.694483919778046e-14,
+    "base_r_passive_wheel_y_frame_joint": 5.0622280347613346e-14,
+    "base_r_passive_wheel_z_joint": -3.343024301827313e-09,
+    "base_roll_joint": -1.0629354619595688e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2799244106863625e-05,
+    "head_tilt_joint": 0.0022813098039478064,
+    "odom_t_joint": 0.0010228145401924849,
+    "odom_x_joint": -0.0001772634277585894,
+    "odom_y_joint": 4.2329367715865374e-05,
+    "torso_lift_joint": -7.696259740619382e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4010874032974243,
+     0.02876293659210205,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     0.8924120664596558,
+     0.4512213468551636
+    ]
+   }
+  },
+  {
+   "index": 22,
+   "joint_pos": {
+    "arm_flex_joint": -0.0535031221807003,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 6.85321821535835e-14,
+    "base_l_passive_wheel_x_frame_joint": 6.34834863171875e-14,
+    "base_l_passive_wheel_y_frame_joint": 3.8655524229680785e-14,
+    "base_l_passive_wheel_z_joint": -3.3708704716417515e-09,
+    "base_r_drive_wheel_joint": 6.85321821535835e-14,
+    "base_r_passive_wheel_x_frame_joint": 6.665439142468366e-14,
+    "base_r_passive_wheel_y_frame_joint": 3.883183244358587e-14,
+    "base_r_passive_wheel_z_joint": -3.4074141286311033e-09,
+    "base_roll_joint": -1.0715656571846921e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2799689759267494e-05,
+    "head_tilt_joint": 0.00228130049072206,
+    "odom_t_joint": 0.0010283241281285882,
+    "odom_x_joint": -0.00017768841644283384,
+    "odom_y_joint": 4.2284784285584465e-05,
+    "torso_lift_joint": -7.717470551504846e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.46426844596862793,
+     -0.002979755401611328,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -5.960464477539063e-08,
+     0.6125101447105408,
+     0.7904627323150635
+    ]
+   }
+  },
+  {
+   "index": 23,
+   "joint_pos": {
+    "arm_flex_joint": -0.05103018507361412,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 9.073617508389975e-14,
+    "base_l_passive_wheel_x_frame_joint": 2.4480504090345322e-14,
+    "base_l_passive_wheel_y_frame_joint": 5.0487212473844176e-14,
+    "base_l_passive_wheel_z_joint": -3.297105033439607e-09,
+    "base_r_drive_wheel_joint": 9.073617508389975e-14,
+    "base_r_passive_wheel_x_frame_joint": 2.8659420756721454e-14,
+    "base_r_passive_wheel_y_frame_joint": 5.1956824801725754e-14,
+    "base_r_passive_wheel_z_joint": -3.333712195185967e-09,
+    "base_roll_joint": -1.0600788300507702e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2799422367825173e-05,
+    "head_tilt_joint": 0.0022813105024397373,
+    "odom_t_joint": 0.001020877854898572,
+    "odom_x_joint": -0.0001771079987520352,
+    "odom_y_joint": 4.234526932123117e-05,
+    "torso_lift_joint": -7.699557658114031e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.44066810607910156,
+     0.09897756576538086,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     -0.9663623571395874,
+     0.2571842670440674
+    ]
+   }
+  },
+  {
+   "index": 24,
+   "joint_pos": {
+    "arm_flex_joint": -0.04947778955101967,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.004083242733031511,
+    "base_l_passive_wheel_x_frame_joint": -3.305781865492463e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005418610759079456,
+    "base_l_passive_wheel_z_joint": -4.881541372014908e-06,
+    "base_r_drive_wheel_joint": -0.004073692485690117,
+    "base_r_passive_wheel_x_frame_joint": -5.165002221474424e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005423500668257475,
+    "base_r_passive_wheel_z_joint": -7.415362688334426e-06,
+    "base_roll_joint": -0.001066132215783,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2851503672427498e-05,
+    "head_tilt_joint": 0.0022814080584794283,
+    "odom_t_joint": 0.0010683346772566438,
+    "odom_x_joint": -0.0001633559149922803,
+    "odom_y_joint": 5.866152150701964e-07,
+    "torso_lift_joint": -8.05957189875528e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5338085293769836,
+     -0.0008461475372314453,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     1.4901161193847656e-08,
+     -0.23951733112335205,
+     0.970892071723938
+    ]
+   }
+  },
+  {
+   "index": 25,
+   "joint_pos": {
+    "arm_flex_joint": -0.04601786285638809,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.004063580185174942,
+    "base_l_passive_wheel_x_frame_joint": -2.1448244297062047e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005404905416071415,
+    "base_l_passive_wheel_z_joint": -3.826864940492669e-06,
+    "base_r_drive_wheel_joint": -0.004048374015837908,
+    "base_r_passive_wheel_x_frame_joint": -2.4902168661355972e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005374421365559101,
+    "base_r_passive_wheel_z_joint": -7.01115413903608e-06,
+    "base_roll_joint": -0.0010539536597207189,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2870497559779324e-05,
+    "head_tilt_joint": 0.0022814078256487846,
+    "odom_t_joint": 0.0010563100222498178,
+    "odom_x_joint": -0.00016232662892434746,
+    "odom_y_joint": 3.013900027326599e-07,
+    "torso_lift_joint": -7.515435496152634e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.48084312677383423,
+     0.126379132270813,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.6687533855438232,
+     0.7434842586517334
+    ]
+   }
+  },
+  {
+   "index": 26,
+   "joint_pos": {
+    "arm_flex_joint": -0.046795837581157684,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.004049304872751236,
+    "base_l_passive_wheel_x_frame_joint": -6.912682874826714e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005376077722758055,
+    "base_l_passive_wheel_z_joint": -4.339307452028152e-06,
+    "base_r_drive_wheel_joint": -0.004001173656433821,
+    "base_r_passive_wheel_x_frame_joint": -7.44319986552e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005338326562196016,
+    "base_r_passive_wheel_z_joint": -7.639532668690663e-06,
+    "base_roll_joint": -0.0010298477718606591,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2871339751873165e-05,
+    "head_tilt_joint": 0.002281408989802003,
+    "odom_t_joint": 0.0010380251333117485,
+    "odom_x_joint": -0.0001610152394277975,
+    "odom_y_joint": 7.499029948121461e-07,
+    "torso_lift_joint": -8.127651329736807e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5043713450431824,
+     0.022027134895324707,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.6698473691940308,
+     0.7424988746643066
+    ]
+   }
+  },
+  {
+   "index": 27,
+   "joint_pos": {
+    "arm_flex_joint": -0.052033524960279465,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.004011879209429026,
+    "base_l_passive_wheel_x_frame_joint": -1.0985831067955587e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005337655544281006,
+    "base_l_passive_wheel_z_joint": -4.1190155570802744e-06,
+    "base_r_drive_wheel_joint": -0.003996027633547783,
+    "base_r_passive_wheel_x_frame_joint": -2.3158721887739375e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005318279843777418,
+    "base_r_passive_wheel_z_joint": -7.181613000284415e-06,
+    "base_roll_joint": -0.0010225289734080434,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2858943339088e-05,
+    "head_tilt_joint": 0.0022814031690359116,
+    "odom_t_joint": 0.00102561607491225,
+    "odom_x_joint": -0.0001602584816282615,
+    "odom_y_joint": 5.885331120225601e-07,
+    "torso_lift_joint": -6.931282769961911e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.40107840299606323,
+     0.06918787956237793,
+     0.625
+    ],
+    "quat_xyzw": [
+     -1.4901161193847656e-08,
+     0.0,
+     0.9787176847457886,
+     0.20521125197410583
+    ]
+   }
+  },
+  {
+   "index": 28,
+   "joint_pos": {
+    "arm_flex_joint": -0.048292554914951324,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.0041120233945548534,
+    "base_l_passive_wheel_x_frame_joint": -3.491952520562336e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.0054668826051056385,
+    "base_l_passive_wheel_z_joint": -3.9970896068552975e-06,
+    "base_r_drive_wheel_joint": -0.0040857624262571335,
+    "base_r_passive_wheel_x_frame_joint": -3.2211755751632154e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005461880937218666,
+    "base_r_passive_wheel_z_joint": -7.190939868451096e-06,
+    "base_roll_joint": -0.0010711298091337085,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2891408661962487e-05,
+    "head_tilt_joint": 0.0022813964169472456,
+    "odom_t_joint": 0.0010749821085482836,
+    "odom_x_joint": -0.0001640077243791893,
+    "odom_y_joint": 3.1363276775664417e-07,
+    "torso_lift_joint": -7.48767881031398e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5211496353149414,
+     0.1124885082244873,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -2.9802322387695312e-08,
+     -0.35525327920913696,
+     0.9347700476646423
+    ]
+   }
+  },
+  {
+   "index": 29,
+   "joint_pos": {
+    "arm_flex_joint": -0.04956360161304474,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.00400844682008028,
+    "base_l_passive_wheel_x_frame_joint": -1.6367835996788926e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005333702079951763,
+    "base_l_passive_wheel_z_joint": -3.8214043343032245e-06,
+    "base_r_drive_wheel_joint": -0.003985204733908176,
+    "base_r_passive_wheel_x_frame_joint": -2.000196764129214e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005324291996657848,
+    "base_r_passive_wheel_z_joint": -6.772381766495528e-06,
+    "base_roll_joint": -0.001013429369777441,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.287189636263065e-05,
+    "head_tilt_joint": 0.002281396882608533,
+    "odom_t_joint": 0.0010161894606426358,
+    "odom_x_joint": -0.0001598342350916937,
+    "odom_y_joint": 2.281567077488944e-07,
+    "torso_lift_joint": -6.946251907002932e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4659922122955322,
+     0.14605557918548584,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.8228058218955994,
+     0.5683227777481079
+    ]
+   }
+  },
+  {
+   "index": 30,
+   "joint_pos": {
+    "arm_flex_joint": -0.04941903054714203,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.004068953450769186,
+    "base_l_passive_wheel_x_frame_joint": -2.048070564342197e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005415949039161205,
+    "base_l_passive_wheel_z_joint": -3.902776825270848e-06,
+    "base_r_drive_wheel_joint": -0.004045477136969566,
+    "base_r_passive_wheel_x_frame_joint": -2.809690522553865e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.005410788580775261,
+    "base_r_passive_wheel_z_joint": -6.930290965101449e-06,
+    "base_roll_joint": -0.0010501268552616239,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.289018993906211e-05,
+    "head_tilt_joint": 0.0022813978139311075,
+    "odom_t_joint": 0.0010530916042625904,
+    "odom_x_joint": -0.0001624316646484658,
+    "odom_y_joint": 1.602246015863784e-07,
+    "torso_lift_joint": -7.510034816249345e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5489354133605957,
+     0.09836947917938232,
+     0.625
+    ],
+    "quat_xyzw": [
+     -1.4901161193847656e-08,
+     0.0,
+     0.9933414459228516,
+     0.11520755290985107
+    ]
+   }
+  },
+  {
+   "index": 31,
+   "joint_pos": {
+    "arm_flex_joint": -0.054839253425598145,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.004025954287499189,
+    "base_l_passive_wheel_x_frame_joint": -3.997252133558504e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.005359438247978687,
+    "base_l_passive_wheel_z_joint": -3.871147328027291e-06,
+    "base_r_drive_wheel_joint": -0.004000899847596884,
+    "base_r_passive_wheel_x_frame_joint": -2.6225197871099226e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.0053479308262467384,
+    "base_r_passive_wheel_z_joint": -6.655951438006014e-06,
+    "base_roll_joint": -0.00102438114117831,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -2.2882686607772484e-05,
+    "head_tilt_joint": 0.002281392924487591,
+    "odom_t_joint": 0.001027788151986897,
+    "odom_x_joint": -0.00016054484876804054,
+    "odom_y_joint": 3.784969919706782e-07,
+    "torso_lift_joint": -7.539115998156376e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4827992916107178,
+     0.12795305252075195,
+     0.625
+    ],
+    "quat_xyzw": [
+     -1.4901161193847656e-08,
+     5.960464477539063e-08,
+     -0.9774453639984131,
+     0.21118870377540588
+    ]
+   }
+  },
+  {
+   "index": 32,
+   "joint_pos": {
+    "arm_flex_joint": -0.05289666727185249,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.9370414812811675e-16,
+    "base_l_passive_wheel_x_frame_joint": -5.94285430870374e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.2785855400894073e-15,
+    "base_l_passive_wheel_z_joint": -7.322928485820057e-09,
+    "base_r_drive_wheel_joint": 2.9370414812811675e-16,
+    "base_r_passive_wheel_x_frame_joint": -3.7533934022903476e-14,
+    "base_r_passive_wheel_y_frame_joint": -7.698197001836441e-16,
+    "base_r_passive_wheel_z_joint": -7.370763110969847e-09,
+    "base_roll_joint": -1.8134118363377638e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.295911276130937e-05,
+    "head_tilt_joint": 0.00454052584245801,
+    "odom_t_joint": 0.0021121245808899403,
+    "odom_x_joint": -0.00035973876947537065,
+    "odom_y_joint": 8.357125625479966e-05,
+    "torso_lift_joint": -7.678139790634475e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5369248390197754,
+     0.040612220764160156,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -1.4901161193847656e-08,
+     -0.19172883033752441,
+     0.9814479351043701
+    ]
+   }
+  },
+  {
+   "index": 33,
+   "joint_pos": {
+    "arm_flex_joint": -0.05499168857932091,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -3.128647989010351e-14,
+    "base_l_passive_wheel_x_frame_joint": -7.632168687191423e-14,
+    "base_l_passive_wheel_y_frame_joint": -1.6354800136788097e-14,
+    "base_l_passive_wheel_z_joint": -6.855369161229419e-09,
+    "base_r_drive_wheel_joint": -3.128647989010351e-14,
+    "base_r_passive_wheel_x_frame_joint": -5.775879720251037e-14,
+    "base_r_passive_wheel_y_frame_joint": -1.8761418945647222e-14,
+    "base_r_passive_wheel_z_joint": -6.912058037045199e-09,
+    "base_roll_joint": -1.7877488062367775e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.295545659260824e-05,
+    "head_tilt_joint": 0.0045405225828289986,
+    "odom_t_joint": 0.002065915148705244,
+    "odom_x_joint": -0.00035610931809060276,
+    "odom_y_joint": 8.39563217596151e-05,
+    "torso_lift_joint": -7.118576839104662e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.37166690826416016,
+     -0.010584592819213867,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.3668096661567688,
+     0.930296003818512
+    ]
+   }
+  },
+  {
+   "index": 34,
+   "joint_pos": {
+    "arm_flex_joint": -0.05032401904463768,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.165898703536089e-13,
+    "base_l_passive_wheel_x_frame_joint": 2.2218687257885214e-14,
+    "base_l_passive_wheel_y_frame_joint": -6.260492341550461e-14,
+    "base_l_passive_wheel_z_joint": -7.383377020886428e-09,
+    "base_r_drive_wheel_joint": -1.165898703536089e-13,
+    "base_r_passive_wheel_x_frame_joint": -1.3217016346870193e-15,
+    "base_r_passive_wheel_y_frame_joint": -6.854423035022525e-14,
+    "base_r_passive_wheel_z_joint": -7.439417970545037e-09,
+    "base_roll_joint": -1.8582873963168822e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.295962571632117e-05,
+    "head_tilt_joint": 0.004540515597909689,
+    "odom_t_joint": 0.0021218310575932264,
+    "odom_x_joint": -0.00036049974733032286,
+    "odom_y_joint": 8.348788105649874e-05,
+    "torso_lift_joint": -7.657278700001768e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3785252571105957,
+     0.04587578773498535,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     0.0,
+     0.8491700291633606,
+     0.5281194448471069
+    ]
+   }
+  },
+  {
+   "index": 35,
+   "joint_pos": {
+    "arm_flex_joint": -0.05379415303468704,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 6.99435152265622e-14,
+    "base_l_passive_wheel_x_frame_joint": 2.6121588074003166e-13,
+    "base_l_passive_wheel_y_frame_joint": 3.91773066895848e-14,
+    "base_l_passive_wheel_z_joint": -6.783035022550621e-09,
+    "base_r_drive_wheel_joint": 6.99435152265622e-14,
+    "base_r_passive_wheel_x_frame_joint": 2.6437641138798984e-13,
+    "base_r_passive_wheel_y_frame_joint": 3.979806325530959e-14,
+    "base_r_passive_wheel_z_joint": -6.8610219727816e-09,
+    "base_roll_joint": -1.768383117450867e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.295326289138757e-05,
+    "head_tilt_joint": 0.004540512338280678,
+    "odom_t_joint": 0.002037975937128067,
+    "odom_x_joint": -0.000353921961504966,
+    "odom_y_joint": 8.419191726716235e-05,
+    "torso_lift_joint": -7.126552126202057e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.48433923721313477,
+     -0.0038433074951171875,
+     0.625
+    ],
+    "quat_xyzw": [
+     3.725290298461914e-09,
+     0.0,
+     -0.9999293088912964,
+     0.011891752481460571
+    ]
+   }
+  },
+  {
+   "index": 36,
+   "joint_pos": {
+    "arm_flex_joint": -0.052785761654376984,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.0006312416182698e-13,
+    "base_l_passive_wheel_x_frame_joint": -4.8739261731363046e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.2066392264704906e-13,
+    "base_l_passive_wheel_z_joint": -7.3213786144776805e-09,
+    "base_r_drive_wheel_joint": 2.0006312416182698e-13,
+    "base_r_passive_wheel_x_frame_joint": -3.8450223772057077e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.073284392133847e-13,
+    "base_r_passive_wheel_z_joint": -7.372820132189872e-09,
+    "base_roll_joint": -1.940058427862823e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.296008773962967e-05,
+    "head_tilt_joint": 0.0045405225828289986,
+    "odom_t_joint": 0.002123866230249405,
+    "odom_x_joint": -0.0003606530372053385,
+    "odom_y_joint": 8.34721649880521e-05,
+    "torso_lift_joint": -7.065046325749336e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.48772287368774414,
+     -0.036661624908447266,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.301514208316803,
+     0.9534617066383362
+    ]
+   }
+  },
+  {
+   "index": 37,
+   "joint_pos": {
+    "arm_flex_joint": -0.045418139547109604,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 6.938097015310452e-14,
+    "base_l_passive_wheel_x_frame_joint": -1.367419920377715e-14,
+    "base_l_passive_wheel_y_frame_joint": 3.8479466737528084e-14,
+    "base_l_passive_wheel_z_joint": -6.821679665591773e-09,
+    "base_r_drive_wheel_joint": 6.938097015310452e-14,
+    "base_r_passive_wheel_x_frame_joint": 1.7843672299824344e-14,
+    "base_r_passive_wheel_y_frame_joint": 3.9882844477066165e-14,
+    "base_r_passive_wheel_z_joint": -6.858071444071356e-09,
+    "base_roll_joint": -1.7600847058929503e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.295357575756498e-05,
+    "head_tilt_joint": 0.004540505353361368,
+    "odom_t_joint": 0.0020414013415575027,
+    "odom_x_joint": -0.00035419725463725626,
+    "odom_y_joint": 8.416366472374648e-05,
+    "torso_lift_joint": -7.126947920710336e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.39636218547821045,
+     0.023366332054138184,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     5.960464477539063e-08,
+     0.9337209463119507,
+     0.35800155997276306
+    ]
+   }
+  },
+  {
+   "index": 38,
+   "joint_pos": {
+    "arm_flex_joint": -0.04848228767514229,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.8069863802575833e-14,
+    "base_l_passive_wheel_x_frame_joint": 2.1879028740102134e-14,
+    "base_l_passive_wheel_y_frame_joint": 1.5537044036322695e-14,
+    "base_l_passive_wheel_z_joint": -7.242924926487149e-09,
+    "base_r_drive_wheel_joint": 2.8069863802575833e-14,
+    "base_r_passive_wheel_x_frame_joint": 2.2579865494726237e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.6163931426519708e-14,
+    "base_r_passive_wheel_z_joint": -7.308312621745472e-09,
+    "base_roll_joint": -1.8123544577974826e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.2957370169460773e-05,
+    "head_tilt_joint": 0.00454050675034523,
+    "odom_t_joint": 0.0020924231503158808,
+    "odom_x_joint": -0.0003581901255529374,
+    "odom_y_joint": 8.37390252854675e-05,
+    "torso_lift_joint": -7.681157931926919e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3880176544189453,
+     0.03522145748138428,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     2.9802322387695312e-08,
+     0.33787792921066284,
+     0.9411899447441101
+    ]
+   }
+  },
+  {
+   "index": 39,
+   "joint_pos": {
+    "arm_flex_joint": -0.049616213887929916,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.1342744235184887e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.014717959180525e-13,
+    "base_l_passive_wheel_y_frame_joint": 6.313670425231802e-14,
+    "base_l_passive_wheel_z_joint": -7.0650734151911365e-09,
+    "base_r_drive_wheel_joint": 1.1342744235184887e-13,
+    "base_r_passive_wheel_x_frame_joint": 8.531128142244201e-14,
+    "base_r_passive_wheel_y_frame_joint": 6.486385186561458e-14,
+    "base_r_passive_wheel_z_joint": -7.129686174778271e-09,
+    "base_roll_joint": -1.796330980141647e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.295581311453134e-05,
+    "head_tilt_joint": 0.004540533758699894,
+    "odom_t_joint": 0.0020702513866126537,
+    "odom_x_joint": -0.00035644983290694654,
+    "odom_y_joint": 8.392565359827131e-05,
+    "torso_lift_joint": -7.678548907819049e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.47829270362854004,
+     0.009504318237304688,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     0.8989328145980835,
+     0.438086599111557
+    ]
+   }
+  },
+  {
+   "index": 40,
+   "joint_pos": {
+    "arm_flex_joint": -0.047798749059438705,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008126767352223396,
+    "base_l_passive_wheel_x_frame_joint": -2.875280006264802e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.010756523348391056,
+    "base_l_passive_wheel_z_joint": -9.08591755433008e-06,
+    "base_r_drive_wheel_joint": -0.008106118068099022,
+    "base_r_passive_wheel_x_frame_joint": -6.056912388885394e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.010779608972370625,
+    "base_r_passive_wheel_z_joint": -1.5161846022238024e-05,
+    "base_roll_joint": -0.0021051247604191303,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.304360118112527e-05,
+    "head_tilt_joint": 0.0045406813733279705,
+    "odom_t_joint": 0.0021087024360895157,
+    "odom_x_joint": -0.0003247753484174609,
+    "odom_y_joint": 5.999365271236456e-07,
+    "torso_lift_joint": -6.93928081663131e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5316724181175232,
+     0.14922404289245605,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -5.960464477539063e-08,
+     0.709819495677948,
+     0.7043836116790771
+    ]
+   }
+  },
+  {
+   "index": 41,
+   "joint_pos": {
+    "arm_flex_joint": -0.050521016120910645,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008058503270149231,
+    "base_l_passive_wheel_x_frame_joint": -2.74118847300997e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.010715330950915813,
+    "base_l_passive_wheel_z_joint": -7.971352715685498e-06,
+    "base_r_drive_wheel_joint": -0.008037364110350609,
+    "base_r_passive_wheel_x_frame_joint": -2.948465225927066e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.010681774467229843,
+    "base_r_passive_wheel_z_joint": -1.4304525393527001e-05,
+    "base_roll_joint": -0.002072516828775406,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.307736162445508e-05,
+    "head_tilt_joint": 0.004540677648037672,
+    "odom_t_joint": 0.0020758770406246185,
+    "odom_x_joint": -0.0003221002989448607,
+    "odom_y_joint": 2.9972198944960837e-07,
+    "torso_lift_joint": -7.583260130950009e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3935660719871521,
+     0.1343400478363037,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     2.9802322387695312e-08,
+     0.40021950006484985,
+     0.9164193272590637
+    ]
+   }
+  },
+  {
+   "index": 42,
+   "joint_pos": {
+    "arm_flex_joint": -0.05341717600822449,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008065617643296719,
+    "base_l_passive_wheel_x_frame_joint": -7.683508738409728e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01067574042826891,
+    "base_l_passive_wheel_z_joint": -8.92327352630673e-06,
+    "base_r_drive_wheel_joint": -0.008016838692128658,
+    "base_r_passive_wheel_x_frame_joint": -8.79665240063332e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.010684053413569927,
+    "base_r_passive_wheel_z_joint": -1.507965771452291e-05,
+    "base_roll_joint": -0.0020539462566375732,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.30706022598315e-05,
+    "head_tilt_joint": 0.004540684167295694,
+    "odom_t_joint": 0.002062283456325531,
+    "odom_x_joint": -0.00032158661633729935,
+    "odom_y_joint": 7.829597166164604e-07,
+    "torso_lift_joint": -7.568606852359494e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5189368724822998,
+     0.12220168113708496,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     2.9802322387695312e-08,
+     0.39357316493988037,
+     0.9192932844161987
+    ]
+   }
+  },
+  {
+   "index": 43,
+   "joint_pos": {
+    "arm_flex_joint": -0.051768410950899124,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008079643361270428,
+    "base_l_passive_wheel_x_frame_joint": -3.284895865363069e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.010754801332950592,
+    "base_l_passive_wheel_z_joint": -8.085877198027447e-06,
+    "base_r_drive_wheel_joint": -0.008048096671700478,
+    "base_r_passive_wheel_x_frame_joint": -4.407902815728448e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.010717867873609066,
+    "base_r_passive_wheel_z_joint": -1.5167236597335432e-05,
+    "base_roll_joint": -0.0020765941590070724,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.307060589781031e-05,
+    "head_tilt_joint": 0.004540679976344109,
+    "odom_t_joint": 0.002081262646242976,
+    "odom_x_joint": -0.00032274844124913216,
+    "odom_y_joint": 5.521717980627727e-07,
+    "torso_lift_joint": -7.495948306512901e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4917377233505249,
+     0.07855367660522461,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     -1.4901161193847656e-08,
+     0.17159312963485718,
+     0.9851678609848022
+    ]
+   }
+  },
+  {
+   "index": 44,
+   "joint_pos": {
+    "arm_flex_joint": -0.05066215991973877,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008125588297843933,
+    "base_l_passive_wheel_x_frame_joint": -2.2473088392871432e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01083642989397049,
+    "base_l_passive_wheel_z_joint": -7.620184987899847e-06,
+    "base_r_drive_wheel_joint": -0.008111529052257538,
+    "base_r_passive_wheel_x_frame_joint": -1.8563983758213e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.01081814430654049,
+    "base_r_passive_wheel_z_joint": -1.4567458492820151e-05,
+    "base_roll_joint": -0.002106379484757781,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.30740365118254e-05,
+    "head_tilt_joint": 0.004540660884231329,
+    "odom_t_joint": 0.002108280546963215,
+    "odom_x_joint": -0.00032497281790710986,
+    "odom_y_joint": 5.298287533150869e-07,
+    "torso_lift_joint": -6.995827250833031e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3704543113708496,
+     0.06273031234741211,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.32495027780532837,
+     0.9457311630249023
+    ]
+   }
+  },
+  {
+   "index": 45,
+   "joint_pos": {
+    "arm_flex_joint": -0.05392780900001526,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008048206567764282,
+    "base_l_passive_wheel_x_frame_joint": -2.4668466721777804e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01073375716805458,
+    "base_l_passive_wheel_z_joint": -7.866259693400934e-06,
+    "base_r_drive_wheel_joint": -0.008029768243432045,
+    "base_r_passive_wheel_x_frame_joint": -1.6185817003133707e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.010709580034017563,
+    "base_r_passive_wheel_z_joint": -1.3781823327008169e-05,
+    "base_roll_joint": -0.002054634504020214,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.3075538997072726e-05,
+    "head_tilt_joint": 0.004540679976344109,
+    "odom_t_joint": 0.0020570969209074974,
+    "odom_x_joint": -0.0003214784082956612,
+    "odom_y_joint": 2.1415043249817245e-07,
+    "torso_lift_joint": -7.498304199771155e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.513319730758667,
+     0.03610587120056152,
+     0.625
+    ],
+    "quat_xyzw": [
+     -1.4901161193847656e-08,
+     5.960464477539063e-08,
+     -0.9958456754684448,
+     0.09105756878852844
+    ]
+   }
+  },
+  {
+   "index": 46,
+   "joint_pos": {
+    "arm_flex_joint": -0.046191923320293427,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008102607913315296,
+    "base_l_passive_wheel_x_frame_joint": -2.030404175457079e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.010798950679600239,
+    "base_l_passive_wheel_z_joint": -7.901990102254786e-06,
+    "base_r_drive_wheel_joint": -0.008078962564468384,
+    "base_r_passive_wheel_x_frame_joint": -3.1605231924913824e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.010788564570248127,
+    "base_r_passive_wheel_z_joint": -1.3879421203455422e-05,
+    "base_roll_joint": -0.002090044552460313,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.310518124839291e-05,
+    "head_tilt_joint": 0.004540663678199053,
+    "odom_t_joint": 0.0020931183826178312,
+    "odom_x_joint": -0.0003240262158215046,
+    "odom_y_joint": 2.3840787832796195e-07,
+    "torso_lift_joint": -7.591122175298892e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4742617607116699,
+     0.07725405693054199,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.5331446528434753,
+     0.8460240960121155
+    ]
+   }
+  },
+  {
+   "index": 47,
+   "joint_pos": {
+    "arm_flex_joint": -0.046072233468294144,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.008119677193462849,
+    "base_l_passive_wheel_x_frame_joint": -6.166953244246542e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.010830686427652836,
+    "base_l_passive_wheel_z_joint": -7.839762474759482e-06,
+    "base_r_drive_wheel_joint": -0.008096883073449135,
+    "base_r_passive_wheel_x_frame_joint": -4.037501639686525e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.01080943550914526,
+    "base_r_passive_wheel_z_joint": -1.3998747817822732e-05,
+    "base_roll_joint": -0.0020961591508239508,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -4.3114669097121805e-05,
+    "head_tilt_joint": 0.00454067625105381,
+    "odom_t_joint": 0.00210010283626616,
+    "odom_x_joint": -0.0003243075916543603,
+    "odom_y_joint": 3.3945082122954773e-07,
+    "torso_lift_joint": -6.88431645023968e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.543999433517456,
+     0.020079851150512695,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.26758402585983276,
+     0.9635345339775085
+    ]
+   }
+  },
+  {
+   "index": 48,
+   "joint_pos": {
+    "arm_flex_joint": -0.04613203555345535,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.377305929896322e-13,
+    "base_l_passive_wheel_x_frame_joint": -5.112842657931105e-14,
+    "base_l_passive_wheel_y_frame_joint": 8.097557048719964e-14,
+    "base_l_passive_wheel_z_joint": -1.0935744754192456e-08,
+    "base_r_drive_wheel_joint": 1.377305929896322e-13,
+    "base_r_passive_wheel_x_frame_joint": -6.081466168324223e-14,
+    "base_r_passive_wheel_y_frame_joint": 7.557871022816423e-14,
+    "base_r_passive_wheel_z_joint": -1.10256550556187e-08,
+    "base_roll_joint": -2.5384335458511487e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.319263047771528e-05,
+    "head_tilt_joint": 0.0068105049431324005,
+    "odom_t_joint": 0.0031726208981126547,
+    "odom_x_joint": -0.0005407152348197997,
+    "odom_y_joint": 0.00012482076999731362,
+    "torso_lift_joint": -7.078669872484511e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4693174362182617,
+     0.02435469627380371,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.5825206637382507,
+     0.8128160238265991
+    ]
+   }
+  },
+  {
+   "index": 49,
+   "joint_pos": {
+    "arm_flex_joint": -0.05022155120968819,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -2.3154079294065294e-14,
+    "base_l_passive_wheel_x_frame_joint": -8.012328593567236e-14,
+    "base_l_passive_wheel_y_frame_joint": -1.2673635605602376e-14,
+    "base_l_passive_wheel_z_joint": -1.0864551924782972e-08,
+    "base_r_drive_wheel_joint": -2.3154079294065294e-14,
+    "base_r_passive_wheel_x_frame_joint": -7.953658348255899e-14,
+    "base_r_passive_wheel_y_frame_joint": -1.3480472604344724e-14,
+    "base_r_passive_wheel_z_joint": -1.0968512320630452e-08,
+    "base_roll_joint": -2.5753190129762515e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.318969099083915e-05,
+    "head_tilt_joint": 0.006810489576309919,
+    "odom_t_joint": 0.0031388283241540194,
+    "odom_x_joint": -0.0005380638758651912,
+    "odom_y_joint": 0.00012510498345363885,
+    "torso_lift_joint": -7.066208729256118e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.35414838790893555,
+     0.018957138061523438,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     5.960464477539063e-08,
+     0.16986042261123657,
+     0.9854681491851807
+    ]
+   }
+  },
+  {
+   "index": 50,
+   "joint_pos": {
+    "arm_flex_joint": -0.046379249542951584,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.585923368541478e-13,
+    "base_l_passive_wheel_x_frame_joint": -7.140077781407281e-14,
+    "base_l_passive_wheel_y_frame_joint": -8.830084016406281e-14,
+    "base_l_passive_wheel_z_joint": -1.084563194808652e-08,
+    "base_r_drive_wheel_joint": -1.585923368541478e-13,
+    "base_r_passive_wheel_x_frame_joint": -1.155694057163384e-13,
+    "base_r_passive_wheel_y_frame_joint": -9.08635078527946e-14,
+    "base_r_passive_wheel_z_joint": -1.092302515104393e-08,
+    "base_roll_joint": -2.5384928449057043e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.319180829450488e-05,
+    "head_tilt_joint": 0.006810490041971207,
+    "odom_t_joint": 0.0031669759191572666,
+    "odom_x_joint": -0.0005402633105404675,
+    "odom_y_joint": 0.00012486678315326571,
+    "torso_lift_joint": -7.70786268144974e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.44696712493896484,
+     0.05823493003845215,
+     0.625
+    ],
+    "quat_xyzw": [
+     -1.4901161193847656e-08,
+     0.0,
+     -0.997207522392273,
+     0.07468032836914062
+    ]
+   }
+  },
+  {
+   "index": 51,
+   "joint_pos": {
+    "arm_flex_joint": -0.04629689082503319,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.56930295581309e-13,
+    "base_l_passive_wheel_x_frame_joint": 8.044746238524553e-14,
+    "base_l_passive_wheel_y_frame_joint": 8.596064398486147e-14,
+    "base_l_passive_wheel_z_joint": -1.069875388282071e-08,
+    "base_r_drive_wheel_joint": 1.56930295581309e-13,
+    "base_r_passive_wheel_x_frame_joint": 9.333016943915279e-14,
+    "base_r_passive_wheel_y_frame_joint": 9.07975205980717e-14,
+    "base_r_passive_wheel_z_joint": -1.0808958172958683e-08,
+    "base_roll_joint": -2.5512017600703984e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.318688247120008e-05,
+    "head_tilt_joint": 0.006810491904616356,
+    "odom_t_joint": 0.0031038166489452124,
+    "odom_x_joint": -0.0005353190354071558,
+    "odom_y_joint": 0.0001254099770449102,
+    "torso_lift_joint": -7.682997571478722e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4804544448852539,
+     -0.020899057388305664,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.60770320892334e-08,
+     0.0,
+     0.9991379976272583,
+     0.04151245951652527
+    ]
+   }
+  },
+  {
+   "index": 52,
+   "joint_pos": {
+    "arm_flex_joint": -0.050621528178453445,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.2338534288405404e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.0883025573392088e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.3543921301324702e-13,
+    "base_l_passive_wheel_z_joint": -1.0968475905315245e-08,
+    "base_r_drive_wheel_joint": 2.2338534288405404e-13,
+    "base_r_passive_wheel_x_frame_joint": 9.560439869242196e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.192705060149707e-13,
+    "base_r_passive_wheel_z_joint": -1.1038927993922698e-08,
+    "base_roll_joint": -2.6043182515422814e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.319353997241706e-05,
+    "head_tilt_joint": 0.006810493301600218,
+    "odom_t_joint": 0.0031837024725973606,
+    "odom_x_joint": -0.0005415778141468763,
+    "odom_y_joint": 0.00012472494563553482,
+    "torso_lift_joint": -7.677523061744296e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4627341032028198,
+     -0.037894248962402344,
+     0.625
+    ],
+    "quat_xyzw": [
+     1.4901161193847656e-08,
+     0.0,
+     0.9814078211784363,
+     0.19193392992019653
+    ]
+   }
+  },
+  {
+   "index": 53,
+   "joint_pos": {
+    "arm_flex_joint": -0.04856599494814873,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.7495501100921358e-14,
+    "base_l_passive_wheel_x_frame_joint": -1.5619619584284622e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.2404306233429821e-14,
+    "base_l_passive_wheel_z_joint": -1.0281839379899793e-08,
+    "base_r_drive_wheel_joint": 1.7495501100921358e-14,
+    "base_r_passive_wheel_x_frame_joint": -1.0499502607402497e-13,
+    "base_r_passive_wheel_y_frame_joint": 8.119508754581006e-15,
+    "base_r_passive_wheel_z_joint": -1.0341415723758018e-08,
+    "base_roll_joint": -2.4056709662545472e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.318362284218892e-05,
+    "head_tilt_joint": 0.006810476072132587,
+    "odom_t_joint": 0.0030570663511753082,
+    "odom_x_joint": -0.000531683093868196,
+    "odom_y_joint": 0.000125801088870503,
+    "torso_lift_joint": -7.769806464885676e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4043816328048706,
+     0.04884350299835205,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -5.960464477539063e-08,
+     0.6876547932624817,
+     0.726037859916687
+    ]
+   }
+  },
+  {
+   "index": 54,
+   "joint_pos": {
+    "arm_flex_joint": -0.0480094850063324,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 9.183319117081132e-14,
+    "base_l_passive_wheel_x_frame_joint": -1.5995744225699715e-13,
+    "base_l_passive_wheel_y_frame_joint": 5.193988414278067e-14,
+    "base_l_passive_wheel_z_joint": -1.0597029032055616e-08,
+    "base_r_drive_wheel_joint": 9.183319117081132e-14,
+    "base_r_passive_wheel_x_frame_joint": -1.497020281175654e-13,
+    "base_r_passive_wheel_y_frame_joint": 5.1972779514320236e-14,
+    "base_r_passive_wheel_z_joint": -1.0690090590514956e-08,
+    "base_roll_joint": -2.4515000404790044e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.318872328847647e-05,
+    "head_tilt_joint": 0.006810477469116449,
+    "odom_t_joint": 0.0031265506986528635,
+    "odom_x_joint": -0.0005370739963836968,
+    "odom_y_joint": 0.0001252182701136917,
+    "torso_lift_joint": -7.117311739968102e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5009573698043823,
+     0.04607522487640381,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     -5.960464477539063e-08,
+     -0.6646506786346436,
+     0.7471542358398438
+    ]
+   }
+  },
+  {
+   "index": 55,
+   "joint_pos": {
+    "arm_flex_joint": -0.04817696660757065,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.0744951749099702e-13,
+    "base_l_passive_wheel_x_frame_joint": -2.8353754348738047e-13,
+    "base_l_passive_wheel_y_frame_joint": 5.915208508558076e-14,
+    "base_l_passive_wheel_z_joint": -1.0596876265367428e-08,
+    "base_r_drive_wheel_joint": 1.0744951749099702e-13,
+    "base_r_passive_wheel_x_frame_joint": -2.7227528500047005e-13,
+    "base_r_passive_wheel_y_frame_joint": 6.201994890960363e-14,
+    "base_r_passive_wheel_z_joint": -1.0678831152688417e-08,
+    "base_roll_joint": -2.4720724468352273e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.318771920632571e-05,
+    "head_tilt_joint": 0.006810505408793688,
+    "odom_t_joint": 0.003111171768978238,
+    "odom_x_joint": -0.0005358720663934946,
+    "odom_y_joint": 0.00012534915003925562,
+    "torso_lift_joint": -7.108925115240083e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4199713468551636,
+     0.08700847625732422,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.07258754968643188,
+     0.9973621368408203
+    ]
+   }
+  },
+  {
+   "index": 56,
+   "joint_pos": {
+    "arm_flex_joint": -0.05322229489684105,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.01216244325041771,
+    "base_l_passive_wheel_x_frame_joint": -5.565878745983355e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01613398641347885,
+    "base_l_passive_wheel_z_joint": -1.2805030564777553e-05,
+    "base_r_drive_wheel_joint": -0.012136243283748627,
+    "base_r_passive_wheel_x_frame_joint": -6.62105594528839e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.016140904277563095,
+    "base_r_passive_wheel_z_joint": -2.240378307760693e-05,
+    "base_roll_joint": -0.003134888829663396,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.333672354230657e-05,
+    "head_tilt_joint": 0.0068107303231954575,
+    "odom_t_joint": 0.003139007603749633,
+    "odom_x_joint": -0.00048615102423354983,
+    "odom_y_joint": 4.814066301150888e-07,
+    "torso_lift_joint": -6.97283120132397e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4631110429763794,
+     0.11052274703979492,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.5171995759010315,
+     0.8558648228645325
+    ]
+   }
+  },
+  {
+   "index": 57,
+   "joint_pos": {
+    "arm_flex_joint": -0.05491380766034126,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.012119396589696407,
+    "base_l_passive_wheel_x_frame_joint": -1.547104329802096e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01612096093595028,
+    "base_l_passive_wheel_z_joint": -1.1783241461671423e-05,
+    "base_r_drive_wheel_joint": -0.012096832506358624,
+    "base_r_passive_wheel_x_frame_joint": -2.068321919068694e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.01608528569340706,
+    "base_r_passive_wheel_z_joint": -2.1445348465931602e-05,
+    "base_roll_joint": -0.003119205590337515,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.33691088296473e-05,
+    "head_tilt_joint": 0.006810721941292286,
+    "odom_t_joint": 0.0031224731355905533,
+    "odom_x_joint": -0.00048452234477736056,
+    "odom_y_joint": 2.717991947065457e-07,
+    "torso_lift_joint": -6.962169174506982e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.510245144367218,
+     0.1278597116470337,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.07028502225875854,
+     0.9975269436836243
+    ]
+   }
+  },
+  {
+   "index": 58,
+   "joint_pos": {
+    "arm_flex_joint": -0.04562809690833092,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.012167628854513168,
+    "base_l_passive_wheel_x_frame_joint": -8.034562051761895e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.016141489148139954,
+    "base_l_passive_wheel_z_joint": -1.3182811926526483e-05,
+    "base_r_drive_wheel_joint": -0.012118075042963028,
+    "base_r_passive_wheel_x_frame_joint": -9.86954546533525e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.016123147681355476,
+    "base_r_passive_wheel_z_joint": -2.3393091396428645e-05,
+    "base_roll_joint": -0.0031178731005638838,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.335142825264484e-05,
+    "head_tilt_joint": 0.0068107303231954575,
+    "odom_t_joint": 0.0031261672265827656,
+    "odom_x_joint": -0.0004856650484725833,
+    "odom_y_joint": 6.830098868704226e-07,
+    "torso_lift_joint": -7.540075785961164e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3952176570892334,
+     0.05838632583618164,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.820603609085083,
+     0.5714977979660034
+    ]
+   }
+  },
+  {
+   "index": 59,
+   "joint_pos": {
+    "arm_flex_joint": -0.046683743596076965,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.012153849005699158,
+    "base_l_passive_wheel_x_frame_joint": -8.119845006149262e-06,
+    "base_l_passive_wheel_y_frame_joint": -0.0161727461963892,
+    "base_l_passive_wheel_z_joint": -1.681337562331464e-05,
+    "base_r_drive_wheel_joint": -0.012127308174967766,
+    "base_r_passive_wheel_x_frame_joint": -1.3304490494192578e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.01616135984659195,
+    "base_r_passive_wheel_z_joint": -2.2065334633225575e-05,
+    "base_roll_joint": -0.0031316163949668407,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.33501767879352e-05,
+    "head_tilt_joint": 0.006810721475630999,
+    "odom_t_joint": 0.0031353167723864317,
+    "odom_x_joint": -0.0004857876629102975,
+    "odom_y_joint": 5.534984666155651e-07,
+    "torso_lift_joint": -7.544214697396967e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.46535003185272217,
+     -0.037999629974365234,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.6120832562446594,
+     0.7907934188842773
+    ]
+   }
+  },
+  {
+   "index": 60,
+   "joint_pos": {
+    "arm_flex_joint": -0.0531579814851284,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.01219773106276989,
+    "base_l_passive_wheel_x_frame_joint": -2.099806079058908e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01625557616353035,
+    "base_l_passive_wheel_z_joint": -1.1475521205284167e-05,
+    "base_r_drive_wheel_joint": -0.01217719353735447,
+    "base_r_passive_wheel_x_frame_joint": -2.548050179029815e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.016243770718574524,
+    "base_r_passive_wheel_z_joint": -2.1593275960185565e-05,
+    "base_roll_joint": -0.0031526426319032907,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.334352656267583e-05,
+    "head_tilt_joint": 0.006810710299760103,
+    "odom_t_joint": 0.003155746264383197,
+    "odom_x_joint": -0.000487657671328634,
+    "odom_y_joint": 4.6853017465764424e-07,
+    "torso_lift_joint": -7.528250800525882e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5127286911010742,
+     -0.02315044403076172,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     -0.8945571184158325,
+     0.446953684091568
+    ]
+   }
+  },
+  {
+   "index": 61,
+   "joint_pos": {
+    "arm_flex_joint": -0.053645383566617966,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.012141170911490917,
+    "base_l_passive_wheel_x_frame_joint": -1.8595032088342123e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.016184736043214798,
+    "base_l_passive_wheel_z_joint": -1.1623968021012843e-05,
+    "base_r_drive_wheel_joint": -0.012126242741942406,
+    "base_r_passive_wheel_x_frame_joint": -2.0970997866243124e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.016161218285560608,
+    "base_r_passive_wheel_z_joint": -2.0674740881077014e-05,
+    "base_roll_joint": -0.0031217217911034822,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.335994112305343e-05,
+    "head_tilt_joint": 0.006810711231082678,
+    "odom_t_joint": 0.0031240021344274282,
+    "odom_x_joint": -0.0004856994783040136,
+    "odom_y_joint": 1.8330112538933463e-07,
+    "torso_lift_joint": -8.212083235648038e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3782501220703125,
+     0.06245732307434082,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     0.8996964693069458,
+     0.4365162253379822
+    ]
+   }
+  },
+  {
+   "index": 62,
+   "joint_pos": {
+    "arm_flex_joint": -0.05119234323501587,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.012121516279876232,
+    "base_l_passive_wheel_x_frame_joint": -1.1974062545050401e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.01616358384490013,
+    "base_l_passive_wheel_z_joint": -1.1545914276211988e-05,
+    "base_r_drive_wheel_joint": -0.012103241868317127,
+    "base_r_passive_wheel_x_frame_joint": -3.165111775160767e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.01615736447274685,
+    "base_r_passive_wheel_z_joint": -2.0838317141169682e-05,
+    "base_roll_joint": -0.0031110518611967564,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.338980165310204e-05,
+    "head_tilt_joint": 0.0068107000552117825,
+    "odom_t_joint": 0.003113748272880912,
+    "odom_x_joint": -0.0004848620155826211,
+    "odom_y_joint": 2.008846280432408e-07,
+    "torso_lift_joint": -8.212576729782484e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.45757079124450684,
+     0.023449182510375977,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     0.0,
+     0.3837587237358093,
+     0.9234333038330078
+    ]
+   }
+  },
+  {
+   "index": 63,
+   "joint_pos": {
+    "arm_flex_joint": -0.052765101194381714,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.012125796638429165,
+    "base_l_passive_wheel_x_frame_joint": -4.982711107004434e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.016184870153665543,
+    "base_l_passive_wheel_z_joint": -1.144480484072119e-05,
+    "base_r_drive_wheel_joint": -0.012110606767237186,
+    "base_r_passive_wheel_x_frame_joint": -3.6903122236253694e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.016154494136571884,
+    "base_r_passive_wheel_z_joint": -2.082286482618656e-05,
+    "base_roll_joint": -0.003117477288469672,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -6.337257218547165e-05,
+    "head_tilt_joint": 0.0068107182160019875,
+    "odom_t_joint": 0.0031200102530419827,
+    "odom_x_joint": -0.00048503599828109145,
+    "odom_y_joint": 4.569529039599729e-07,
+    "torso_lift_joint": -7.600013396391603e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.506173849105835,
+     0.05360126495361328,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -2.9802322387695312e-08,
+     0.4628080427646637,
+     0.8864585757255554
+    ]
+   }
+  },
+  {
+   "index": 64,
+   "joint_pos": {
+    "arm_flex_joint": -0.05476220324635506,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.1325336691679275e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.659735649156384e-14,
+    "base_l_passive_wheel_y_frame_joint": 6.670705654521214e-14,
+    "base_l_passive_wheel_z_joint": -1.4196242403841097e-08,
+    "base_r_drive_wheel_joint": 1.1325336691679275e-13,
+    "base_r_passive_wheel_x_frame_joint": -1.0299450535326566e-14,
+    "base_r_passive_wheel_y_frame_joint": 6.210977505959406e-14,
+    "base_r_passive_wheel_z_joint": -1.4312728779941608e-08,
+    "base_roll_joint": -3.1460676837014034e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.34981256048195e-05,
+    "head_tilt_joint": 0.009091254323720932,
+    "odom_t_joint": 0.004192535299807787,
+    "odom_x_joint": -0.0007192475022748113,
+    "odom_y_joint": 0.00016618578229099512,
+    "torso_lift_joint": -7.793198308903015e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.36452198028564453,
+     0.036606788635253906,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     2.60770320892334e-08,
+     -0.06152904033660889,
+     0.9981052875518799
+    ]
+   }
+  },
+  {
+   "index": 65,
+   "joint_pos": {
+    "arm_flex_joint": -0.04691612347960472,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 9.116380474951877e-14,
+    "base_l_passive_wheel_x_frame_joint": -1.6063520414007215e-13,
+    "base_l_passive_wheel_y_frame_joint": 5.213261463146712e-14,
+    "base_l_passive_wheel_z_joint": -1.4311142493284024e-08,
+    "base_r_drive_wheel_joint": 9.116380474951877e-14,
+    "base_r_passive_wheel_x_frame_joint": -1.6461419900803964e-13,
+    "base_r_passive_wheel_y_frame_joint": 5.1078139927298455e-14,
+    "base_r_passive_wheel_z_joint": -1.4424666794354835e-08,
+    "base_roll_joint": -3.203501182724722e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.349714335054159e-05,
+    "head_tilt_joint": 0.009091285057365894,
+    "odom_t_joint": 0.004183304961770773,
+    "odom_x_joint": -0.0007185882423073053,
+    "odom_y_joint": 0.00016627166769467294,
+    "torso_lift_joint": -8.344406832172524e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5408768653869629,
+     0.08730149269104004,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.5608847737312317,
+     0.8278939127922058
+    ]
+   }
+  },
+  {
+   "index": 66,
+   "joint_pos": {
+    "arm_flex_joint": -0.05441713333129883,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.6660475353914156e-13,
+    "base_l_passive_wheel_x_frame_joint": 2.0387103192697625e-13,
+    "base_l_passive_wheel_y_frame_joint": -9.417831369363389e-14,
+    "base_l_passive_wheel_z_joint": -1.423055984162147e-08,
+    "base_r_drive_wheel_joint": -1.6660475353914156e-13,
+    "base_r_passive_wheel_x_frame_joint": 1.5094156935631375e-13,
+    "base_r_passive_wheel_y_frame_joint": -9.440962145087009e-14,
+    "base_r_passive_wheel_z_joint": -1.431915030991604e-08,
+    "base_roll_joint": -3.157918399665505e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.349759445991367e-05,
+    "head_tilt_joint": 0.00909125804901123,
+    "odom_t_joint": 0.004188354592770338,
+    "odom_x_joint": -0.0007189706084318459,
+    "odom_y_joint": 0.0001662212162045762,
+    "torso_lift_joint": -7.757030018318289e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.42125511169433594,
+     0.09538531303405762,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.7634416818618774,
+     0.6458767652511597
+    ]
+   }
+  },
+  {
+   "index": 67,
+   "joint_pos": {
+    "arm_flex_joint": -0.053430791944265366,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.723828649610349e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.5541683066368217e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.521611883801427e-13,
+    "base_l_passive_wheel_z_joint": -1.3960360867315558e-08,
+    "base_r_drive_wheel_joint": 2.723828649610349e-13,
+    "base_r_passive_wheel_x_frame_joint": 1.6569327832526015e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.5537762320261966e-13,
+    "base_r_passive_wheel_z_joint": -1.4087994770761725e-08,
+    "base_roll_joint": -3.1493986170971766e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.349211566383019e-05,
+    "head_tilt_joint": 0.009091260842978954,
+    "odom_t_joint": 0.004124742932617664,
+    "odom_x_joint": -0.0007139816298149526,
+    "odom_y_joint": 0.00016677464009262621,
+    "torso_lift_joint": -7.1630412712409e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5261240005493164,
+     0.13734984397888184,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     -1.4901161193847656e-08,
+     0.2217896580696106,
+     0.9750944375991821
+    ]
+   }
+  },
+  {
+   "index": 68,
+   "joint_pos": {
+    "arm_flex_joint": -0.045947398990392685,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.2025064335285532e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.5288215571979125e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.3219130922271366e-13,
+    "base_l_passive_wheel_z_joint": -1.4499987877059084e-08,
+    "base_r_drive_wheel_joint": 2.2025064335285532e-13,
+    "base_r_passive_wheel_x_frame_joint": 1.4218129711779381e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.1869057982543535e-13,
+    "base_r_passive_wheel_z_joint": -1.4584052188126861e-08,
+    "base_roll_joint": -3.2621348509564996e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.350131247425452e-05,
+    "head_tilt_joint": 0.009091278538107872,
+    "odom_t_joint": 0.004230620339512825,
+    "odom_x_joint": -0.0007222184212878346,
+    "odom_y_joint": 0.00016586251149419695,
+    "torso_lift_joint": -7.722244510510734e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.39683353900909424,
+     0.08720254898071289,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.8038287162780762,
+     0.5948607921600342
+    ]
+   }
+  },
+  {
+   "index": 69,
+   "joint_pos": {
+    "arm_flex_joint": -0.050913821905851364,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.337851930816516e-14,
+    "base_l_passive_wheel_x_frame_joint": -2.557478697134269e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.5605463969670108e-14,
+    "base_l_passive_wheel_z_joint": -1.3979704505118207e-08,
+    "base_r_drive_wheel_joint": 2.337851930816516e-14,
+    "base_r_passive_wheel_x_frame_joint": -1.9197854026972716e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.1651963099349079e-14,
+    "base_r_passive_wheel_z_joint": -1.4047369489844641e-08,
+    "base_roll_joint": -3.119755274383351e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.349012932740152e-05,
+    "head_tilt_joint": 0.009091285988688469,
+    "odom_t_joint": 0.004091666545718908,
+    "odom_x_joint": -0.0007114066975191236,
+    "odom_y_joint": 0.0001670634956099093,
+    "torso_lift_joint": -7.771533971911992e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4443548917770386,
+     0.1464824676513672,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     5.960464477539063e-08,
+     -0.9615156650543213,
+     0.2747502624988556
+    ]
+   }
+  },
+  {
+   "index": 70,
+   "joint_pos": {
+    "arm_flex_joint": -0.05032096058130264,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 6.839257079508526e-14,
+    "base_l_passive_wheel_x_frame_joint": -1.7721994661698548e-13,
+    "base_l_passive_wheel_y_frame_joint": 3.798722539869251e-14,
+    "base_l_passive_wheel_z_joint": -1.4116940505459752e-08,
+    "base_r_drive_wheel_joint": 6.839257079508526e-14,
+    "base_r_passive_wheel_x_frame_joint": -1.6386706173845272e-13,
+    "base_r_passive_wheel_y_frame_joint": 3.9305740601311076e-14,
+    "base_r_passive_wheel_z_joint": -1.424258933013789e-08,
+    "base_roll_joint": -3.128630851279013e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.349533891305327e-05,
+    "head_tilt_joint": 0.009091285057365894,
+    "odom_t_joint": 0.004157812800258398,
+    "odom_x_joint": -0.0007165457354858518,
+    "odom_y_joint": 0.00016649691679049283,
+    "torso_lift_joint": -7.151084724377199e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3843628168106079,
+     0.09589564800262451,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.8805222511291504,
+     0.474004864692688
+    ]
+   }
+  },
+  {
+   "index": 71,
+   "joint_pos": {
+    "arm_flex_joint": -0.04678799584507942,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.1511954312991984e-13,
+    "base_l_passive_wheel_x_frame_joint": -2.1618030445185593e-13,
+    "base_l_passive_wheel_y_frame_joint": 6.471265987266148e-14,
+    "base_l_passive_wheel_z_joint": -1.4085973276678487e-08,
+    "base_r_drive_wheel_joint": 1.1511954312991984e-13,
+    "base_r_passive_wheel_x_frame_joint": -2.235920731332927e-13,
+    "base_r_passive_wheel_y_frame_joint": 6.550972465229135e-14,
+    "base_r_passive_wheel_z_joint": -1.417834472050572e-08,
+    "base_roll_joint": -3.1424300686921924e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.349411655217409e-05,
+    "head_tilt_joint": 0.009091299958527088,
+    "odom_t_joint": 0.004143462982028723,
+    "odom_x_joint": -0.0007154077175073326,
+    "odom_y_joint": 0.00016662180132698268,
+    "torso_lift_joint": -7.730161510899336e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4488179683685303,
+     0.17508959770202637,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     -5.960464477539063e-08,
+     0.6359222531318665,
+     0.771753191947937
+    ]
+   }
+  },
+  {
+   "index": 72,
+   "joint_pos": {
+    "arm_flex_joint": -0.054787375032901764,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.01627144031226635,
+    "base_l_passive_wheel_x_frame_joint": -5.73254183109384e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.02158554270863533,
+    "base_l_passive_wheel_z_joint": -1.672013422648888e-05,
+    "base_r_drive_wheel_joint": -0.01625169813632965,
+    "base_r_passive_wheel_x_frame_joint": -6.714877235936001e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.021608460694551468,
+    "base_r_passive_wheel_z_joint": -2.968953594972845e-05,
+    "base_roll_joint": -0.004199700430035591,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.368609269382432e-05,
+    "head_tilt_joint": 0.009091593325138092,
+    "odom_t_joint": 0.004201674833893776,
+    "odom_x_joint": -0.0006505128112621605,
+    "odom_y_joint": 5.753898904004018e-07,
+    "torso_lift_joint": -6.939008256878765e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.41462206840515137,
+     0.14995312690734863,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     0.9883958101272583,
+     0.1519005298614502
+    ]
+   }
+  },
+  {
+   "index": 73,
+   "joint_pos": {
+    "arm_flex_joint": -0.04911937564611435,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.01624685898423195,
+    "base_l_passive_wheel_x_frame_joint": -1.3557007150666323e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.021618260070681572,
+    "base_l_passive_wheel_z_joint": -1.550606611999683e-05,
+    "base_r_drive_wheel_joint": -0.016227981075644493,
+    "base_r_passive_wheel_x_frame_joint": -3.8906375266378745e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.021561089903116226,
+    "base_r_passive_wheel_z_joint": -3.0801664252066985e-05,
+    "base_roll_joint": -0.004192303866147995,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.372788579436019e-05,
+    "head_tilt_joint": 0.00909158494323492,
+    "odom_t_joint": 0.004195172805339098,
+    "odom_x_joint": -0.0006495419656857848,
+    "odom_y_joint": 2.553319404796639e-07,
+    "torso_lift_joint": -8.110690452589608e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.385522723197937,
+     0.03946208953857422,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.36329853534698486,
+     0.9316728115081787
+    ]
+   }
+  },
+  {
+   "index": 74,
+   "joint_pos": {
+    "arm_flex_joint": -0.051547955721616745,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.01619764417409897,
+    "base_l_passive_wheel_x_frame_joint": -7.9773657489568e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.0214985478669405,
+    "base_l_passive_wheel_z_joint": -1.749041985021904e-05,
+    "base_r_drive_wheel_joint": -0.01615656353533268,
+    "base_r_passive_wheel_x_frame_joint": -9.608468826627359e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.02148636430501938,
+    "base_r_passive_wheel_z_joint": -3.0638420867035165e-05,
+    "base_roll_joint": -0.004136944655328989,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.369528222829103e-05,
+    "head_tilt_joint": 0.009091567248106003,
+    "odom_t_joint": 0.004143344704061747,
+    "odom_x_joint": -0.0006471126107499003,
+    "odom_y_joint": 6.367836817844363e-07,
+    "torso_lift_joint": -7.610866381568826e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4358084201812744,
+     -0.03616809844970703,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.43745332956314087,
+     0.8992412090301514
+    ]
+   }
+  },
+  {
+   "index": 75,
+   "joint_pos": {
+    "arm_flex_joint": -0.04551884904503822,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.016194313764572144,
+    "base_l_passive_wheel_x_frame_joint": -4.6510165702784434e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.0215271208435297,
+    "base_l_passive_wheel_z_joint": -2.1059695427538827e-05,
+    "base_r_drive_wheel_joint": -0.01617353968322277,
+    "base_r_passive_wheel_x_frame_joint": -6.3812512962613255e-06,
+    "base_r_passive_wheel_y_frame_joint": -0.02153020352125168,
+    "base_r_passive_wheel_z_joint": -2.9325297873583622e-05,
+    "base_roll_joint": -0.004154966678470373,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.369956049136817e-05,
+    "head_tilt_joint": 0.009091581217944622,
+    "odom_t_joint": 0.004158817231655121,
+    "odom_x_joint": -0.0006473764660768211,
+    "odom_y_joint": 5.877688522559765e-07,
+    "torso_lift_joint": -7.543908830953683e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4654868245124817,
+     0.09746408462524414,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.5912342667579651,
+     0.8064998984336853
+    ]
+   }
+  },
+  {
+   "index": 76,
+   "joint_pos": {
+    "arm_flex_joint": -0.04534398391842842,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.0163049828261137,
+    "base_l_passive_wheel_x_frame_joint": -2.201265306212008e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.021751072257757187,
+    "base_l_passive_wheel_z_joint": -1.6264308214886114e-05,
+    "base_r_drive_wheel_joint": -0.01629006862640381,
+    "base_r_passive_wheel_x_frame_joint": -2.869644777092617e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.02172744646668434,
+    "base_r_passive_wheel_z_joint": -2.9044038456049748e-05,
+    "base_roll_joint": -0.004215294495224953,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.367779810214415e-05,
+    "head_tilt_joint": 0.009091559797525406,
+    "odom_t_joint": 0.004218074958771467,
+    "odom_x_joint": -0.0006521960604004562,
+    "odom_y_joint": 4.996913389732072e-07,
+    "torso_lift_joint": -6.948896458247589e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.44925594329833984,
+     0.15307354927062988,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     -0.9060704708099365,
+     0.42312681674957275
+    ]
+   }
+  },
+  {
+   "index": 77,
+   "joint_pos": {
+    "arm_flex_joint": -0.05082946643233299,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.01626795344054699,
+    "base_l_passive_wheel_x_frame_joint": -2.0492743715294637e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.021694717928767204,
+    "base_l_passive_wheel_z_joint": -1.599964343768079e-05,
+    "base_r_drive_wheel_joint": -0.016244158148765564,
+    "base_r_passive_wheel_x_frame_joint": -3.300243042758666e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.021649068221449852,
+    "base_r_passive_wheel_z_joint": -2.778552516247146e-05,
+    "base_roll_joint": -0.004185869358479977,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.371874719159678e-05,
+    "head_tilt_joint": 0.0090915746986866,
+    "odom_t_joint": 0.004189266823232174,
+    "odom_x_joint": -0.0006504770717583597,
+    "odom_y_joint": 1.9393840489101422e-07,
+    "torso_lift_joint": -7.537032664650667e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4949221611022949,
+     0.11089444160461426,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.7581037282943726,
+     0.6521340608596802
+    ]
+   }
+  },
+  {
+   "index": 78,
+   "joint_pos": {
+    "arm_flex_joint": -0.04522668570280075,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.016223030164837837,
+    "base_l_passive_wheel_x_frame_joint": -8.268136298283935e-06,
+    "base_l_passive_wheel_y_frame_joint": -0.02162122167646885,
+    "base_l_passive_wheel_z_joint": -1.5587629604851827e-05,
+    "base_r_drive_wheel_joint": -0.01621169224381447,
+    "base_r_passive_wheel_x_frame_joint": -2.4475639293086715e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.021622905507683754,
+    "base_r_passive_wheel_z_joint": -2.8223683329997584e-05,
+    "base_roll_joint": -0.004162709228694439,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.374065509997308e-05,
+    "head_tilt_joint": 0.009091558866202831,
+    "odom_t_joint": 0.004164375830441713,
+    "odom_x_joint": -0.0006485682097263634,
+    "odom_y_joint": 2.1201597633080382e-07,
+    "torso_lift_joint": -7.553531689019621e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.49308085441589355,
+     0.01609659194946289,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     -5.960464477539063e-08,
+     -0.6745274066925049,
+     0.7382497787475586
+    ]
+   }
+  },
+  {
+   "index": 79,
+   "joint_pos": {
+    "arm_flex_joint": -0.045672912150621414,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.016244634985923767,
+    "base_l_passive_wheel_x_frame_joint": -7.501936488552019e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.02166951820254326,
+    "base_l_passive_wheel_z_joint": -1.6071942809503525e-05,
+    "base_r_drive_wheel_joint": -0.016213251277804375,
+    "base_r_passive_wheel_x_frame_joint": -7.712373189860955e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.02164550870656967,
+    "base_r_passive_wheel_z_joint": -2.7865902666235343e-05,
+    "base_roll_joint": -0.004175367299467325,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -8.374047320103273e-05,
+    "head_tilt_joint": 0.009091582149267197,
+    "odom_t_joint": 0.004180011805146933,
+    "odom_x_joint": -0.0006493765977211297,
+    "odom_y_joint": 3.7490625004465983e-07,
+    "torso_lift_joint": -7.560097547987255e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4666330814361572,
+     0.10611796379089355,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.9536846280097961,
+     0.30080825090408325
+    ]
+   }
+  },
+  {
+   "index": 80,
+   "joint_pos": {
+    "arm_flex_joint": -0.05121380835771561,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.8760740302849882e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.284991129344229e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.0633562173151256e-13,
+    "base_l_passive_wheel_z_joint": -1.8179433070031337e-08,
+    "base_r_drive_wheel_joint": 1.8760740302849882e-13,
+    "base_r_passive_wheel_x_frame_joint": 9.618943418469514e-14,
+    "base_r_passive_wheel_y_frame_joint": 1.0600605815239486e-13,
+    "base_r_passive_wheel_z_joint": -1.831640794591749e-08,
+    "base_roll_joint": -3.899664807249792e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010388265218352899,
+    "head_tilt_joint": 0.011382878758013248,
+    "odom_t_joint": 0.005264021921902895,
+    "odom_x_joint": -0.0009026455227285624,
+    "odom_y_joint": 0.00020687677897512913,
+    "torso_lift_joint": -7.727861683903825e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.37640953063964844,
+     0.01304006576538086,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     5.960464477539063e-08,
+     0.31008559465408325,
+     0.9507086277008057
+    ]
+   }
+  },
+  {
+   "index": 81,
+   "joint_pos": {
+    "arm_flex_joint": -0.051686931401491165,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 8.377258847551416e-14,
+    "base_l_passive_wheel_x_frame_joint": 5.231744399682159e-14,
+    "base_l_passive_wheel_y_frame_joint": 4.78170935735555e-14,
+    "base_l_passive_wheel_z_joint": -1.7703348120789997e-08,
+    "base_r_drive_wheel_joint": 8.377258847551416e-14,
+    "base_r_passive_wheel_x_frame_joint": 4.652579184546632e-14,
+    "base_r_passive_wheel_y_frame_joint": 4.6969525301478535e-14,
+    "base_r_passive_wheel_z_joint": -1.7849824729410102e-08,
+    "base_roll_joint": -3.85209932574071e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010387832298874855,
+    "head_tilt_joint": 0.011382936500012875,
+    "odom_t_joint": 0.0052079395391047,
+    "odom_x_joint": -0.0008982998551800847,
+    "odom_y_joint": 0.00020737090380862355,
+    "torso_lift_joint": -7.7913175910993e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5462856292724609,
+     0.17194175720214844,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.8505051732063293,
+     0.5259667038917542
+    ]
+   }
+  },
+  {
+   "index": 82,
+   "joint_pos": {
+    "arm_flex_joint": -0.05475488305091858,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -1.5038699994508742e-13,
+    "base_l_passive_wheel_x_frame_joint": 1.323362263955935e-13,
+    "base_l_passive_wheel_y_frame_joint": -8.559091071525318e-14,
+    "base_l_passive_wheel_z_joint": -1.818514405727001e-08,
+    "base_r_drive_wheel_joint": -1.5038699994508742e-13,
+    "base_r_passive_wheel_x_frame_joint": 7.87957616906268e-14,
+    "base_r_passive_wheel_y_frame_joint": -8.474614781629752e-14,
+    "base_r_passive_wheel_z_joint": -1.8302154458638142e-08,
+    "base_roll_joint": -3.9027501770760864e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010388233204139397,
+    "head_tilt_joint": 0.011382879689335823,
+    "odom_t_joint": 0.005257810931652784,
+    "odom_x_joint": -0.0009022231097333133,
+    "odom_y_joint": 0.00020692782709375024,
+    "torso_lift_joint": -7.721908668045785e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3831305503845215,
+     0.011472940444946289,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     5.960464477539063e-08,
+     -0.9031237363815308,
+     0.4293805658817291
+    ]
+   }
+  },
+  {
+   "index": 83,
+   "joint_pos": {
+    "arm_flex_joint": -0.04887085780501366,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 3.18078517084347e-13,
+    "base_l_passive_wheel_x_frame_joint": 4.3032748588481273e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.7786183496067837e-13,
+    "base_l_passive_wheel_z_joint": -1.7871053969997774e-08,
+    "base_r_drive_wheel_joint": 3.18078517084347e-13,
+    "base_r_passive_wheel_x_frame_joint": 4.114484089805942e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.81275621683602e-13,
+    "base_r_passive_wheel_z_joint": -1.8033331272704345e-08,
+    "base_roll_joint": -3.893983375746757e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010387594375060871,
+    "head_tilt_joint": 0.01138288900256157,
+    "odom_t_joint": 0.005188360810279846,
+    "odom_x_joint": -0.0008967057801783085,
+    "odom_y_joint": 0.00020754759316332638,
+    "torso_lift_joint": -7.719446748488679e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5252785682678223,
+     0.05197930335998535,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     5.960464477539063e-08,
+     -0.6259170770645142,
+     0.779889702796936
+    ]
+   }
+  },
+  {
+   "index": 84,
+   "joint_pos": {
+    "arm_flex_joint": -0.04927729442715645,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.901386085254378e-13,
+    "base_l_passive_wheel_x_frame_joint": -1.515511078176851e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.1637092927740261e-13,
+    "base_l_passive_wheel_z_joint": -1.7831354170994018e-08,
+    "base_r_drive_wheel_joint": 1.901386085254378e-13,
+    "base_r_passive_wheel_x_frame_joint": -1.6775994384887055e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.0072487548890008e-13,
+    "base_r_passive_wheel_z_joint": -1.792968085112534e-08,
+    "base_roll_joint": -3.876202754327096e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010388228838564828,
+    "head_tilt_joint": 0.011382883414626122,
+    "odom_t_joint": 0.005249427631497383,
+    "odom_x_joint": -0.0009014864335767925,
+    "odom_y_joint": 0.00020700292952824384,
+    "torso_lift_joint": -8.41696767839295e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3512333631515503,
+     0.1344766616821289,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     5.960464477539063e-08,
+     0.4103698134422302,
+     0.9119192361831665
+    ]
+   }
+  },
+  {
+   "index": 85,
+   "joint_pos": {
+    "arm_flex_joint": -0.048640646040439606,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -2.4792445996028346e-14,
+    "base_l_passive_wheel_x_frame_joint": 9.461551144342509e-15,
+    "base_l_passive_wheel_y_frame_joint": -9.112657426335515e-15,
+    "base_l_passive_wheel_z_joint": -1.7668698504280655e-08,
+    "base_r_drive_wheel_joint": -2.4792445996028346e-14,
+    "base_r_passive_wheel_x_frame_joint": 7.136003891744166e-14,
+    "base_r_passive_wheel_y_frame_joint": -1.7477005289485113e-14,
+    "base_r_passive_wheel_z_joint": -1.7762699755508038e-08,
+    "base_roll_joint": -3.835982715827413e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010387292422819883,
+    "head_tilt_joint": 0.011382927186787128,
+    "odom_t_joint": 0.005140283610671759,
+    "odom_x_joint": -0.0008929946343414485,
+    "odom_y_joint": 0.00020797034085262567,
+    "torso_lift_joint": -7.738544804958281e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5125792026519775,
+     0.16753768920898438,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     -0.9294472932815552,
+     0.3689548969268799
+    ]
+   }
+  },
+  {
+   "index": 86,
+   "joint_pos": {
+    "arm_flex_joint": -0.04907308891415596,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.3540437454812645e-14,
+    "base_l_passive_wheel_x_frame_joint": -4.265971256800505e-13,
+    "base_l_passive_wheel_y_frame_joint": 6.736982848621958e-15,
+    "base_l_passive_wheel_z_joint": -1.7786899064731188e-08,
+    "base_r_drive_wheel_joint": 1.3540437454812645e-14,
+    "base_r_passive_wheel_x_frame_joint": -3.8708248303702397e-13,
+    "base_r_passive_wheel_y_frame_joint": 8.500888727214044e-15,
+    "base_r_passive_wheel_z_joint": -1.7944467245456508e-08,
+    "base_roll_joint": -3.839257260551676e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010387785732746124,
+    "head_tilt_joint": 0.011382908560335636,
+    "odom_t_joint": 0.005202888045459986,
+    "odom_x_joint": -0.0008978963596746325,
+    "odom_y_joint": 0.00020742425112985075,
+    "torso_lift_joint": -7.780679989188855e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4603770971298218,
+     0.09865844249725342,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     0.9642889499664307,
+     0.2648524045944214
+    ]
+   }
+  },
+  {
+   "index": 87,
+   "joint_pos": {
+    "arm_flex_joint": -0.0521201491355896,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 1.0801944869175475e-13,
+    "base_l_passive_wheel_x_frame_joint": -2.1391067628155624e-13,
+    "base_l_passive_wheel_y_frame_joint": 6.173846292057208e-14,
+    "base_l_passive_wheel_z_joint": -1.7545838559840377e-08,
+    "base_r_drive_wheel_joint": 1.0801944869175475e-13,
+    "base_r_passive_wheel_x_frame_joint": -2.414694149927704e-13,
+    "base_r_passive_wheel_y_frame_joint": 6.064599370652138e-14,
+    "base_r_passive_wheel_z_joint": -1.7668870810894077e-08,
+    "base_roll_joint": -3.810663474723697e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010387531801825389,
+    "head_tilt_joint": 0.011382952332496643,
+    "odom_t_joint": 0.0051673105917871,
+    "odom_x_joint": -0.0008950534975156188,
+    "odom_y_joint": 0.0002077328390441835,
+    "torso_lift_joint": -7.187113681972335e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.37984931468963623,
+     -0.02747178077697754,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     -0.8790583610534668,
+     0.476714164018631
+    ]
+   }
+  },
+  {
+   "index": 88,
+   "joint_pos": {
+    "arm_flex_joint": -0.051868777722120285,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.02041643112897873,
+    "base_l_passive_wheel_x_frame_joint": 0.00024318273062817752,
+    "base_l_passive_wheel_y_frame_joint": -0.027039363980293274,
+    "base_l_passive_wheel_z_joint": -2.3540806068922393e-05,
+    "base_r_drive_wheel_joint": -0.020393261685967445,
+    "base_r_passive_wheel_x_frame_joint": -5.040308678871952e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.02713467739522457,
+    "base_r_passive_wheel_z_joint": -3.633645610534586e-05,
+    "base_roll_joint": -0.0052702343091368675,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010412079427624121,
+    "head_tilt_joint": 0.011383295990526676,
+    "odom_t_joint": 0.005273572169244289,
+    "odom_x_joint": -0.0008162535959854722,
+    "odom_y_joint": 5.145077466295334e-07,
+    "torso_lift_joint": -6.952095010781534e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.47290676832199097,
+     0.03964090347290039,
+     0.625
+    ],
+    "quat_xyzw": [
+     -2.9802322387695312e-08,
+     0.0,
+     -0.9533162117004395,
+     0.30197393894195557
+    ]
+   }
+  },
+  {
+   "index": 89,
+   "joint_pos": {
+    "arm_flex_joint": -0.0548400953412056,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.02032858319580555,
+    "base_l_passive_wheel_x_frame_joint": -1.482861625845544e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.02705170400440693,
+    "base_l_passive_wheel_z_joint": -1.9394030459807254e-05,
+    "base_r_drive_wheel_joint": -0.020308922976255417,
+    "base_r_passive_wheel_x_frame_joint": -1.3091306755086407e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.026988044381141663,
+    "base_r_passive_wheel_z_joint": -3.7851426895940676e-05,
+    "base_roll_joint": -0.005230845883488655,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010415980796096846,
+    "head_tilt_joint": 0.01138328481465578,
+    "odom_t_joint": 0.005233352072536945,
+    "odom_x_joint": -0.0008127360488288105,
+    "odom_y_joint": 2.290549474537329e-07,
+    "torso_lift_joint": -7.639784360691237e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.41524797677993774,
+     0.14695465564727783,
+     0.625
+    ],
+    "quat_xyzw": [
+     2.9802322387695312e-08,
+     0.0,
+     -0.8883117437362671,
+     0.4592409133911133
+    ]
+   }
+  },
+  {
+   "index": 90,
+   "joint_pos": {
+    "arm_flex_joint": -0.05171644315123558,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.020311787724494934,
+    "base_l_passive_wheel_x_frame_joint": -8.630962838651612e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.026973048225045204,
+    "base_l_passive_wheel_z_joint": -2.1695159375667572e-05,
+    "base_r_drive_wheel_joint": -0.02027147449553013,
+    "base_r_passive_wheel_x_frame_joint": -0.00010159532394027337,
+    "base_r_passive_wheel_y_frame_joint": -0.02696814015507698,
+    "base_r_passive_wheel_z_joint": -3.80072851839941e-05,
+    "base_roll_joint": -0.005189116578549147,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010413498966954648,
+    "head_tilt_joint": 0.011383258737623692,
+    "odom_t_joint": 0.005196026526391506,
+    "odom_x_joint": -0.0008117790566757321,
+    "odom_y_joint": 5.660097599502478e-07,
+    "torso_lift_joint": -7.000384716349117e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4393988847732544,
+     0.14145374298095703,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     -5.960464477539063e-08,
+     -0.7397267818450928,
+     0.6729073524475098
+    ]
+   }
+  },
+  {
+   "index": 91,
+   "joint_pos": {
+    "arm_flex_joint": -0.04850763827562332,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.02022954821586609,
+    "base_l_passive_wheel_x_frame_joint": -8.917277227737941e-06,
+    "base_l_passive_wheel_y_frame_joint": -0.026908406987786293,
+    "base_l_passive_wheel_z_joint": -2.5225013814633712e-05,
+    "base_r_drive_wheel_joint": -0.020213723182678223,
+    "base_r_passive_wheel_x_frame_joint": 3.533551534928847e-06,
+    "base_r_passive_wheel_y_frame_joint": -0.026910200715065002,
+    "base_r_passive_wheel_z_joint": -3.6835757782682776e-05,
+    "base_roll_joint": -0.005172730423510075,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010411086987005547,
+    "head_tilt_joint": 0.01138328481465578,
+    "odom_t_joint": 0.005175271071493626,
+    "odom_x_joint": -0.0008091435884125531,
+    "odom_y_joint": 5.534811293728126e-07,
+    "torso_lift_joint": -7.69246166765214e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.40248924493789673,
+     0.07522773742675781,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.8660395741462708,
+     0.4999755024909973
+    ]
+   }
+  },
+  {
+   "index": 92,
+   "joint_pos": {
+    "arm_flex_joint": -0.053038012236356735,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.02035757713019848,
+    "base_l_passive_wheel_x_frame_joint": -6.286585266934708e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.027141626924276352,
+    "base_l_passive_wheel_z_joint": -1.9558558051357977e-05,
+    "base_r_drive_wheel_joint": -0.020338037982583046,
+    "base_r_passive_wheel_x_frame_joint": -3.826816100627184e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.027132553979754448,
+    "base_r_passive_wheel_z_joint": -3.573225694708526e-05,
+    "base_roll_joint": -0.005229876842349768,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010413446580059826,
+    "head_tilt_joint": 0.01138326432555914,
+    "odom_t_joint": 0.00523349829018116,
+    "odom_x_joint": -0.000814060855191201,
+    "odom_y_joint": 3.4363452527941263e-07,
+    "torso_lift_joint": -7.622791287076325e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.39148807525634766,
+     0.10549163818359375,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     0.0,
+     0.5599845051765442,
+     0.8285030126571655
+    ]
+   }
+  },
+  {
+   "index": 93,
+   "joint_pos": {
+    "arm_flex_joint": -0.05405987426638603,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.020369790494441986,
+    "base_l_passive_wheel_x_frame_joint": -1.45270596476621e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.02716241590678692,
+    "base_l_passive_wheel_z_joint": -2.00648391910363e-05,
+    "base_r_drive_wheel_joint": -0.02035493589937687,
+    "base_r_passive_wheel_x_frame_joint": -1.8885866666096263e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.02713358774781227,
+    "base_r_passive_wheel_z_joint": -3.490822928142734e-05,
+    "base_roll_joint": -0.005235655698925257,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010415621363790706,
+    "head_tilt_joint": 0.01138327457010746,
+    "odom_t_joint": 0.005237687844783068,
+    "odom_x_joint": -0.0008147152257151902,
+    "odom_y_joint": 2.5166244199681387e-07,
+    "torso_lift_joint": -6.988564171805933e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.4008197784423828,
+     -0.025111913681030273,
+     0.625
+    ],
+    "quat_xyzw": [
+     -5.960464477539063e-08,
+     0.0,
+     0.8060581088066101,
+     0.5918365716934204
+    ]
+   }
+  },
+  {
+   "index": 94,
+   "joint_pos": {
+    "arm_flex_joint": -0.049403026700019836,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.020266249775886536,
+    "base_l_passive_wheel_x_frame_joint": -7.104654287104495e-06,
+    "base_l_passive_wheel_y_frame_joint": -0.02702493406832218,
+    "base_l_passive_wheel_z_joint": -1.9430572137935087e-05,
+    "base_r_drive_wheel_joint": -0.02025521919131279,
+    "base_r_passive_wheel_x_frame_joint": -2.6224688554066233e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.027023591101169586,
+    "base_r_passive_wheel_z_joint": -3.5338995076017454e-05,
+    "base_roll_joint": -0.0051774089224636555,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010417828889330849,
+    "head_tilt_joint": 0.011383275501430035,
+    "odom_t_joint": 0.005179122556000948,
+    "odom_x_joint": -0.0008104114676825702,
+    "odom_y_joint": 1.678007777172752e-07,
+    "torso_lift_joint": -7.632639520416262e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.3613166809082031,
+     0.1156778335571289,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.652495265007019,
+     0.7577928304672241
+    ]
+   }
+  },
+  {
+   "index": 95,
+   "joint_pos": {
+    "arm_flex_joint": -0.05323043093085289,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -0.02029808610677719,
+    "base_l_passive_wheel_x_frame_joint": -8.348379196831957e-05,
+    "base_l_passive_wheel_y_frame_joint": -0.02707499824464321,
+    "base_l_passive_wheel_z_joint": -1.9847433577524498e-05,
+    "base_r_drive_wheel_joint": -0.020266618579626083,
+    "base_r_passive_wheel_x_frame_joint": -8.128338231472299e-05,
+    "base_r_passive_wheel_y_frame_joint": -0.02705199271440506,
+    "base_r_passive_wheel_z_joint": -3.52851529896725e-05,
+    "base_roll_joint": -0.005192036274820566,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00010418597958050668,
+    "head_tilt_joint": 0.01138329692184925,
+    "odom_t_joint": 0.005197407212108374,
+    "odom_x_joint": -0.0008114076917991042,
+    "odom_y_joint": 3.7255273355185636e-07,
+    "torso_lift_joint": -7.633517706828741e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5392100811004639,
+     0.13966059684753418,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     0.8324628472328186,
+     0.5540809035301208
+    ]
+   }
+  },
+  {
+   "index": 96,
+   "joint_pos": {
+    "arm_flex_joint": -0.05388757213950157,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 2.347415339366832e-13,
+    "base_l_passive_wheel_x_frame_joint": 2.889344850615788e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.3412060633107015e-13,
+    "base_l_passive_wheel_z_joint": -2.166519763591168e-08,
+    "base_r_drive_wheel_joint": 2.347415339366832e-13,
+    "base_r_passive_wheel_x_frame_joint": 2.5582701647201833e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.3184853870588237e-13,
+    "base_r_passive_wheel_z_joint": -2.1821817242084762e-08,
+    "base_roll_joint": -4.55555746157188e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00012434036761987954,
+    "head_tilt_joint": 0.013685377314686775,
+    "odom_t_joint": 0.006314363330602646,
+    "odom_x_joint": -0.001085174037143588,
+    "odom_y_joint": 0.0002475151850376278,
+    "torso_lift_joint": -7.153423964290084e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.5082015991210938,
+     0.14785265922546387,
+     0.625
+    ],
+    "quat_xyzw": [
+     5.960464477539063e-08,
+     0.0,
+     0.641499936580658,
+     0.7671229839324951
+    ]
+   }
+  },
+  {
+   "index": 97,
+   "joint_pos": {
+    "arm_flex_joint": -0.04876038804650307,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 6.175429227229037e-14,
+    "base_l_passive_wheel_x_frame_joint": 1.9657112241655388e-14,
+    "base_l_passive_wheel_y_frame_joint": 3.500684849421995e-14,
+    "base_l_passive_wheel_z_joint": -2.1483510082020985e-08,
+    "base_r_drive_wheel_joint": 6.175429227229037e-14,
+    "base_r_passive_wheel_x_frame_joint": 2.996879816790504e-14,
+    "base_r_passive_wheel_y_frame_joint": 3.485068272380057e-14,
+    "base_r_passive_wheel_z_joint": -2.1666489047333926e-08,
+    "base_roll_joint": -4.5735407184110954e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00012433616211637855,
+    "head_tilt_joint": 0.013685446232557297,
+    "odom_t_joint": 0.006261144764721394,
+    "odom_x_joint": -0.0010809694649651647,
+    "odom_y_joint": 0.00024799274979159236,
+    "torso_lift_joint": -7.759849984800837e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.45603513717651367,
+     0.10535955429077148,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.35995733737945557,
+     0.9329687356948853
+    ]
+   }
+  },
+  {
+   "index": 98,
+   "joint_pos": {
+    "arm_flex_joint": -0.049088940024375916,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": -7.914075482191169e-14,
+    "base_l_passive_wheel_x_frame_joint": -6.0160847115652e-14,
+    "base_l_passive_wheel_y_frame_joint": -4.6421552582845416e-14,
+    "base_l_passive_wheel_z_joint": -2.1872041955361965e-08,
+    "base_r_drive_wheel_joint": -7.914075482191169e-14,
+    "base_r_passive_wheel_x_frame_joint": -9.507109997256707e-14,
+    "base_r_passive_wheel_y_frame_joint": -4.3491235325555586e-14,
+    "base_r_passive_wheel_z_joint": -2.201037396787342e-08,
+    "base_roll_joint": -4.596508006216027e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00012434176460374147,
+    "head_tilt_joint": 0.01368539035320282,
+    "odom_t_joint": 0.0063292705453932285,
+    "odom_x_joint": -0.0010863313218578696,
+    "odom_y_joint": 0.0002473877102602273,
+    "torso_lift_joint": -7.737883667147116e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.40926647186279297,
+     0.053253173828125,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.8528946042060852,
+     0.5220831036567688
+    ]
+   }
+  },
+  {
+   "index": 99,
+   "joint_pos": {
+    "arm_flex_joint": -0.05097135528922081,
+    "arm_lift_joint": 0.0,
+    "arm_roll_joint": 0.0,
+    "base_l_drive_wheel_joint": 3.3034629177107477e-13,
+    "base_l_passive_wheel_x_frame_joint": 2.9244239408560135e-13,
+    "base_l_passive_wheel_y_frame_joint": 1.8939804423152157e-13,
+    "base_l_passive_wheel_z_joint": -2.127032949772456e-08,
+    "base_r_drive_wheel_joint": 3.3034629177107477e-13,
+    "base_r_passive_wheel_x_frame_joint": 2.693424097036795e-13,
+    "base_r_passive_wheel_y_frame_joint": 1.8473709974958785e-13,
+    "base_r_passive_wheel_z_joint": -2.1443845810154016e-08,
+    "base_roll_joint": -4.513607927947305e-05,
+    "hand_l_distal_joint": -1.187000036239624,
+    "hand_l_mimic_distal_joint": 0.0,
+    "hand_l_proximal_joint": 1.100000023841858,
+    "hand_l_spring_proximal_joint": 0.0,
+    "hand_motor_joint": 1.100000023841858,
+    "hand_r_distal_joint": -1.187000036239624,
+    "hand_r_mimic_distal_joint": 0.0,
+    "hand_r_proximal_joint": 1.100000023841858,
+    "hand_r_spring_proximal_joint": 0.0,
+    "head_pan_joint": -0.00012433293159119785,
+    "head_tilt_joint": 0.013685418292880058,
+    "odom_t_joint": 0.006224708631634712,
+    "odom_x_joint": -0.001077998080290854,
+    "odom_y_joint": 0.00024832854978740215,
+    "torso_lift_joint": -7.771223109465097e-10,
+    "wrist_flex_joint": 0.0,
+    "wrist_roll_joint": 0.0
+   },
+   "object_params": {
+    "dynamic_friction": 1.0,
+    "mass": 0.10000000149011612,
+    "size": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "static_friction": 1.2000000476837158
+   },
+   "object_pose": {
+    "pos_env": [
+     0.38283824920654297,
+     -0.017620325088500977,
+     0.625
+    ],
+    "quat_xyzw": [
+     0.0,
+     0.0,
+     -0.7997324466705322,
+     0.6003565788269043
+    ]
+   }
+  }
+ ],
+ "family": "Grasp",
+ "generator": {
+  "captured_on": {
+   "cpu_arch": "aarch64",
+   "evaluated_at": "2026-11-06T06:18:45+00:00",
+   "hostname": "spark-1afb",
+   "isaaclab": "6.1.14",
+   "isaacsim": "6.0.1.0",
+   "torch": "2.10.0+cu130"
+  },
+  "commit": "b501ae94abb073f617b1b27ad09ae102e448c5ac",
+  "dirty": false,
+  "env_seed": 1000,
+  "eval_id": "HSR-Grasp-G5-Play-v0",
+  "eval_id_fingerprint": "8e58b77a6b8178b17e6830e71a38cedbb80da48a68a4ab0ec19d5264ac8f0d65",
+  "eval_id_fingerprint_portable": "39669eec416d776a6555f4a026daaf26ead599de941dc38dd30d0f79fc6aef0b",
+  "eval_id_fingerprint_recorded": "8e58b77a6b8178b17e6830e71a38cedbb80da48a68a4ab0ec19d5264ac8f0d65",
+  "evaluate_py_mutations": [
+   "env_cfg.seed = 1000",
+   "observation corruption off in every group",
+   "release_start absent (refused otherwise)",
+   "curriculum = None"
+  ],
+  "every_reset_call_had_all_envs": true,
+  "joints_left_by_the_v0_reset_and_recorded_anyway": [
+   "base_l_drive_wheel_joint",
+   "base_l_passive_wheel_x_frame_joint",
+   "base_l_passive_wheel_y_frame_joint",
+   "base_l_passive_wheel_z_joint",
+   "base_r_drive_wheel_joint",
+   "base_r_passive_wheel_x_frame_joint",
+   "base_r_passive_wheel_y_frame_joint",
+   "base_r_passive_wheel_z_joint",
+   "base_roll_joint",
+   "head_pan_joint",
+   "head_tilt_joint",
+   "odom_t_joint",
+   "odom_x_joint",
+   "odom_y_joint",
+   "torso_lift_joint"
+  ],
+  "num_envs": 16,
+  "policy": "hold: arm action = the episode's reset pose (rescaled to soft limits), gripper +1 (open)",
+  "reset_calls_used": 7,
+  "script": "scripts/bench/capture_manifest.py",
+  "steps": 3600,
+  "terminations_other_than_time_out": 0
+ },
+ "manifest_id": "grasp_medium_100",
+ "set": "public",
+ "tier": "medium",
+ "track": "standard"
+}

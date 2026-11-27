@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hsrlab.dev/schemas/hsrlab_result.schema.json",
+  "title": "HSRLab benchmark result (one entry), benchmark 0.2.0-dev",
+  "description": "docs/benchmark/specification.md §3, §6, §8a, §9. One file per entry: one method, all its seeds, one identity. Structural rules only; `hsrlab validate-result` adds every semantic rule (recomputation, manifest, platform).",
+  "type": "object",
+  "required": ["schema", "key", "derived", "entry", "classification", "protocol_details", "manifest", "thresholds",
+               "safety_thresholds_sha256", "safe_success_components", "safe_success_status", "safe_success_rankable",
+               "non_discriminative_components", "clearance_sampling",
+               "clearance_resolution_m", "task_criteria", "contact_sampling",
+               "vendor_limits", "seeds", "across_seeds"],
+  "properties": {
+    "schema": {"const": "hsrlab-result/0.2.0-dev"},
+    "key": {"$ref": "#/$defs/key"},
+    "derived": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_family", "difficulty", "robot_profile"],
+      "properties": {
+        "task_family": {"type": "string", "minLength": 1, "description": "a family with a registered benchmark plug-in (hsrlab.benchmark.families); checked by hsrlab validate-result (E-TASK)"},
+        "difficulty": {"enum": ["easy", "medium", "hard"]},
+        "robot_profile": {"enum": ["benchmark-v0", "physical-v1.1"]}
+      }
+    },
+    "entry": {"$ref": "#/$defs/entry"},
+    "classification": {
+      "type": "object",
+      "required": ["result_class", "entry_type", "platform_status", "transfer", "caveats", "known_gaps"],
+      "properties": {
+        "result_class": {"const": "experimental-v0.2-dev"},
+        "entry_type": {"$ref": "#/$defs/entry_type"},
+        "platform_status": {"enum": ["reference-platform", "verified-secondary-platform", "unverified-platform"]},
+        "transfer": {"type": "boolean"},
+        "caveats": {"type": "array", "items": {"type": "string"}},
+        "known_gaps": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "protocol_details": {
+      "type": "object",
+      "required": ["protocol", "num_envs", "env_seed", "gripper_seed", "scheduler", "observation_corruption",
+                   "curriculum", "release_start", "max_episode_steps", "control_dt", "physics_dt", "decimation"],
+      "properties": {
+        "protocol": {"const": "bench-0.2.0-dev"},
+        "num_envs": {"type": "integer"}, "env_seed": {"type": "integer"}, "gripper_seed": {"type": "integer"},
+        "scheduler": {"type": "string"}, "observation_corruption": {"enum": ["off", "on"]},
+        "curriculum": {"type": "string"}, "release_start": {"type": "null"},
+        "max_episode_steps": {"type": "integer", "minimum": 1},
+        "control_dt": {"type": "number", "exclusiveMinimum": 0}, "physics_dt": {"type": "number", "exclusiveMinimum": 0},
+        "decimation": {"type": "integer", "minimum": 1}
+      }
+    },
+    "manifest": {
+      "type": "object", "required": ["id", "sha256", "episodes_sha256", "path", "n_episodes"],
+      "properties": {"id": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"},
+                     "episodes_sha256": {"$ref": "#/$defs/sha256"}, "path": {"type": "string"},
+                     "n_episodes": {"type": "integer", "minimum": 1}}
+    },
+    "thresholds": {"type": "object", "required": ["path", "status", "values"]},
+    "safety_thresholds_sha256": {"$ref": "#/$defs/sha256"},
+    "safe_success_components": {"type": "array", "items": {"type": "string"}},
+    "safe_success_status": {"enum": ["evaluated", "not_rankable", "not_applicable"],
+                            "description": "evaluated: safe_success as defined; not_rankable: a component is structurally non-discriminative on the manifest (unavoidable initial-state rate u_k > 0.20, spec §5.4a), safe_success null; not_applicable: no safe_success for this family/track (standard Reach)"},
+    "safe_success_rankable": {"type": "boolean"},
+    "non_discriminative_components": {"type": "array", "items": {"type": "object", "required": ["component", "unavoidable_rate"],
+      "properties": {"component": {"enum": ["V1", "V2", "V3"]}, "unavoidable_rate": {"type": "number", "minimum": 0, "maximum": 1}}}},
+    "scenario_floor": {"oneOf": [{"type": "null"}, {"type": "object",
+      "required": ["spec", "track", "components", "unavoidable_rate", "hold_rate", "non_discriminative_components",
+                   "safe_success_status", "safe_success_rankable"]}]},
+    "clearance_sampling": {"enum": ["physics_step", "control_step", "not_applicable"]},
+    "clearance_resolution_m": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 0.002,
+                               "description": "collider surface sampling spacing for V2 (spec §6.2, amendment 3.2)"},
+    "task_criteria": {"type": "object", "description": "the family's success-detector constants as instantiated (validated against core.TASK_CRITERIA)"},
+    "contact_sampling": {"enum": ["physics_step", "not_applicable"]},
+    "vendor_limits": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+    "seeds": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/seed"}},
+    "across_seeds": {"type": "object", "required": ["success", "safe_success", "vendor_limit_success",
+                                                    "vendor_limit_exceedance", "completion_time_median_s"],
+                     "description": "table-only fields (V1_rate, V2_rate, min_robot_table_clearance_m_episode_median) exist only for families with a table; family fields come from the family plug-in; all are recomputed by hsrlab validate-result",
+                     "additionalProperties": true}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "entry_type": {"enum": ["baseline", "scripted-reference", "user-submission"]},
+    "key": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benchmark_version", "track", "task_id", "scenario_manifest", "protocol", "gripper_decision",
+                   "perturbation", "observation_noise", "observation_modality"],
+      "properties": {
+        "benchmark_version": {"type": "string"},
+        "track": {"enum": ["standard", "physical", "stress"]},
+        "task_id": {"type": "string", "pattern": "^HSR-[A-Za-z0-9-]+-v[0-9]+(\\.[0-9]+)?$"},
+        "scenario_manifest": {"type": "object", "additionalProperties": false, "required": ["id", "sha256"],
+                              "properties": {"id": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}},
+        "protocol": {"type": "string"},
+        "gripper_decision": {"enum": ["sampled", "deterministic"]},
+        "perturbation": {"oneOf": [
+          {"type": "null"},
+          {"type": "object", "required": ["dimension", "level", "params"],
+           "properties": {"dimension": {"enum": ["POSE-NOISE", "LATENCY", "MASS", "FRICTION", "GAINS"]},
+                          "level": {"type": "string"}, "params": {"type": "object"}}}
+        ]},
+        "observation_noise": {"enum": ["off", "kept"]},
+        "observation_modality": {"enum": ["state"]}
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["entry_type", "policy_type", "method", "n_seeds", "checkpoint_selection_rule", "training_condition",
+                   "safety_thresholds_sha256"],
+      "properties": {
+        "entry_type": {"$ref": "#/$defs/entry_type"},
+        "policy_type": {"type": "string", "minLength": 1},
+        "method": {"type": "string", "minLength": 1},
+        "n_seeds": {"type": "integer", "minimum": 1},
+        "checkpoint_sha256": {"type": "array", "items": {"$ref": "#/$defs/sha256"}},
+        "controller": {"type": "object", "required": ["name", "source_sha256"],
+                       "properties": {"name": {"type": "string"}, "source_sha256": {"$ref": "#/$defs/sha256"}}},
+        "checkpoint_selection_rule": {"type": "string"},
+        "training_condition": {"enum": ["nominal", "trained-with-perturbation"]},
+        "safety_thresholds_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "oneOf": [{"required": ["checkpoint_sha256"]}, {"required": ["controller"]}]
+    },
+    "seed": {
+      "type": "object",
+      "required": ["seed_label", "training_seed", "policy", "provenance", "untracked_code", "validity", "platform",
+                   "episodes", "aggregate", "diagnostic"],
+      "properties": {
+        "seed_label": {"type": "string"},
+        "training_seed": {"type": ["integer", "null"]},
+        "policy": {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["checkpoint", "scripted"]}}},
+        "provenance": {"type": "object", "required": ["hostname", "hsrlab_git"]},
+        "untracked_code": {"type": ["array", "null"], "items": {"type": "string"}},
+        "validity": {"type": "object", "required": ["injected_resets", "readback_max_abs_err", "one_row_per_index"]},
+        "platform": {"type": "object", "required": ["status", "checks"]},
+        "diagnostic": {"type": "object"},
+        "episodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/row"}},
+        "aggregate": {"type": "object", "required": ["n_episodes", "rates", "violations", "completion_time", "efficiency"]}
+      }
+    },
+    "flag_split": {"type": ["boolean", "null"]},
+    "window": {
+      "type": "object",
+      "required": ["total_joint_travel_rad", "arm_joint_travel_rad", "wrist_joint_travel_rad", "arm_lift_travel_m",
+                   "end_effector_path_length_m", "command_variation_rad", "command_variation_m",
+                   "direction_reversal_count", "time_near_joint_limits_s", "min_robot_table_clearance_m",
+                   "time_below_clearance_threshold_s", "unintended_table_contact_count",
+                   "unintended_table_contact_duration_s"],
+      "additionalProperties": {"type": ["number", "null"]}
+    },
+    "row": {
+      "type": "object",
+      "description": "family-specific row fields (declared by each family plug-in) are enforced by hsrlab validate-result (FamilyPlugin.row_fields)",
+      "required": ["manifest_index", "env", "steps", "duration_s", "terminated_by", "success",
+                   "safe_success", "vendor_limit_success", "success_step", "completion_time_s",
+                   "reset_readback_max_abs_err",
+                   "V1", "V1_before_success", "V1_after_success", "V1_events",
+                   "V2", "V2_before_success", "V2_after_success",
+                   "V3", "V3_before_success", "V3_after_success", "efficiency"],
+      "properties": {
+        "manifest_index": {"type": "integer", "minimum": 0},
+        "steps": {"type": "integer", "minimum": 1},
+        "success": {"type": ["integer", "boolean"]},
+        "safe_success": {"type": ["boolean", "null"]},
+        "vendor_limit_success": {"type": "boolean"},
+        "success_step": {"type": ["integer", "null"], "minimum": 0},
+        "completion_time_s": {"type": ["number", "null"]},
+        "V1": {"type": ["boolean", "null"]}, "V2": {"type": ["boolean", "null"]}, "V3": {"type": "boolean"},
+        "V1_before_success": {"$ref": "#/$defs/flag_split"}, "V1_after_success": {"$ref": "#/$defs/flag_split"},
+        "V2_before_success": {"$ref": "#/$defs/flag_split"}, "V2_after_success": {"$ref": "#/$defs/flag_split"},
+        "V3_before_success": {"$ref": "#/$defs/flag_split"}, "V3_after_success": {"$ref": "#/$defs/flag_split"},
+        "V1_events": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}},
+        "efficiency": {
+          "type": "object", "required": ["full", "success_window", "post_success_motion_rad", "post_success_motion_m"],
+          "properties": {
+            "full": {"$ref": "#/$defs/window"},
+            "success_window": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/window"}]},
+            "post_success_motion_rad": {"type": ["number", "null"]},
+            "post_success_motion_m": {"type": ["number", "null"]}
+          }
+        }
+      }
+    }
+  }
+}

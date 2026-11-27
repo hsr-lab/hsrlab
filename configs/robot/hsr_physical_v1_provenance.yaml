@@ -1,0 +1,1435 @@
+# HSR physical-v1 provenance record -- EXPERIMENTAL / V0.2-DEV / NOT A BENCHMARK BASELINE
+#
+# Copyright (c) 2026, HSRLab Developers.
+# SPDX-License-Identifier: Apache-2.0
+#
+# One entry per physical parameter of the HSR as HSRLab simulates it (or deliberately does not).
+# Loaded and schema-validated by `hsrlab.profiles.provenance`; rendered into docs/physical_profile.md.
+# `tests/test_physical_provenance.py` checks the schema, that every `encoded_by` resolves to a real
+# Python symbol, and that the encoded values below equal the values the code actually carries.
+#
+# RULES
+#   * No invented numbers. A quantity nobody has measured or specified is `value: null`,
+#     `source_type: UNKNOWN`, `confidence: none`.
+#   * `source` names the file:line or document section the value was read from in this repository.
+#     Line numbers in `third_party/` refer to the local, gitignored vendor clones.
+#   * Contradictions between sources are RECORDED in `notes`, never resolved by picking one.
+#
+# FIELDS
+#   group                 arm | hand | base | latency | sensors | control | contact
+#   value                 number, list, mapping, string, bool, or null (unknown)
+#   unit                  SI unit string, or null for dimensionless/categorical values
+#   source                where the value was read (file:line or doc section)
+#   source_type           VENDOR_SPEC | LAB_MEASUREMENT | DERIVED | ENGINEERING_ESTIMATE | ABSTRACTED | UNKNOWN
+#                           VENDOR_SPEC         Toyota description / controller configuration (public URDF or read on the lab robot)
+#                           LAB_MEASUREMENT     measured on the lab's physical robot (the lab hardware record)
+#                           DERIVED             computed from other sourced values, or measured IN SIMULATION
+#                           ENGINEERING_ESTIMATE chosen by HSRLab for simulation stability/behaviour; not hardware data
+#                           ABSTRACTED          a modelling abstraction with no single hardware counterpart value
+#                           UNKNOWN             no source exists
+#   confidence            high | medium | low | none
+#   encoded_in_sim        true if HSRLab code sets this value in a simulated plant of the robot named by
+#                         `applies_to` (benchmark-v0 asset, the physical-v1 profile, or the HSR-C / HSR-C-v2 assets)
+#   encoded_by            importable Python symbol that sets it (required when encoded_in_sim), else null
+#   in_physical_v1_tasks  true if the value is ACTIVE in the six HSR-*-Physical-v1 task ids (HSR-B plant)
+#   set_by_physical_v1    true only for what `hsrlab.profiles.physical_v1.apply_physical_v1` itself writes
+#   applies_to            hsrb4s | hsrc | both
+#   notes                 free text
+
+schema_version: 1
+profile: physical-v1
+label: "EXPERIMENTAL / V0.2-DEV / NOT A BENCHMARK BASELINE"
+
+parameters:
+
+  # ============================================================================================
+  # ARM
+  # ============================================================================================
+  arm.velocity_limit.arm_lift_joint:
+    group: arm
+    value: 0.2
+    unit: m/s
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:840 (limit velocity=0.2, prismatic); third_party/hsrc1s_robot_description.urdf arm_lift_joint <limit> (identical)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: >-
+      Written as actuators['arm'].velocity_limit_sim (full table, reusing
+      hsrlab.tasks.manager_based.arm_lift_v1.ARM_VELOCITY_LIMITS_V1). benchmark-v0 runs with the
+      converted asset's 11.459 (0.2 m/s converted as if rad->deg; known_issues.md N45), i.e. no
+      effective arm_lift ceiling. Not hardware-verified as a speed the real arm reaches.
+
+  arm.velocity_limit.arm_flex_joint:
+    group: arm
+    value: 1.2
+    unit: rad/s
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:865 (velocity=1.2); hsrc1s URDF identical"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: >-
+      Restated at the asset's own value so the table is complete: a partial velocity_limit_sim dict
+      zeroes the other joints of the group (measured, arm_lift_v1.py:22-25; contract).
+
+  arm.velocity_limit.arm_roll_joint:
+    group: arm
+    value: 2.0
+    unit: rad/s
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:890 (velocity=2.0); hsrc1s URDF identical"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: >-
+      SOURCES DISAGREE on whether the USD limit binds without velocity_limit_sim: robots/hsr.py:351-358
+      ("arm_roll peaks at exactly 2.001 ... the USD's own limits, binding", measured on Grasp) vs
+      pickplace_env_cfg.py:1153-1158 ("PhysX does not enforce a USD velocity limit on a drive-controlled
+      joint unless velocity_limit_sim is set"; PickPlace policy measured at 5.132 rad/s). Physical-v1
+      sets velocity_limit_sim explicitly, so it does not depend on which is right.
+
+  arm.velocity_limit.wrist_flex_joint:
+    group: arm
+    value: 1.5
+    unit: rad/s
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:969 (velocity=1.5); hsrc1s URDF identical"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: ""
+
+  arm.velocity_limit.wrist_roll_joint:
+    group: arm
+    value: 1.5
+    unit: rad/s
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:1003 (velocity=1.5); hsrc1s URDF identical"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: ""
+
+  arm.velocity_limit.arm_lift_joint_benchmark_v0_asset:
+    group: arm
+    value: 11.459
+    unit: "deg/s (unit error; applied to a prismatic joint)"
+    source: "internal note known_issues N45; pickplace/pickplace_env_cfg.py:1160-1166 (VELOCITY_LIMITS_DECLARED)"
+    source_type: DERIVED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      KNOWN DEFECT of benchmark-v0 (N45): the URDF importer wrote physxJoint:maxJointVelocity=11.459156 for
+      arm_lift (0.2 x 180/pi). Overridden in physical-v1 by velocity_limit_sim = 0.2 m/s.
+
+  arm.velocity_limit.torso_lift_joint:
+    group: arm
+    value: 0.1
+    unit: m/s
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:445 (limit velocity=0.1, prismatic); hsrc1s URDF identical"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: >-
+      Written as actuators['torso'].velocity_limit_sim (the group holds only torso_lift_joint). Under physical-v1
+      the mimic (0.5 x arm_lift at <= 0.2 m/s) already bounds the torso to 0.1 m/s, so the cap restates it.
+
+  arm.velocity_limit.torso_lift_joint_benchmark_v0_asset:
+    group: arm
+    value: 5.7296
+    unit: "deg/s (unit error; applied to a prismatic joint)"
+    source: "PhysX joint_vel_limits read from the built HSR-PickPlace-Physical-Play-v1 scene (2026-10-31, scratch read-out); 0.1 x 180/pi"
+    source_type: DERIVED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "N45-class unit error in the v0 asset; v0 keeps it. Overridden in physical-v1 by velocity_limit_sim = 0.1 m/s."
+
+  arm.joint_range.arm_lift_joint:
+    group: arm
+    value: [0.0, 0.69]
+    unit: m
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:840; hsrc1s URDF identical; the lab hardware record §2 (Arm), §12.35"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Carried by the converted USD (vendor URDF limits)."
+
+  arm.joint_range.arm_flex_joint:
+    group: arm
+    value: [-2.62, 0.0]
+    unit: rad
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:865; hsrc1s URDF identical; the lab hardware record §2 (Arm)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "0.0 is the upper limit; the home pose uses -0.05 (robots/hsr.py:274-286)."
+
+  arm.joint_range.arm_roll_joint.hsrb4s:
+    group: arm
+    value: [-2.09, 3.84]
+    unit: rad
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:890"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "HSR-B; the lab robot (HSR-C) is narrower at both ends -- see .hsrc."
+
+  arm.joint_range.arm_roll_joint.hsrc:
+    group: arm
+    value: [-1.92, 3.67]
+    unit: rad
+    source: "third_party/hsrc1s_robot_description.urdf arm_roll_joint <limit>; the lab hardware record §2 (Arm), §12.2 (live /robot_description); robots/hsr_c.py:42"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr_c.hsr_c_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      Narrowed 0.17 rad at each end about an unchanged +0.875 midpoint (span 5.93 -> 5.59). A posture at
+      -2.07 is legal on HSR-B and was refused on the lab robot (hardware_facts §12.16). Physical-v1 tasks
+      use the HSR-B plant, so this range is NOT active there.
+
+  arm.joint_range.wrist_flex_joint.hsrb4s:
+    group: arm
+    value: [-1.92, 1.22]
+    unit: rad
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:969"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: ""
+
+  arm.joint_range.wrist_flex_joint.hsrc:
+    group: arm
+    value: [-1.75, 1.22]
+    unit: rad
+    source: "third_party/hsrc1s_robot_description.urdf wrist_flex_joint <limit>; the lab hardware record §2 (Wrist), §12.2 (live), §12.16 (refused posture)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr_c.hsr_c_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Narrowed at the lower end only. Not active in Physical-v1 tasks (HSR-B plant)."
+
+  arm.joint_range.wrist_roll_joint:
+    group: arm
+    value: [-1.92, 3.67]
+    unit: rad
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:1003; hsrc1s identical (the lab hardware record §2 Wrist)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: ""
+
+  arm.joint_range.torso_lift_joint:
+    group: arm
+    value: [0.0, 0.345]
+    unit: m
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:445; robots/hsr.py:44"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Vendor velocity 0.1 m/s (= 0.5 x arm_lift's 0.2 via the mimic)."
+
+  arm.actuator.stiffness:
+    group: arm
+    value: {arm_lift_joint: 10000.0, arm_flex_joint: 4000.0, arm_roll_joint: 2000.0, wrist_flex_joint: 1500.0, wrist_roll_joint: 1500.0}
+    unit: "N/m (arm_lift), N*m/rad (revolute)"
+    source: "source/hsrlab/hsrlab/robots/hsr.py:315-321 (_ARM_STIFFNESS)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._ARM_STIFFNESS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      Seeded from the predecessor hsr_sim project's empirical tuning (hsr.py:12-18, 308-314); not identified
+      against hardware. Reused unchanged on HSR-C (robots/hsr_c.py:69-73, "not yet validated").
+      Consequence measured in sim: arm_lift settles 7-30 mm low (hardware_facts §12.16; see arm.n32_sag).
+
+  arm.actuator.damping:
+    group: arm
+    value: {arm_lift_joint: 4500.0, arm_flex_joint: 1800.0, arm_roll_joint: 900.0, wrist_flex_joint: 700.0, wrist_roll_joint: 700.0}
+    unit: "N*s/m (arm_lift), N*m*s/rad (revolute)"
+    source: "source/hsrlab/hsrlab/robots/hsr.py:322-328 (_ARM_DAMPING)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._ARM_DAMPING
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Raised across the whole chain to suppress a ~0.03-0.04 rad/s limit cycle (hsr.py:308-314)."
+
+  arm.actuator.effort_limit_sim:
+    group: arm
+    value: {arm_lift_joint: 1500.0, arm_flex_joint: 800.0, arm_roll_joint: 400.0, wrist_flex_joint: 200.0, wrist_roll_joint: 150.0}
+    unit: "N (arm_lift), N*m (revolute)"
+    source: "source/hsrlab/hsrlab/robots/hsr.py:329-335 (_ARM_EFFORT)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._ARM_EFFORT
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      PLACEHOLDERS, not actuator data. They are 1.5-15x the vendor-declared effort (arm.actuator.effort_vendor_declared)
+      and no hardware torque/force limit has been measured. Kept as benchmark-v0 has them.
+
+  arm.actuator.effort_vendor_declared.hsrb4s:
+    group: arm
+    value: {arm_lift_joint: 100.0, arm_flex_joint: 100.0, arm_roll_joint: 100.0, wrist_flex_joint: 100.0, wrist_roll_joint: 100.0, torso_lift_joint: 100.0}
+    unit: "N (prismatic), N*m (revolute)"
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:445,840,865,890,969,1003"
+    source_type: VENDOR_SPEC
+    confidence: low
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: >-
+      robots/hsr.py:629-630 calls 100 "a flat placeholder, the same value it gives every non-base joint";
+      overridden by effort_limit_sim. CONTRADICTION: the lab hardware record §2 (Arm table) lists arm_lift as
+      "eff 300 ... identical" for HSR-B and HSR-C, but hsrb4s.urdf:840 says 100.0 (robots/hsr_c.py:71-72 also
+      says HSR-C 300 vs HSR-B 100). Not resolved here.
+
+  arm.actuator.effort_vendor_declared.hsrc:
+    group: arm
+    value: {arm_lift_joint: 300.0, arm_flex_joint: 100.0, arm_roll_joint: 100.0, wrist_flex_joint: 100.0, wrist_roll_joint: 100.0, torso_lift_joint: 300.0}
+    unit: "N (prismatic), N*m (revolute)"
+    source: "third_party/hsrc1s_robot_description.urdf <limit effort> of each joint; robots/hsr_c.py:71-72"
+    source_type: VENDOR_SPEC
+    confidence: low
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Declared, not measured. HSR-C reuses HSR-B's effort_limit_sim (robots/hsr_c.py:69-73)."
+
+  arm.torso_mimic_ratio:
+    group: arm
+    value: 0.5
+    unit: null
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:448 (<mimic joint=arm_lift_joint multiplier=0.5>); the lab hardware record §12.14 (measured 0.4999 on the robot and on both converted assets)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      The mimic survives USD conversion (0.4999 measured, hardware_facts §12.14). CONTRADICTION in the
+      code comments: robots/hsr.py:44-49 and :628 say PhysX does not honour the mimic and that
+      `hsrlab.mdp.actions.HSRArmAction` re-establishes it -- no such class exists in hsrlab.mdp, and
+      §12.14 refutes the premise (N19 refuted). The torso actuator's own target is a separate issue (N32).
+
+  arm.torso_target_written_by_action_path:
+    group: arm
+    value: false
+    unit: null
+    source: "internal note known_issues N32"
+    source_type: DERIVED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.HOME_JOINT_POS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      N32 is NOT fixed by physical-v1: the canonical arm action never writes torso_lift_joint's target,
+      which stays at HOME_JOINT_POS's 0.0 while the mimic drags the joint to 0.5 x arm_lift; the two fight.
+      A coupled action exists only in an HSR-C deployment variant
+      (pickplace/hsrc_variants.py TorsoCoupledEMAJointPositionToLimitsActionCfg).
+
+  arm.n32_sag:
+    group: arm
+    value: [20.01, 47.98]
+    unit: mm
+    source: "internal note known_issues N32 (internal file measure_arm_lift_sag.py (not released), HSR-PickPlace-HSRC-Play-v0); the lab hardware record §12.16"
+    source_type: DERIVED
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._ARM_STIFFNESS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      Measured IN SIMULATION: arm_lift settles low by 20-48 mm with the torso target unwritten (6.67 mm with it
+      written). The real robot tracks arm_lift to +0.00003 m (arm.real_arm_lift_tracking_error). Measured on the
+      HSR-C plant; the HSR-B magnitude under Physical-v1 is not separately recorded.
+
+  arm.real_arm_lift_tracking_error:
+    group: arm
+    value: 0.00003
+    unit: m
+    source: "the lab hardware record §12.14 (internal file m9_arm_lift.py (not released), 0.01 -> 0.21 m over 5 s)"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "One trajectory through arm_trajectory_controller; held joints drifted <= 0.00003 rad."
+
+  arm.real_peak_speed:
+    group: arm
+    value: null
+    unit: m/s
+    source: "none -- no hardware arm speed test recorded (the lab hardware record §12.14 moved arm_lift 0.2 m in 5 s only)"
+    source_type: UNKNOWN
+    confidence: none
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Whether the real arm reaches the vendor velocity limits has not been measured."
+
+  # ============================================================================================
+  # CONTROL
+  # ============================================================================================
+  control.policy_rate:
+    group: control
+    value: 60.0
+    unit: Hz
+    source: "tasks/manager_based/grasp/grasp_env_cfg.py:431-433 (decimation 2, sim.dt 1/120); reach/reach_env_cfg.py:275-277"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.grasp.grasp_env_cfg.HSRGraspEnvCfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "A simulation design choice. The real arm command rate is not recorded (control.real_arm_command_rate)."
+
+  control.physics_dt:
+    group: control
+    value: 0.008333333333333333
+    unit: s
+    source: "tasks/manager_based/grasp/grasp_env_cfg.py:433 (sim.dt = 1/120)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.grasp.grasp_env_cfg.HSRGraspEnvCfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Two physics substeps per control step."
+
+  control.real_arm_command_rate:
+    group: control
+    value: null
+    unit: Hz
+    source: "none recorded"
+    source_type: UNKNOWN
+    confidence: none
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Only the joint_states publish rate (sensors.joint_state_rate) and base odometry rate are known."
+
+  control.arm_action_ema_alpha:
+    group: control
+    value: 0.3
+    unit: null
+    source: "tasks/manager_based/grasp/grasp_env_cfg.py:526 (ARM_ACTION_EMA_ALPHA); pickplace_env_cfg.py:968-982"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.grasp.grasp_env_cfg.ARM_ACTION_EMA_ALPHA
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Action interface (low-pass of arm joint targets, ~40 ms at 60 Hz), not a hardware property. PickPlace-Physical-v1 only."
+
+  control.arm_action_delay:
+    group: control
+    value: 0.0
+    unit: s
+    source: "contract (the internal v0.2-dev contract: 'action delay / pose noise: off in physical'); pickplace_env_cfg.py:1115-1137 (DelayedAction exists only in Latency variants)"
+    source_type: ABSTRACTED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.pickplace.pickplace_env_cfg.HSRPickPlaceFreeGraspEMAEnvCfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Zero delay is an abstraction; real arm latency is UNKNOWN (latency.arm_command). Delay is a `stress` module."
+
+  # ============================================================================================
+  # HAND
+  # ============================================================================================
+  hand.inertial.hsrb4s.palm:
+    group: hand
+    value: {mass: 0.15, radius: 0.04, ixx_iyy_izz: 0.000096}
+    unit: "kg, m, kg*m^2"
+    source: "source/hsrlab/hsrlab/assets/urdf_patch.py:99 (_InertiaFix(0.15, 0.04), I = 2/5 m r^2); vendor value hsrb4s.urdf:1090 (0.15 kg, 0.015 kg*m^2 placeholder)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.assets.urdf_patch._PLACEHOLDER_INERTIA_FIXES
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Isotropic solid-sphere estimate replacing the vendor 0.015 placeholder; 'not Toyota hardware data' (urdf_patch.py:65-70). HSR-C palm gets the same treatment (hsrc_v2.py:34)."
+
+  hand.inertial.hsrb4s.frame_links:
+    group: hand
+    value: {mass: 0.01, radius: 0.01, ixx_iyy_izz: 0.0000004}
+    unit: "kg, m, kg*m^2"
+    source: "source/hsrlab/hsrlab/assets/urdf_patch.py:106-121 (hand_motor_dummy, *_proximal, *_mimic_distal, *_finger_tip_frame, hand_l_finger_vacuum_frame)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.assets.urdf_patch._PLACEHOLDER_INERTIA_FIXES
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "Vendor gives 0.15 kg / 0.015 kg*m^2 placeholders on geometry-less links; raising *_proximal to 0.04 kg was tested and worsened divergence (urdf_patch.py:107-114)."
+
+  hand.inertial.hsrb4s.finger_links_vendor:
+    group: hand
+    value: {hand_l_spring_proximal_link: 0.043589, hand_r_spring_proximal_link: 0.043956, hand_l_distal_link: 0.027731, hand_r_distal_link: 0.020927}
+    unit: kg
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:1142,1183,1252,1293 (<inertial> mass; tensors kept as given)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: >-
+      Unpatched vendor inertials. internal note known_issues N44 side finding: HSR-B's hand_l_distal_link tensor is
+      inconsistent with its own mesh (smallest principal moment 0.12x, axes disagree) while its mirror matches --
+      probably a vendor data error; HSR-B is left unchanged because frozen baselines use it.
+
+  hand.inertial.hsrc_v2.finger_links:
+    group: hand
+    value: {hand_l_spring_proximal_link: 0.0393093, hand_r_spring_proximal_link: 0.0402671, hand_l_distal_link: 0.0357859, hand_r_distal_link: 0.0247696}
+    unit: kg
+    source: "source/hsrlab/hsrlab/assets/hsrc_v2.py:49-61 (N44_HAND_INERTIALS, full tensors there); internal note known_issues N44"
+    source_type: DERIVED
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.assets.hsrc_v2.N44_HAND_INERTIALS
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      Mesh-derived (HSR-B density x HSR-C convex-hull volume); expected accuracy about +/-30 % on the tensors
+      (hsrc_v2.py:25). The 10 geometry-less hand frames get 0.01 kg / 4e-7 kg*m^2. HSR-C-v2 is an optional
+      variant requiring the non-redistributed HSR-C description.
+
+  hand.inertial.hsrc_v1.placeholder:
+    group: hand
+    value: {mass: 0.001, ixx_iyy_izz: 0.001}
+    unit: "kg, kg*m^2"
+    source: "internal note known_issues N44; third_party/hsrc1s_robot_description.urdf hand links; assets/hsrc_v2.py:9-13"
+    source_type: VENDOR_SPEC
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr_c.hsr_c_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      KNOWN DEFECT (N44): physically invalid (1 m radius of gyration on a 1 g part); the vendor xacro says the
+      hand weights are deliberately light ("TODO Reset the weight parameter"). Preserved byte-for-byte in the
+      HSR-C-v1 asset (tag hsrc1s-v1-last); corrected in HSR-C-v2. Sensor frames outside the hand
+      (wrist_ft_sensor_frame, head cameras, base_imu_frame, base_range_sensor_link) still carry 0.01 kg / 1e-3.
+
+  hand.real_hand_mass.hsrc:
+    group: hand
+    value: 0.6358709074774644
+    unit: kg
+    source: "the lab hardware record §4 (hand_weight_config.yaml on the robot; CoG [-0.0017, 0.0016, -0.0437] m in wrist_ft_sensor_frame)"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      A calibration file on the robot, not an HSRLab measurement. NOT RECONCILED with HSR-C-v2's hand mass
+      (N44: 'Hand mass 0.182 -> 0.390 kg'); the two may cover different link sets (FT sensor, camera retrofit).
+
+  hand.joint_range.hand_motor_joint:
+    group: hand
+    value: [-0.798, 1.24]
+    unit: rad
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:1109; robots/hsr.py:206; hsrc1s identical (hardware_facts §12.35)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._GRIPPER_LIMITS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Mimic-consistent commandable range is [-0.798, 1.153] (robots/hsr.py:71-77, 227-231)."
+
+  hand.joint_range.spring_proximal:
+    group: hand
+    value: [0.0, 0.698]
+    unit: rad
+    source: "robots/hsr.py:211-212; hsrb4s.urdf hand_l_spring_proximal_joint <limit>"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._GRIPPER_LIMITS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Passive compliant sub-loop, undriven in sim (robots/hsr.py:61-77). Vendor effort: HSR-B 100, HSR-C 10.0 N*m (hardware_facts §10.2)."
+
+  hand.joint_range.distal:
+    group: hand
+    value: [-1.24, 0.798]
+    unit: rad
+    source: "robots/hsr.py:209-210; hsrb4s.urdf hand_l_distal_joint <limit>"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._GRIPPER_LIMITS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: ""
+
+  hand.mimic.distal:
+    group: hand
+    value: {multiplier: -1.0, offset: -0.087}
+    unit: "-, rad"
+    source: "robots/hsr.py:220-225 (_GRIPPER_MIMIC, from hsrb4s.urdf <mimic>)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr._GRIPPER_MIMIC
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Proximal joints mimic hand_motor 1:1. Evaluated in software (gripper_targets) and clamped."
+
+  hand.command.open_closed_motor:
+    group: hand
+    value: {open: 1.10, closed: -0.70}
+    unit: rad
+    source: "robots/hsr.py:232-233 (GRIPPER_OPEN_MOTOR / GRIPPER_CLOSED_MOTOR)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.GRIPPER_OPEN_MOTOR
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Chosen inside the mimic-consistent range so no driven target is clamped."
+
+  hand.fingertip_span:
+    group: hand
+    value: {open: 0.1432, closed: 0.0632}
+    unit: m
+    source: "robots/hsr.py:235-244 (GRIPPER_FINGERTIP_SPAN_OPEN/CLOSED, scripts/validate_robot.py)"
+    source_type: DERIVED
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.GRIPPER_FINGERTIP_SPAN_OPEN
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: >-
+      Measured in sim at the URDF fingertip frames. SOURCES QUOTE DIFFERENT SPANS for differently defined points:
+      grasp_env_cfg.py:67-72 ("0.146 m open and 0.018 m closed"), grasp_env_cfg.py:83-94 (distal-link separation
+      0.180 open / 0.029 closed on nothing / 0.085-0.087 on the cube), robots/hsr_c.py:82-84 (home-pose
+      separation 0.138894 HSR-B, 0.137847 HSR-C). Not reconciled.
+
+  hand.geometry.fingertip_offset.hsrb4s:
+    group: hand
+    value: [0.01675, 0.0193, 0.0379]
+    unit: m
+    source: "robots/hsr.py:123-130 (hand_l_finger_tip_frame_joint origin; right is y-mirrored)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.LEFT_FINGER_TIP_OFFSET
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "In hand_l_distal_link's frame."
+
+  hand.geometry.fingertip_offset.hsrc:
+    group: hand
+    value: [0.0195, 0.0226, 0.0409]
+    unit: m
+    source: "robots/hsr_c.py:145-152; the lab hardware record §2 (Hand), §12.35 (identical on hsrd1s)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr_c.LEFT_FINGER_TIP_OFFSET
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "HSR-C fingers are ~3.3 mm wider per side and 3 mm longer; distal angle 40 deg vs HSR-B 45 deg (hardware_facts §2)."
+
+  hand.geometry.finger_pad_centre.hsrb4s:
+    group: hand
+    value: {left: [0.04418, -0.03775, 0.02932], right: [0.0445, 0.0325, 0.02979]}
+    unit: m
+    source: "robots/hsr.py:132-152 (measured from collider bounds on the converted asset)"
+    source_type: DERIVED
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.LEFT_FINGER_PAD_OFFSET
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "Not measured for HSR-C (robots/hsr_c.py:77-81)."
+
+  hand.actuator.gripper:
+    group: hand
+    value: {stiffness: 500.0, damping: 100.0, effort_limit_sim: 20.0, armature: 0.05}
+    unit: "N*m/rad, N*m*s/rad, N*m, kg*m^2"
+    source: "robots/hsr.py:649-693 (actuators['gripper'])"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      Armature 0.05 chosen from a divergence sweep (hsr.py:669-686). effort_limit_sim 20 N*m is a sim cap, not a
+      grip force: it is ~2.5x the measured stall (hand.motor_stall_torque) and 1/5 of the vendor URDF's 100 N*m.
+
+  hand.grip_force:
+    group: hand
+    value: null
+    unit: N
+    source: "the lab hardware record §4 (hand_force_params.yaml absent on the robot), §10.2; contract"
+    source_type: UNKNOWN
+    confidence: none
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      No calibrated grip force exists. §10.2 estimates "of order 50 N at the pad" from 1.5 N*m over ~32 mm
+      treating a four-bar as a lever (order of magnitude only); sim gripper-object contact reads 226-926 N
+      (N4 via §10.2). The robot's env also sets HAND_CLOSE_FORCE=0.3 (§12.35), meaning not established.
+
+  hand.motor_stall_torque:
+    group: hand
+    value: 8.0
+    unit: N*m
+    source: "the lab hardware record §10.2 (hand_motor_joint peak -7.80 / -7.90 / -7.99 / -8.09 over four closes)"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Approximate (~8 N*m) closing-transient peak; sustained motor torque < 0.4 N*m once stalled; sustained ~1.5 N*m per spring joint holding a 35 mm cube."
+
+  hand.vendor_drive_parameters.hsrc:
+    group: hand
+    value: {torque_constant: 0.0184, gear_ratio: 0.005090909, controller_velocity_limit: 3.0}
+    unit: "N*m/A, -, rad/s"
+    source: "the lab hardware record §10.2 (hsrc hand_v0 ros2_control parameters)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Units of torque_constant/gear_ratio as stated by the vendor parameter names; not used by HSRLab."
+
+  hand.release_settling_time:
+    group: hand
+    value: 4.0
+    unit: s
+    source: "the lab hardware record §10.3 (span_still 100 % only for t > 4.0 s after the close)"
+    source_type: LAB_MEASUREMENT
+    confidence: low
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Grip settling transient (~4 s) that does not exist in sim; one 6 s run on a 35 mm cube."
+
+  # ============================================================================================
+  # CONTACT
+  # ============================================================================================
+  contact.surface_friction_urdf:
+    group: contact
+    value: {hand_links: 1.0, drive_wheels: 1.0, shell: 0.9, casters: 0.1}
+    unit: null
+    source: "robots/hsr.py:378-424 (URDF_SURFACE_FRICTION, from both URDFs' Gazebo mu1/mu2)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.URDF_SURFACE_FRICTION
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      Gazebo mu, used as both static and dynamic (stated interpretation, hsr.py:391-394). Bound only in the
+      *-Friction-* variants; the canonical asset (and so Physical-v1) carries NO robot physics material.
+
+  contact.robot_friction_in_physical_v1:
+    group: contact
+    value: null
+    unit: null
+    source: "robots/hsr.py:380-385 (no PhysicsMaterial on the converted asset; PhysX scene default applies)"
+    source_type: UNKNOWN
+    confidence: none
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Whatever the PhysX scene default is; the number was not read for this record. Physical-v1 does not bind the URDF friction (not in the contract)."
+
+  contact.finger_contact_sensing:
+    group: contact
+    value: "PhysX contact sensors on hand_l/r_distal_link, filtered to the object, update_period 0"
+    unit: null
+    source: "tasks/manager_based/pickplace/pickplace_env_cfg.py:299-305"
+    source_type: ABSTRACTED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.pickplace.pickplace_env_cfg.HSRPickPlaceEnvCfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      Privileged: the real hand reports spring-joint positions and motor effort, not per-finger object contact.
+      Used by the critic (finger_forces) and by the canonical v0 release gate (grasp_gate='privileged').
+      PickPlace-Physical-v1 uses neither in its actor path: its gate is 'proprioceptive'.
+
+  contact.bounce_threshold_velocity:
+    group: contact
+    value: 0.2
+    unit: m/s
+    source: "tasks/manager_based/grasp/grasp_env_cfg.py:101 (_PHYSX_SETTINGS)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.grasp.grasp_env_cfg._PHYSX_SETTINGS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: ""
+
+  contact.solver_iterations:
+    group: contact
+    value: {position: 32, velocity: 8}
+    unit: null
+    source: "robots/hsr.py:598-606"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Raised from PhysX defaults (4/1) after articulation blow-ups traced in hsr_sim."
+
+  # ============================================================================================
+  # BASE
+  # ============================================================================================
+  base.virtual_planar_base:
+    group: base
+    value: "odom_x_joint / odom_y_joint (prismatic) + odom_t_joint (revolute, [-pi, pi]); wheels and casters present but undriven"
+    unit: null
+    source: "source/hsrlab/hsrlab/assets/urdf_patch.py:124-163, 409-452 (_add_planar_base); the lab hardware record §3-§4"
+    source_type: ABSTRACTED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.assets.urdf_patch._add_planar_base
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: >-
+      ABSTRACTED. Matches the level at which the real base is commanded (OmniBaseController base_coordinates
+      odom_x/odom_y/odom_t, hardware_facts §4), but has no wheels, slip, lag or turntable dynamics. Reach/Grasp/
+      PickPlace hold the base; PickPlace with a 1e6 position stiffness (pickplace_env_cfg.py:85, 291).
+      Navigation / MobilePickPlace physical variants are NOT provided this week.
+
+  base.virtual_joint_velocity_caps:
+    group: base
+    value: {linear: 2.0, angular: 3.0}
+    unit: "m/s, rad/s"
+    source: "source/hsrlab/hsrlab/assets/urdf_patch.py:158-163 (_PLANAR_LINEAR_VELOCITY, _PLANAR_ANGULAR_VELOCITY)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.profiles.physical_v1.apply_physical_v1
+    in_physical_v1_tasks: true
+    set_by_physical_v1: true
+    applies_to: both
+    notes: >-
+      HSRLab's intended caps on the fictitious planar joints (not robot limits). N45-class unit error in the
+      v0 asset's planar joints; v0 keeps it: the importer builds odom_x/odom_y at 114.592 (2.0 x 180/pi;
+      base.virtual_joint_velocity_built_v0). Physical-v1 writes the full base-group table
+      {odom_x_joint: 2.0, odom_y_joint: 2.0, odom_t_joint: 3.0} as velocity_limit_sim.
+
+  base.virtual_joint_velocity_built_v0:
+    group: base
+    value: {odom_x_joint: 114.5916, odom_y_joint: 114.5916, odom_t_joint: 3.0}
+    unit: "as built by PhysX (m/s for the prismatic joints; the value is a deg/s conversion of 2.0)"
+    source: "PhysX joint_vel_limits read from the built HSR-PickPlace-Physical-Play-v1 scene before the base cap (2026-10-31, scratch read-out); urdf_patch.py:158-163"
+    source_type: DERIVED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "KNOWN DEFECT of the v0 asset (same mechanism as N45); overridden in physical-v1. odom_t (revolute) converts correctly."
+
+  base.task_velocity_caps:
+    group: base
+    value: {max_lin_vel: 0.3, max_ang_vel: 0.6}
+    unit: "m/s, rad/s"
+    source: "source/hsrlab/hsrlab/mdp/actions_cfg.py:35-45 (HSRBaseVelocityActionCfg); navigation_env_cfg.py:59-60"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.mdp.actions_cfg.HSRBaseVelocityActionCfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "'Conservative placeholders, NOT measured HSR limits'. Navigation/MobilePickPlace only; Physical-v1 tasks are fixed-base."
+
+  base.yaw_velocity_limit:
+    group: base
+    value: 1.8
+    unit: rad/s
+    source: "the lab hardware record §3 (controllers_hsrc.yaml yaw_velocity_limit, read on the lab robot)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "sim2real/interface.py:84 declares 1.5 (83 % of it; conservative)."
+
+  base.wheel_velocity_limit:
+    group: base
+    value: 20.8
+    unit: rad/s
+    source: "the lab hardware record §3 (controllers_hsrc.yaml wheel_velocity_limit; common file says 8.5 and is overridden); hsrb4s.urdf:106 velocity=20.8"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Gives 0.9256 m/s at r = 0.0445 (base.linear_speed_ceiling_derived)."
+
+  base.linear_speed_ceiling_derived:
+    group: base
+    value: 0.9256
+    unit: m/s
+    source: "the lab hardware record §3 (20.8 rad/s x 0.0445 m)"
+    source_type: DERIVED
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Not a measured ceiling; any ceiling found would be the motion_command_limitter's (§12.7)."
+
+  base.linear_speed_reached:
+    group: base
+    value: 0.827
+    unit: m/s
+    source: "the lab hardware record §12.9 (m3_speed_ceiling.py, 0.8 m/s rung; LiDAR-corroborated)"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "A lower bound on the ceiling: no plateau observed."
+
+  base.wheel_acceleration_limit:
+    group: base
+    value: 41.7
+    unit: rad/s^2
+    source: "the lab hardware record §3 (controllers_hsrc.yaml)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Not binding on hardware (realized ~28 % at 0.2 m/s, §9.5); the base behaves as a first-order lag (§10.4)."
+
+  base.first_order_lag_tau:
+    group: base
+    value: 0.150
+    unit: s
+    source: "the lab hardware record §10.4 (identical 340 ms rise at 0.2 and 0.5 m/s); docs/hardware_latency_reconciliation.md"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      Translation channel. CONTRAST, not resolved: the turntable yaw step response is NOT first-order but
+      acceleration-limited with a transport lag (base.turntable_step_response, §12.23). Physical-v1 does not
+      encode either (contract: base stays ABSTRACTED this week).
+
+  base.rise_time_90:
+    group: base
+    value: 0.340
+    unit: s
+    source: "the lab hardware record §10.4"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Same at 0.2 and 0.5 m/s commands (aligned runs)."
+
+  base.stopping_distance:
+    group: base
+    value: {from_0p2_mps: [0.008, 0.009], from_0p5_mps: 0.044}
+    unit: m
+    source: "the lab hardware record §9.5, §10.4"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Above 0.5 m/s not measured (§10.5)."
+
+  base.turntable_control_mode:
+    group: base
+    value: velocity
+    unit: null
+    source: "the lab hardware record §3 (use_base_roll_velocity: true; limiter use_command_velocity: true), §12.7"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      CONTRADICTION between vendor artefacts: hsrb4s.urdf:433-440 declares base_roll_joint with a
+      PositionJointInterface transmission (ROS 1 Gazebo tags); the robot's ROS 2 controller drives it in
+      velocity. In sim the turntable is a passive joint (robots/hsr.py:95-102).
+
+  base.turntable_step_response:
+    group: base
+    value: {transport_lag: 0.047, transport_lag_sd: 0.009, angular_acceleration: 6.05, angular_acceleration_sd: 0.89}
+    unit: "s, s, rad/s^2, rad/s^2"
+    source: "the lab hardware record §12.23 (m15_turntable_step.py, 7 rungs; accel from the 4 identifiable rungs)"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Vendor base_roll acceleration_limit is 5.0 rad/s^2 (§3)."
+
+  base.drive_wheel_radius.hsrb4s:
+    group: base
+    value: 0.04
+    unit: m
+    source: "third_party/hsr_description/robots/hsrb4s.urdf:115 (cylinder radius 0.04)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr.hsr_articulation_cfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "Present as passive collision geometry only; wheels are never driven in sim."
+
+  base.drive_wheel_radius.hsrc:
+    group: base
+    value: 0.0445
+    unit: m
+    source: "third_party/hsrc1s_robot_description.urdf base_r_drive_wheel_link collision; the lab hardware record §2 (Base)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.robots.hsr_c.hsr_c_articulation_cfg
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "+11.25 % over HSR-B."
+
+  base.drive_wheel_effort:
+    group: base
+    value: {hsrb4s: 11.067, hsrc: 28.0}
+    unit: N*m
+    source: "hsrb4s.urdf:106; hsrc1s URDF base_r_drive_wheel_joint <limit>; the lab hardware record §2 (Base)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Wheels are passive in sim (effort_limit_sim 10, robots/hsr.py:706-711), so neither is in use."
+
+  base.base_link_mass:
+    group: base
+    value: 11.017971
+    unit: kg
+    source: "source/hsrlab/hsrlab/assets/urdf_patch.py:46-54 (vendor comment 'real value: 11.017971'; hsrb4s.urdf:60 carries 50.00)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: true
+    encoded_by: hsrlab.assets.urdf_patch._BASE_LINK_REAL_MASS
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "Vendor's own stated real value, replacing the 50 kg Gazebo stability hack."
+
+  base.odometry_rate:
+    group: base
+    value: 50.0
+    unit: Hz
+    source: "the lab hardware record §3, §6 (omni_base_controller odometry/transform publish rate)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "wheel_odom is open-loop (integrated from commands), §9."
+
+  base.controller_arrival_tolerance:
+    group: base
+    value: {odom_xy: 0.05, odom_t: 0.1}
+    unit: "m, rad"
+    source: "the lab hardware record §3 (constraints)"
+    source_type: VENDOR_SPEC
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: ""
+
+  # ============================================================================================
+  # LATENCY
+  # ============================================================================================
+  latency.base_joint_state_onset:
+    group: latency
+    value: [17.0, 37.0]
+    unit: ms
+    source: "internal note hardware_latency_reconciliation ('actuator onset' row); the lab hardware record §9.1 note"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      BASE command path only. Median 17 ms with band = pre-command max, 37 ms with a 0.05 rad/s floor
+      (threshold-dependent by ~2x); n = 11; upper bound (includes transport and ~10 ms sample period).
+
+  latency.base_gyro_onset:
+    group: latency
+    value: [52.3, 53.7]
+    unit: ms
+    source: "internal note hardware_latency_reconciliation ('body onset' row); the lab hardware record §9.1"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "BASE path only; the three cleanly rotating runs (52.3 / 52.9 / 53.7). Median over 10 runs with IMU: 60 ms (40-250)."
+
+  latency.base_actuator_onset_recorded_29ms:
+    group: latency
+    value: 29.0
+    unit: ms
+    source: "configs/robot/hsr_realistic_base.yaml:595-604 (controller.command_latency)"
+    source_type: LAB_MEASUREMENT
+    confidence: low
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: >-
+      Kept for the record, not for use: one unrecorded threshold choice inside the 17-37 ms range, not
+      reproducible (hardware_latency_reconciliation.md). '~40 ms actuator / ~57 ms body' (frozen_baselines,
+      October plan) has no reproducible source either.
+
+  latency.first_command_after_startup:
+    group: latency
+    value: 81.3
+    unit: ms
+    source: "the lab hardware record §9.1 (spin, odom onset)"
+    source_type: LAB_MEASUREMENT
+    confidence: low
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Warm-up, one run."
+
+  latency.arm_command:
+    group: latency
+    value: null
+    unit: ms
+    source: "internal note hardware_latency_reconciliation ('No arm command latency was ever measured on hardware')"
+    source_type: UNKNOWN
+    confidence: none
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Simulated 17 / 33 ms arm delays exist only as stress/latency variants and overlap the base-path range; neither is 'the real latency'."
+
+  # ============================================================================================
+  # SENSORS
+  # ============================================================================================
+  sensors.object_pose_source:
+    group: sensors
+    value: "simulator ground truth + uniform noise +/-5 mm (object_position, object_ee_offset, object_target_offset)"
+    unit: null
+    source: "tasks/manager_based/pickplace/pickplace_env_cfg.py:144-148; mdp/observations.py:91-109"
+    source_type: ABSTRACTED
+    confidence: high
+    encoded_in_sim: true
+    encoded_by: hsrlab.mdp.observations.object_position_b
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Stands in for a perception estimate. +/-20 mm perception error is a `stress` module, off in physical."
+
+  sensors.joint_observation_noise:
+    group: sensors
+    value: 0.01
+    unit: "rad (m for arm_lift), uniform +/-"
+    source: "tasks/manager_based/pickplace/pickplace_env_cfg.py:137,142"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.pickplace.pickplace_env_cfg.ObservationsCfg
+    in_physical_v1_tasks: true
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Training only; Play configs disable corruption. Hardware tracking repeatability <= 0.00055 rad (hardware_facts §12.16)."
+
+  sensors.joint_state_rate:
+    group: sensors
+    value: 100.29
+    unit: Hz
+    source: "the lab hardware record §12.2 (/joint_states, 13 joints)"
+    source_type: LAB_MEASUREMENT
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Sim observes every 60 Hz control step."
+
+  sensors.head_rgbd_camera_in_sim:
+    group: sensors
+    value: false
+    unit: null
+    source: "no CameraCfg in any task config under source/hsrlab/hsrlab/tasks (searched); mount constants robots/hsr.py:154-189 used only by scripts/validate_robot.py"
+    source_type: ABSTRACTED
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: both
+    notes: "Physical-v1 tasks observe state, not images; perception is abstracted (sensors.object_pose_source)."
+
+  sensors.head_rgbd_mount_offset.hsrb4s:
+    group: sensors
+    value: [-0.079796, 0.022, 0.215172]
+    unit: m
+    source: "robots/hsr.py:156-158 (head_rgbd_sensor_joint origin in head_tilt_link)"
+    source_type: VENDOR_SPEC
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "Constant exists (hsrlab.robots.hsr.HEAD_CAMERA_OFFSET_POS) but no task instantiates the camera."
+
+  sensors.head_rgbd_mount_offset.hsrc:
+    group: sensors
+    value: [-0.0786, 0.022, 0.248]
+    unit: m
+    source: "robots/hsr_c.py:179-190"
+    source_type: VENDOR_SPEC
+    confidence: low
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Authored for the Xtion; the fitted sensor is a retrofitted RealSense at an unmeasured mount (hardware_facts §5)."
+
+  sensors.head_rgbd_intrinsics_live:
+    group: sensors
+    value: {fx: 386.71, hfov_deg: 79.22}
+    unit: "px, deg"
+    source: "robots/hsr_c.py:186-188; the lab hardware record §11.1"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "CONTRADICTS the on-robot calibration file (640x480, fx 569.83, HFOV 58.63 deg; hardware_facts §5), which very likely describes the replaced Xtion."
+
+  sensors.hand_camera_in_sim:
+    group: sensors
+    value: {type: "raycast depth", width: 80, height: 48, hfov_deg: 87.0, mount_pos: [-0.027, 0.0, 0.136]}
+    unit: "-, px, px, deg, m"
+    source: "tasks/manager_based/pickplace/pickplace_env_cfg.py:512-551 (_add_hand_depth_camera, HAND_CAMERA_POS)"
+    source_type: ENGINEERING_ESTIMATE
+    confidence: low
+    encoded_in_sim: true
+    encoded_by: hsrlab.tasks.manager_based.pickplace.pickplace_env_cfg._add_hand_depth_camera
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrb4s
+    notes: "HandDepth variants only. Mount is the stock HSR-B hand_camera_frame, 'PLACEHOLDER for the lab's D405'."
+
+  sensors.hand_camera_live_intrinsics:
+    group: sensors
+    value: {width: 848, height: 480, fx: 434.960, fy: 433.750, cx: 423.555, cy: 240.443}
+    unit: px
+    source: "the lab hardware record §12.3 (/hand_camera/realsense2_camera_node/color/camera_info)"
+    source_type: LAB_MEASUREMENT
+    confidence: high
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Retrofitted RealSense D405 (serial <camera-serial-2>)."
+
+  sensors.hand_camera_mount_pose:
+    group: sensors
+    value: null
+    unit: m
+    source: "the lab hardware record §12.3 (TF: hand_palm_link -> camera_color_optical_frame ConnectivityException)"
+    source_type: UNKNOWN
+    confidence: none
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Nominal frame (robots/hsr_c.py HAND_CAMERA_POS = (-0.026, 0, 0.1584)) is a prior to verify, not a measurement."
+
+  sensors.wrist_force_torque:
+    group: sensors
+    value: "Leptrino (retrofit)"
+    unit: null
+    source: "the lab hardware record §5 (WRIST_FT_SENSOR_TYPE=leptrino in /etc/opt/tmc/robot/docker.ros2.hsrb)"
+    source_type: LAB_MEASUREMENT
+    confidence: medium
+    encoded_in_sim: false
+    encoded_by: null
+    in_physical_v1_tasks: false
+    set_by_physical_v1: false
+    applies_to: hsrc
+    notes: "Read from the robot's system configuration; not simulated."

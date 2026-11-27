@@ -1,0 +1,99 @@
+# Parameter card of the robot profile `hsrb-calibrated-arm-v1` (HSRLab v0.2.0).
+#
+# Machine-readable twin of docs/robot/calibrated_hsrb.md. tests/test_hsrb_calibrated_arm_v1.py checks that this
+# card, the profile module (source/hsrlab/hsrlab/profiles/hsrb_calibrated_arm_v1.py) and the promoted candidate
+# module (source/hsrlab/hsrlab/profiles/candidates/hsrb_calibrated_arm_v3_dev.py) agree value for value.
+# Units: stiffness N/m (prismatic) or N*m/rad, damping N*s/m or N*m*s/rad, velocities m/s or rad/s, delays s.
+# Proposal: an internal record (approved 2026-11-19).
+
+profile: hsrb-calibrated-arm-v1
+base_profile: physical-v1.1
+robot: HSR-B (one robot; HSR-C data are not used)
+promoted_from_module: source/hsrlab/hsrlab/profiles/candidates/hsrb_calibrated_arm_v3_dev.py
+scope: "a calibrated ARM, not a calibrated robot: 4 of 5 arm joints; wrist_roll, gripper, base uncalibrated"
+
+command_path:
+  controller: "ros2_controllers joint_trajectory_controller 2.52.1 (emulated, 100 Hz)"
+  action_term: arm_command_path           # inserted after arm_action, before torso_coupling
+  semantics: stream-20hz-tfs1of20
+  joints: [arm_lift_joint, arm_flex_joint, arm_roll_joint, wrist_flex_joint, wrist_roll_joint]
+  evidence: "C2: logged real reference reproduced at every 100 Hz tick to <= 5.2e-5 mm (arm_lift, 32 trials)"
+
+joints:
+  arm_lift_joint:
+    status: calibrated
+    stiffness: 10000.0
+    damping: 900.0            # physical-v1.1: 4500
+    servo_delay_s: 0.0
+    velocity_limit_sim: 0.15  # HSR-B operational ceiling
+    vendor_velocity_limit: 0.2
+    ceiling_measured: true    # L6 plateau 0.150 m/s
+    heldout: {metric: median trajectory RMSE, physical_v1_1: "9.61 mm", calibrated: "0.051 mm", trials: 62}
+    study: internal study 2026-11-10-arm-lift-command-path
+    data: [data/hardware/2026-11-10/m17, data/hardware/2026-11-10/m17_h]
+    validity: "arm vertical; q0 0.24-0.40 m; |delta| <= 0.12 m; reference <= 0.15 m/s; targets 0.15-0.50 m"
+  arm_roll_joint:
+    status: calibrated
+    stiffness: 2000.0
+    damping: 30.0             # physical-v1.1: 900
+    servo_delay_s: 0.0
+    velocity_limit_sim: 1.0
+    vendor_velocity_limit: 2.0
+    ceiling_measured: true    # R11 plateau 1.000 rad/s
+    heldout: {metric: median trajectory RMSE, physical_v1_1: "58.9 mrad", calibrated: "0.354 mrad", trials: 62}
+    study: internal study 2026-11-11-arm-roll-response
+    data: [data/hardware/2026-11-11/m18]
+    validity: "arm vertical, lift 0.30 m; roll q0 0 (+-0.40); envelope [-1.0, 1.0] rad; reference <= 0.6 rad/s"
+  arm_flex_joint:
+    status: calibrated
+    stiffness: 4000.0
+    damping: 640.0            # physical-v1.1: 1800
+    servo_delay_s: 0.008333333333333333   # 1/120 s, after the JTC reference
+    velocity_limit_sim: 1.0
+    vendor_velocity_limit: 1.2
+    ceiling_measured: false   # servo configuration only (F12 inconclusive)
+    heldout: {metric: median trajectory RMSE, physical_v1_1: "25.8 mrad", calibrated: "0.552 mrad", trials: 66}
+    study: internal study 2026-11-11-arm-flex-response
+    data: [data/hardware/2026-11-11/m19]
+    validity: "lift 0.45, roll -1.57, wrist_flex -1.57; posture A q in [-0.90, -0.30], posture B [-1.35, -0.85]"
+  wrist_flex_joint:
+    status: calibrated
+    stiffness: 1500.0
+    damping: 18.75            # physical-v1.1: 700
+    servo_delay_s: 0.0
+    velocity_limit_sim: 1.0
+    vendor_velocity_limit: 1.5
+    ceiling_measured: false   # servo configuration only (W12 probe aborted after a 1.23 rad/s transient)
+    heldout: {metric: median trajectory RMSE, physical_v1_1: "43.8 mrad", calibrated: "0.36 mrad", trials: 66}
+    study: internal study 2026-11-11-wrist-flex-response
+    data: [data/hardware/2026-11-11/m20]
+    validity: "lift 0.45, arm vertical, roll 0; posture A q in [-1.55, -0.65], posture B [-1.00, -0.50]"
+  wrist_roll_joint:
+    status: uncalibrated      # physical-v1.1 drive, vendor ceiling; never hardware-validated
+    stiffness: 1500.0
+    damping: 700.0
+    servo_delay_s: 0.0
+    velocity_limit_sim: 1.5
+    vendor_velocity_limit: 1.5
+    ceiling_measured: false
+
+not_calibrated:
+  wrist_roll: "physical-v1.1 drive; about 1.7x too slow in sim; HSR-B servo configuration 1.0 rad/s unmeasured"
+  gripper: "grip force not physically calibrated"
+  base: "abstract planar base (physical-v1.1); no Navigation / MobilePickPlace ids"
+  torso: "0.5 x arm_lift kinematic coupling (physical-v1.1)"
+  static_gravity_hold: "sim sag arm_lift about -7 mm, arm_flex -1.45/-2.39 mrad, wrist_flex -0.5 to -0.6 mrad; hardware ~0"
+  joint_velocity_observation: "PhysX reported velocity can spike under contact; do not gate safety on it"
+  joint_friction: "zero in sim; measured on hardware (H1) but not modelled"
+  wrist_flex_wrist_roll_coupling: "about 31 mrad drag on hardware at a fast wrist_flex start; not modelled"
+
+public_ids:
+  Reach: [HSR-Reach-CalArm-v1, HSR-Reach-CalArm-Play-v1]
+  Grasp: [HSR-Grasp-CalArm-v1, HSR-Grasp-CalArm-Play-v1]
+  PickPlace: [HSR-PickPlace-CalArm-v1, HSR-PickPlace-CalArm-Play-v1]
+
+licence:
+  code: Apache-2.0
+  parameters: Apache-2.0 (this card)
+  hardware_traces: "CC BY 4.0, as a release asset (internal file build_trace_bundle.py (not released)); not in git"
+  meshes: "NOT shipped; Toyota hsr_meshes are CC BY-NC-ND 4.0, fetched by the user (scripts/setup_hsr_assets.py)"

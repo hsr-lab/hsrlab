@@ -1,0 +1,90 @@
+# HSR-B robot profile metadata (release-facing summary, HSRLab v0.2.0).
+#
+# Descriptive metadata only. It is NOT read by any task, environment or test, and it does not define a profile:
+# the frozen identities live in code and in configs/robot/hsrb_calibrated_arm_v1.yaml (the machine-readable card,
+# pinned by tests/test_hsrb_calibrated_arm_v1.py). Where this file and the card disagree, the card wins.
+#
+# Status vocabulary: calibrated | partially calibrated | measured | uncalibrated | not evaluated
+
+robot: HSR-B
+vendor_model: Toyota Human Support Robot, HSR-B (simulated description hsrb4s)
+physical_robot_id: "one lab HSR-B unit (serial not recorded in the repository)"
+hardware_data_since: 2026-11-09          # internal note README
+docs: docs/robots/hsr_b.md
+
+profiles:
+  benchmark-v0:
+    role: v0.1 original benchmark dynamics (frozen)
+    validation_status: uncalibrated
+    note: "arm_lift has no effective speed ceiling (an internal record sec. 4)"
+  physical-v1:
+    role: evidence-backed corrections (EXPERIMENTAL / V0.2-DEV)
+    validation_status: uncalibrated
+    provenance: configs/robot/hsr_physical_v1_provenance.yaml
+  physical-v1.1:
+    role: physical-v1 + revisions; parent of the calibrated arm
+    validation_status: uncalibrated
+  hsrb-calibrated-arm-v1:
+    role: released calibrated arm (HSRLab v0.2.0)
+    validation_status: partially calibrated     # 4 of 5 arm joints; "a calibrated arm, not a calibrated robot"
+    card: configs/robot/hsrb_calibrated_arm_v1.yaml
+    doc: docs/robot/calibrated_hsrb.md
+
+calibrated_components:            # hsrb-calibrated-arm-v1, held-out median trajectory RMSE (physical-v1.1 -> calibrated)
+  arm_lift:   {status: calibrated, heldout: "9.61 mm -> 0.051 mm (62 trials)", study: internal study 2026-11-10-arm-lift-command-path}
+  arm_roll:   {status: calibrated, heldout: "58.9 -> 0.354 mrad (62)", study: internal study 2026-11-11-arm-roll-response}
+  arm_flex:   {status: calibrated, heldout: "25.8 -> 0.552 mrad (66)", study: internal study 2026-11-11-arm-flex-response}
+  wrist_flex: {status: calibrated, heldout: "43.8 -> 0.36 mrad (66)", study: internal study 2026-11-11-wrist-flex-response}
+  arm_command_path: {status: calibrated, evidence: "emulated JTC reproduces the logged reference to <= 5.2e-5 mm, 32 trials (arm_lift)"}
+
+uncalibrated_components:
+  wrist_roll: uncalibrated
+  gripper_grip_force: uncalibrated
+  base: uncalibrated               # abstract planar base in every profile
+  torso_dynamics: uncalibrated     # 0.5 x arm_lift kinematic coupling
+  head_cameras_sensors: uncalibrated
+  joint_friction: measured         # Coulomb friction measured on the robot 2026-11-16 (EVIDENCE H1); NOT modelled in sim
+  static_gravity_sag: uncalibrated # sim sags (arm_lift ~ -7 mm); robot ~ 0
+
+limits:                            # hsrb-calibrated-arm-v1 speed ceilings (vendor limit in parentheses)
+  arm_lift:   {velocity: 0.15 m/s,  vendor: 0.20 m/s,   ceiling_measured: true}
+  arm_roll:   {velocity: 1.0 rad/s, vendor: 2.0 rad/s,  ceiling_measured: true}
+  arm_flex:   {velocity: 1.0 rad/s, vendor: 1.2 rad/s,  ceiling_measured: false}
+  wrist_flex: {velocity: 1.0 rad/s, vendor: 1.5 rad/s,  ceiling_measured: false}
+  wrist_roll: {velocity: 1.5 rad/s, vendor: 1.5 rad/s,  ceiling_measured: false}
+  validity_ranges: docs/robot/calibrated_hsrb.md#4-validity-ranges-what-was-tested-on-the-robot
+
+control_rates:
+  policy: 60 Hz                    # sim_dt 1/120 s, decimation 2 (configs/reference_platform.yaml)
+  arm_controller_emulated: 100 Hz  # joint_trajectory_controller emulation
+  command_stream: 20 Hz            # time_from_start = 1/20 s (calibrated profile)
+
+source_measurements:               # committed indexes/manifests; raw traces ship as a CC BY 4.0 release asset, not in git
+  - data/hardware/2026-11-10/m17
+  - data/hardware/2026-11-10/m17_h
+  - data/hardware/2026-11-11/m18
+  - data/hardware/2026-11-11/m19
+  - data/hardware/2026-11-11/m20
+  - an internal data folder (m21)
+
+backend_availability:
+  isaac_lab:
+    status: available
+    environment_ids: [HSR-Reach-CalArm-v1, HSR-Reach-CalArm-Play-v1, HSR-Grasp-CalArm-v1, HSR-Grasp-CalArm-Play-v1,
+                      HSR-PickPlace-CalArm-v1, HSR-PickPlace-CalArm-Play-v1]
+  mujoco:
+    status: experimental             # hsrb-calibrated-arm-mujoco-v*-dev candidate, simulation only, arm-only, no colliders
+    calibrated_joints: "arm_roll, arm_flex, wrist_flex (CALIBRATED); arm_lift: tracks fresh real moves to 0.083 mm, NOT shown calibrated (EVIDENCE R40)"
+    environment_ids: []              # no Gym ids; Reach cross-simulation harness only
+    doc: docs/backends/mujoco.md
+
+hardware_observations:               # see docs/hardware/README.md; numbers only from EVIDENCE CHECKED rows
+  - "2026-11-16: first commanded arm motion; Coulomb friction measured per joint (EVIDENCE H1)"
+  - "2026-11-19: scripted reach controller, 6/6 episodes completed; pre-registered session verdict NOT VALIDATED (EVIDENCE H2)"
+  - "2026-11-24: supervised learned Reach demonstration (policy CR s44): 12 executions, 8 complete, 4 aborted; benchmark qualification NOT qualified (EVIDENCE H4)"
+  - "2026-11-27: second supervised s44 session; results under review, not reported"
+
+known_limitations:
+  - "one HSR-B unit; one posture family per joint; extrapolation outside the validity ranges"
+  - "wrist_roll, gripper force, base, torso dynamics are not calibrated"
+  - "no broad sim-to-real claim: the calibration is a simulation-level arm calibration"

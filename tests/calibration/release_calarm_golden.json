@@ -1,0 +1,27 @@
+{
+ "arm_lift_joint": {
+  "calarm": 5.3397978869949294e-05,
+  "physical-v1.1": 0.008211360116428389
+ },
+ "arm_roll_joint": {
+  "calarm": 0.00031521848137369213,
+  "physical-v1.1": 0.05898146817813234
+ },
+ "arm_flex_joint": {
+  "calarm": 0.0005097476079219899,
+  "physical-v1.1": 0.02540215150222038
+ },
+ "wrist_flex_joint": {
+  "calarm": 0.0003805896254600273,
+  "physical-v1.1": 0.04361012845174955
+ },
+ "_recorded": {
+  "replay_dir": "B",
+  "bundle_replay_sha256": {
+   "arm_lift_joint": "f7d2debbac80dfb5dc5046dd269fc8b3df5d82572b98981af152e14a60086244",
+   "arm_roll_joint": "58b7877227b4a1d38843521625c4610fad91da1dbb3f9d05b435add45578dafd",
+   "arm_flex_joint": "7bb0fed086c0f097dc2c7ddafcd3b70af76b57fdae9a66777306a06ae3ab0971",
+   "wrist_flex_joint": "9dd7a78f906e4b2a2622957a2df769df13c927b0d9e9861f94e9408e8e372700"
+  }
+ }
+}

@@ -1,0 +1,687 @@
+# SUPERSEDED IN PART, 2026-10-09 — see the lab hardware record and known_issues.md N22.
+# This datasheet describes hsrb4s (HSR-B 4S). The lab's deployment target is an HSR-C (hsrc1s,
+# ROBOT_VERSION=HSRC-PHASE1), read directly from the robot. Fields that differ on the real target:
+#   drive_wheel_radius      0.040   -> 0.0445   (+11.25 %)
+#   passive_wheel_radius    0.03    -> 0.0245
+#   passive_wheel_offset_x  0.1495  -> 0.1665
+#   drive_wheel_effort      11.067  -> 28.0     (the 11.067 is stale, not wrong: it is what the
+#                                                public Clear BSD hsrb4s.urdf states)
+# Identical on both, so every derivation keyed to them still holds:
+#   turntable offset d = 0.110, half-tread b = 0.133, wheel vel 20.8, roll 34.46 N*m / 2.5 rad/s
+# Newly VERIFIED FROM LAB SYSTEM (controller parameters, not geometry):
+#   yaw_velocity_limit 1.8 rad/s   wheel accel 41.7 rad/s^2   base_roll accel 5.0 rad/s^2
+#   base_roll is VELOCITY-controlled (use_base_roll_velocity: true), not position-controlled
+#   odometry/transform publish 50 Hz; trajectory tolerance odom_x/y 0.05 m, odom_t 0.1 rad
+#   hand mass 0.6359 kg, CoG -43.7 mm in wrist_ft_sensor_frame
+# This file is NOT edited to HSR-C values: it is the provenance record for the asset that exists.
+# ONE exception, added 2026-10-09: `controller.command_latency` is measured on the HSR-C, because
+# it is a property of the CONTROLLER and the transport, not of the robot's geometry, and the
+# simulated plant has to model the latency it will actually meet. Geometry stays hsrb4s here; an
+# HSR-C geometry datasheet must still be a separate file.
+# A V2/HSR-C datasheet must be a separate file, so no number silently changes robot underneath a
+# published result.
+
+# HSR mobile-base provenance datasheet.
+#
+# Copyright (c) 2026, HSRLab Developers.
+# SPDX-License-Identifier: Apache-2.0
+#
+# WHY THIS FILE EXISTS
+# --------------------
+# The project has twice shipped base limits that nobody could trace. `sim2real/interface.py`
+# declares `base_velocity_limits = (0.8, 0.8, 1.5)` with no citation; the task configs use
+# `max_lin_vel=0.3, max_ang_vel=0.6`, which internal note known_issues N8 records as "conservative
+# values chosen for the benchmark, not measured HSR limits". Both were folklore.
+#
+# Here, no value exists without a provenance tag. Every leaf is a MAPPING, never a bare scalar,
+# and every mapping says where its number came from. `tests/test_base_spec.py` re-parses every
+# VERIFIED_FROM_OFFICIAL_MODEL entry out of the official URDF on each run, so the citations below
+# are executable claims, not comments.
+#
+# PROVENANCE VOCABULARY (exactly four tags)
+# -----------------------------------------
+#   VERIFIED_FROM_OFFICIAL_MODEL  Parsed from `third_party/hsr_description/` (Toyota Research
+#                                 Institute, Clear BSD licence). MUST name the file and element.
+#   VERIFIED_FROM_LAB_SYSTEM      Measured on the physical HSR. As of 2026-10-09: ONE field,
+#                                 `controller.command_latency`. The lab has access to the
+#                                 hardware, so the remaining UNKNOWN entries are meant to be
+#                                 promoted to this tag, not to stay assumptions. Every such
+#                                 field MUST cite a committed recording under data/hardware/ and
+#                                 how the value was extracted from it --
+#                                 tests/test_base_spec.py enforces that, because a provenance tag
+#                                 nobody can re-derive is an assumption with a better label.
+#   INFERRED                      Reasoned from verified facts. MUST carry `justification`.
+#   UNKNOWN                       Not derivable here. MUST carry `assumed_value`, `justification`
+#                                 and `measurement_procedure`.
+#
+# A provenance tag describes the ORIGIN of a number, not confidence in it. A
+# VERIFIED_FROM_OFFICIAL_MODEL number is faithfully the official model's; whether the official
+# model is faithful to the hardware is a separate question, and one only VERIFIED_FROM_LAB_SYSTEM
+# can answer.
+
+schema_version: 1
+
+meta:
+  robot: HSR-B (hsrb4s)
+  official_model: third_party/hsr_description  # Toyota Research Institute, Clear BSD licence
+  official_meshes: third_party/hsr_meshes      # Toyota Research Institute, Clear BSD licence
+  urdf: third_party/hsr_description/robots/hsrb4s.urdf
+  recorded: 2026-09-29
+  drive_topology: >-
+    Steerable differential drive. Two drive wheels sit on `base_roll_link`, a turntable that
+    rotates about `base_link`'s own z axis (`base_roll_joint`, axis 0 0 1, origin at the
+    `base_link` origin). Two ball casters on the same turntable take the remaining load. This is
+    NOT the omnidirectional three-planar-joint stand-in the current benchmark uses
+    (internal note known_issues N10), and the difference is the whole point of the realistic base.
+
+# ---------------------------------------------------------------------------------------------
+# GEOMETRY
+# ---------------------------------------------------------------------------------------------
+geometry:
+
+  wheel_radius:
+    value: 0.040
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_r_drive_wheel_link]/collision/geometry/cylinder @radius (visual agrees; base_l_drive_wheel_link identical)"
+
+  wheel_width:
+    value: 0.03
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_r_drive_wheel_link]/collision/geometry/cylinder @length (the cylinder is rolled by rpy='1.5707963268 0 0', so `length` is the tread width)"
+
+  half_tread:
+    value: 0.133
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_l_drive_wheel_joint]/origin @xyz y-component (= +0.133; base_r_drive_wheel_joint is -0.133, so the pair is symmetric about the turntable axis)"
+
+  wheel_separation:
+    value: 0.266
+    unit: m
+    provenance: INFERRED
+    justification: >-
+      2 * half_tread. Stated separately because differential-drive kinematics are written in terms
+      of the track width, and deriving it at three call sites is how sign and factor-of-two errors
+      get in.
+
+  axle_offset:
+    value: 0.110
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_drive_wheel_joint]/origin @xyz x-component magnitude (the raw value is -0.11: the axle sits BEHIND the turntable axis, so a pure spin about the axle midpoint is not a pure spin of `base_link`)"
+
+  caster_radius:
+    value: 0.03
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_r_passive_wheel_z_link]/collision/geometry/sphere @radius (a SPHERE, not a cylinder: the casters are modelled as balls, and only the z_link carries collision geometry -- the x_frame and y_frame gimbal links are massless-geometry frames)"
+
+  caster_offset_x:
+    value: 0.1495
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_x_frame_joint]/origin @xyz x-component (the attribute is whitespace-padded across lines in the file; both casters agree)"
+
+  caster_offset_y:
+    value: 0.055
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_l_passive_wheel_x_frame_joint]/origin @xyz y-component (= +0.055; the right caster is -0.055)"
+
+  caster_offset_z:
+    value: 0.03
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_x_frame_joint]/origin @xyz z-component (equals caster_radius, so the caster ball rests exactly on the z=0 ground plane -- the same as the drive wheels, whose axle z is 0.04 = wheel_radius)"
+
+  ground_clearance:
+    value: 0.024092
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_meshes/meshes/base_v2/base.stl :: minimum vertex z over the whole mesh (= 0.02409249; base.collision.obj agrees at 0.024092). This mesh is the `collision` geometry of `base_link` in hsrb4s.urdf, and `base_footprint_joint` is a fixed joint at xyz=0, so base_link z IS height above the ground plane."
+    note: >-
+      MATTERS FOR PHYSX. 24 mm is BELOW PhysX's ~20 mm default contact offset only by a hair, and
+      below typical rest-offset-plus-contact-offset stacks once a scene-level default is applied:
+      the shell will generate phantom contacts with the floor, or sink, unless contact/rest offsets
+      are set explicitly on the base collider. Do not accept the solver default here.
+
+  base_collision_radius:
+    value: 0.225581
+    unit: m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_meshes/meshes/base_v2/base.stl :: max |x| and max |y| over all vertices (0.22558065 and 0.22558068, symmetric about the turntable axis to 3e-8 m)"
+    note: >-
+      The shell is a disc of this radius centred on the turntable axis, which is why the HSR can
+      rotate `base_link` in place without sweeping any extra footprint.
+
+# ---------------------------------------------------------------------------------------------
+# ACTUATION LIMITS -- all from the URDF's <limit> and <dynamics> elements
+# ---------------------------------------------------------------------------------------------
+actuation:
+
+  drive_wheel_effort_limit:
+    value: 11.067
+    unit: N*m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_drive_wheel_joint]/limit @effort (base_l_drive_wheel_joint identical)"
+
+  drive_wheel_velocity_limit:
+    value: 20.8
+    unit: rad/s
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_drive_wheel_joint]/limit @velocity (base_l_drive_wheel_joint identical)"
+
+  drive_wheel_damping:
+    value: 1.0
+    unit: N*m*s/rad
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_drive_wheel_joint]/dynamics @damping (base_l_drive_wheel_joint identical)"
+
+  drive_wheel_joint_type:
+    value: continuous
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_drive_wheel_joint] @type (no position limit; the URDF importer must not be allowed to bound it)"
+
+  turntable_effort_limit:
+    value: 34.46
+    unit: N*m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_roll_joint]/limit @effort"
+
+  turntable_velocity_limit:
+    value: 2.5
+    unit: rad/s
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_roll_joint]/limit @velocity"
+
+  turntable_damping:
+    value: 0.7
+    unit: N*m*s/rad
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_roll_joint]/dynamics @damping"
+
+  turntable_joint_type:
+    value: continuous
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_roll_joint] @type -- CONTINUOUS, i.e. NO position limit"
+    note: >-
+      Compare internal note known_issues N9: the current benchmark's `odom_t_joint` stand-in is a
+      revolute bounded at +/-pi, which is why navigation has to sample headings in +/-pi/2. The
+      real turntable has no such limit. A realistic base must keep this joint continuous.
+
+  caster_x_frame_effort_limit:
+    value: 1.0
+    unit: N*m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_x_frame_joint]/limit @effort (left caster identical)"
+
+  caster_x_frame_velocity_limit:
+    value: 3.0
+    unit: rad/s
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_x_frame_joint]/limit @velocity (left caster identical)"
+
+  caster_x_frame_damping:
+    value: 1.0
+    unit: N*m*s/rad
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_x_frame_joint]/dynamics @damping (the ONLY caster joint with a <dynamics> tag; the y_frame and z joints have none, so their damping defaults to 0)"
+
+  caster_y_frame_effort_limit:
+    value: 8.85
+    unit: N*m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_y_frame_joint]/limit @effort (left caster identical)"
+
+  caster_y_frame_velocity_limit:
+    value: 10.0
+    unit: rad/s
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_y_frame_joint]/limit @velocity (left caster identical)"
+
+  caster_z_effort_limit:
+    value: 8.85
+    unit: N*m
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_z_joint]/limit @effort (left caster identical)"
+
+  caster_z_velocity_limit:
+    value: 10.0
+    unit: rad/s
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: joint[base_r_passive_wheel_z_joint]/limit @velocity (left caster identical)"
+
+# ---------------------------------------------------------------------------------------------
+# COMMAND SEMANTICS -- the ros_control hardware interfaces.
+# These are not decoration: they say what the real controller ACCEPTS, and therefore what an
+# action space has to produce if the policy is ever to run on hardware.
+# ---------------------------------------------------------------------------------------------
+control_interface:
+
+  drive_wheel_command_interface:
+    value: VelocityJointInterface
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: transmission[base_transmission]/joint[base_r_drive_wheel_joint]/hardwareInterface and its actuator (both wheels; SimpleTransmission, mechanicalReduction 1)"
+    note: >-
+      The wheels take WHEEL ANGULAR VELOCITY, not torque and not a body twist. A realistic base
+      that exposes force control on these joints is not modelling the HSR's command path.
+
+  turntable_command_interface:
+    value: PositionJointInterface
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: transmission[base_roll_joint_transmission]/joint[base_roll_joint]/hardwareInterface and its actuator (SimpleTransmission, mechanicalReduction 1)"
+    note: >-
+      POSITION, while the wheels are VELOCITY. The asymmetry is the real command semantics and it
+      is what makes `turntable_servo_lag` (below) a first-order lag rather than a pure delay: a
+      position command is closed by a servo loop we do not see.
+
+  mechanical_reduction:
+    value: 1.0
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: every base transmission's actuator/mechanicalReduction (drive wheels and base_roll_joint alike). Joint-space limits above are therefore already at the joint, needing no gear scaling."
+
+# ---------------------------------------------------------------------------------------------
+# FRICTION -- from the Gazebo tags. Values are the official model's; the COMBINE RULE is ours.
+# ---------------------------------------------------------------------------------------------
+friction:
+
+  drive_wheel_mu1:
+    value: 1.0
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: gazebo[@reference='base_r_drive_wheel_link']/mu1 (left wheel identical)"
+
+  drive_wheel_mu2:
+    value: 1.0
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: gazebo[@reference='base_r_drive_wheel_link']/mu2 (left wheel identical). ISOTROPIC: mu1 == mu2, so the `fdir1` of '1 0 0' in the same block carries no anisotropy and needs no PhysX equivalent."
+
+  caster_mu1:
+    value: 0.1
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: gazebo[@reference='base_r_passive_wheel_z_link']/mu1 (left caster identical)"
+
+  caster_mu2:
+    value: 0.1
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: gazebo[@reference='base_r_passive_wheel_z_link']/mu2 (left caster identical). 10x lower than the drive wheels: the casters are meant to slide, not to steer. Giving them the drive wheels' friction would turn the base into a four-contact skid steer."
+
+  base_shell_mu:
+    value: 0.9
+    unit: none
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: gazebo[@reference='base_link']/mu1 and /mu2 (both 0.9; gazebo[@reference='base_roll_link'] carries the same 0.9/0.9, as do the other non-wheel links)"
+
+  friction_combine_mode:
+    value: multiply
+    unit: none
+    provenance: INFERRED
+    justification: >-
+      THIS IS AN INFERENCE ABOUT THE COMBINE RULE, NOT ABOUT ANY FRICTION VALUE. The friction
+      numbers above are verified; how two materials' numbers combine is a simulator convention the
+      URDF cannot state. Gazebo's ODE backend takes min(mu_a, mu_b); PhysX defaults to `average`.
+      Neither reproduces the other, and `average` is the worst choice here: averaged against a
+      typical ground material it would lift the casters' deliberate 0.1 and pull the drive wheels'
+      1.0 down, erasing exactly the contrast the official model encodes. `multiply` against a
+      ground material pinned at mu = 1.0 reproduces ODE's `min` exactly for every pair in this
+      model (min(1.0, x) == 1.0 * x when x <= 1.0, and every mu here is <= 1.0), while keeping the
+      per-link numbers readable as the effective coefficients.
+    depends_on: [friction.drive_wheel_mu1, friction.caster_mu1, friction.ground_material_mu]
+
+  ground_material_mu:
+    value: 1.0
+    unit: none
+    provenance: INFERRED
+    justification: >-
+      The mu = 1.0 floor that `friction_combine_mode` above is defined against. Set to 1.0 so that
+      `multiply` is the identity on the robot-side coefficient and each link's verified mu IS its
+      effective mu. Changing this silently rescales every friction number in this file, so it is
+      recorded as a value rather than buried in the physics material setup.
+
+# ---------------------------------------------------------------------------------------------
+# INERTIAL
+# ---------------------------------------------------------------------------------------------
+inertial:
+
+  base_link_mass:
+    value: 11.017971
+    unit: kg
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: XML COMMENT inside link[base_link]/inertial -- 'use dummy weight to stabilize gazebo move base (real value: 11.017971)'"
+    note: >-
+      READ THIS BEFORE COPYING THE URDF. The <mass> ATTRIBUTE says 50.00, which is a Gazebo
+      numerical crutch, not the robot. The real value survives only in that adjacent comment.
+      HSRLab uses the REAL value, 11.017971 kg: a base 4.5x too heavy would make every measured
+      acceleration, every tipping margin and every contact force wrong, and would do it quietly.
+      See `base_link_mass_urdf_declared` for the number that is actually in the attribute.
+
+  base_link_mass_urdf_declared:
+    value: 50.00
+    unit: kg
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_link]/inertial/mass @value"
+    note: >-
+      Recorded ONLY so that the discrepancy is on the record and a future reader who diffs this
+      file against the URDF attribute finds the answer here instead of re-deciding it. NOT for
+      use. Note the corollary: the <inertia> tensor in the same block was presumably authored
+      against one of these two masses and we do not know which, so the base inertia tensor is
+      itself suspect and belongs on the measurement list.
+
+  base_roll_link_mass:
+    value: 10.239419
+    unit: kg
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_roll_link]/inertial/mass @value (no dummy-weight substitution here; this one is used as written)"
+
+  drive_wheel_mass:
+    value: 0.2
+    unit: kg
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_r_drive_wheel_link]/inertial/mass @value (left wheel identical)"
+    note: >-
+      UPSTREAM PLACEHOLDER, not a measurement. The tell is the inertia tensor in the same block:
+      ixx = iyy = izz = 0.015 for a 0.2 kg, 0.04 m disc, whose true ixx is about 8e-5 -- roughly
+      190x too large, and isotropic, which no disc is. Every caster gimbal link carries the
+      identical 0.2 kg / 0.015 triple. Harmless for a wheel spun by a velocity interface;
+      NOT harmless if the wheels are ever torque-driven, where rotor inertia sets the response.
+
+  caster_frame_mass:
+    value: 0.2
+    unit: kg
+    provenance: VERIFIED_FROM_OFFICIAL_MODEL
+    source: "third_party/hsr_description/robots/hsrb4s.urdf :: link[base_r_passive_wheel_x_frame], [base_r_passive_wheel_y_frame] and [base_r_passive_wheel_z_link] /inertial/mass @value -- all three gimbal links, both casters, are 0.2 kg with the same placeholder 0.015 isotropic inertia"
+    note: >-
+      Six such links (3 per caster x 2 casters) at 0.2 kg is 1.2 kg of gimbal, versus 0.4 kg of
+      drive wheel. Placeholder mass, and the bulk of it hangs off the turntable, so it inflates
+      the turntable's rotational inertia.
+
+  total_mass:
+    value: 34.766044
+    unit: kg
+    provenance: INFERRED
+    justification: >-
+      Sum of every link/inertial/mass in hsrb4s.urdf (31 links, total 73.748073 kg as literally
+      declared), with base_link's dummy 50.00 replaced by its real 11.017971 kg. This is the
+      OFFICIAL MODEL's mass, and it inherits the model's placeholder link masses, so treat it as
+      an estimate of the simulated robot rather than a specification of the hardware. A hardware
+      mass, with batteries and payload, must be VERIFIED_FROM_LAB_SYSTEM.
+    depends_on: [inertial.base_link_mass]
+
+# ---------------------------------------------------------------------------------------------
+# DERIVED -- reasoned from the verified facts above. Nothing here is measured.
+# ---------------------------------------------------------------------------------------------
+derived:
+
+  max_forward_speed:
+    value: 0.832
+    unit: m/s
+    provenance: INFERRED
+    justification: >-
+      wheel_radius * drive_wheel_velocity_limit = 0.040 m * 20.8 rad/s = 0.832 m/s, both wheels
+      forward, rolling without slip. CORROBORATION: this lands within 4% of the 0.8 m/s that
+      `sim2real/interface.py:60` has been asserting with no citation at all. The old number was
+      not wrong, it was merely unjustified -- and it is worth being precise about what has changed:
+      0.8 m/s now has a derivation, and a derivation is auditable in a way that a matching number
+      is not. It is a ceiling, not a cruise speed; the controller's own limit may be lower, and
+      internal note known_issues N8's 0.3 m/s benchmark value is 36% of it.
+    depends_on: [geometry.wheel_radius, actuation.drive_wheel_velocity_limit]
+
+  max_wheel_traction_force:
+    value: 276.675
+    unit: N
+    provenance: INFERRED
+    justification: >-
+      drive_wheel_effort_limit / wheel_radius = 11.067 N*m / 0.040 m = 276.675 N per wheel,
+      553.35 N for the pair, as an actuator ceiling before any friction check.
+    depends_on: [actuation.drive_wheel_effort_limit, geometry.wheel_radius]
+
+  torque_limited_acceleration:
+    value: 15.92
+    unit: m/s^2
+    provenance: INFERRED
+    justification: >-
+      2 * max_wheel_traction_force / total_mass = 553.35 N / 34.766 kg = 15.92 m/s^2. Recorded
+      because of what it RULES OUT, not because any HSR ever does this: it is 1.6 g, far above the
+      friction ceiling of mu * g = 9.81 m/s^2 at the verified mu = 1.0 (and the true ceiling is
+      lower still, since the casters carry part of the normal load at mu = 0.1). The motors are
+      therefore NOT the binding constraint on acceleration; traction and, well before traction,
+      Toyota's own command shaping are. This is the argument that
+      `controller.command_acceleration_limit_linear` cannot be derived from the URDF at all, and
+      must be UNKNOWN until measured.
+    depends_on: [derived.max_wheel_traction_force, inertial.total_mass]
+
+  max_yaw_rate_counter_rotation:
+    value: 6.256
+    unit: rad/s
+    provenance: INFERRED
+    justification: >-
+      Wheels counter-rotating at the full 20.8 rad/s: omega = max_forward_speed / half_tread
+      = 0.832 / 0.133 = 6.256 rad/s. This spins `base_roll_link` about the AXLE MIDPOINT, which
+      sits axle_offset = 0.110 m behind the turntable axis -- so it is a spin in place of the wheel
+      pair, not of `base_link`, whose origin would trace a 0.110 m circle unless the turntable
+      counter-rotates to absorb it. A geometric ceiling, not a commandable rate.
+    depends_on: [derived.max_forward_speed, geometry.half_tread]
+
+  max_yaw_rate_turntable:
+    value: 2.5
+    unit: rad/s
+    provenance: INFERRED
+    justification: >-
+      The other route to yaw, and the exact one. `base_roll_joint`'s axis passes through the
+      `base_link` origin, so holding the wheels still and rotating the turntable by -theta yaws
+      `base_link` by +theta about its own axis with ZERO wheel motion and zero slip. The ceiling is
+      then just turntable_velocity_limit = 2.5 rad/s. Two independent yaw routes with ceilings of
+      6.26 and 2.5 rad/s, and which one the real controller uses is
+      `controller.spin_in_place_allocation` -- unmeasured.
+    depends_on: [actuation.turntable_velocity_limit]
+
+# ---------------------------------------------------------------------------------------------
+# CONTROLLER PROPERTIES -- ALL UNKNOWN.
+#
+# These are properties of Toyota's onboard controller, not of the mechanism. No amount of URDF
+# reading will produce them: a URDF describes linkage, mass and joint ceilings, and says nothing
+# about command shaping, servo tuning, rate or transport delay. Each entry therefore carries an
+# `assumed_value` to run with, a `justification` for why that assumption and not another, and a
+# `measurement_procedure` precise enough that someone with the robot can close it out in an
+# afternoon. The lab HAS the robot. These should not still be UNKNOWN a year from now.
+# ---------------------------------------------------------------------------------------------
+controller:
+
+  command_acceleration_limit_linear:
+    provenance: UNKNOWN
+    assumed_value: 1.0
+    unit: m/s^2
+    justification: >-
+      A round 1.0 m/s^2, chosen to be honestly arbitrary rather than falsely precise. It reaches
+      max_forward_speed (0.832 m/s) in 0.83 s, which is a plausible-feeling service-robot ramp,
+      and it sits at 6% of the torque_limited_acceleration ceiling and 10% of the friction
+      ceiling -- i.e. comfortably inside what the mechanism allows, so the assumption cannot be
+      the thing that makes a trajectory infeasible. It is NOT derived from anything. Do not cite
+      it as a limit; cite it as a placeholder that has not yet been measured.
+    measurement_procedure: >-
+      Command a step from 0 to 0.3 m/s on the real base and log `/hsrb/joint_states` wheel
+      velocities plus `/hsrb/odom` at full rate. Differentiate the odometry linear velocity and
+      take the maximum sustained slope of the ramp, discarding the first 2 samples. Repeat at
+      steps to 0.1, 0.5 and 0.832 m/s and check whether the slope is constant (a true
+      acceleration clamp) or proportional to the step (a first-order filter, in which case this
+      field is the wrong model and a time constant should replace it). Repeat with a deceleration
+      step to 0 to test for asymmetry -- braking limits are often looser than driving limits.
+
+  command_acceleration_limit_angular:
+    provenance: UNKNOWN
+    assumed_value: 2.0
+    unit: rad/s^2
+    justification: >-
+      The angular counterpart, and equally arbitrary. Set to 2.0 rad/s^2 so that it reaches the
+      assumed max_angular_velocity (1.5 rad/s) in 0.75 s, roughly matching the 0.83 s the linear
+      pair takes to reach max_forward_speed, on the grounds that a controller tuned by feel is more
+      likely to have matched settling times than matched numbers. No verified fact constrains it.
+    measurement_procedure: >-
+      As for the linear limit, with pure yaw commands and the odometry yaw rate. Do this in the
+      SAME session as spin_in_place_allocation, since the wheel-velocity log answers both: if the
+      turntable does the spinning, the angular acceleration limit may in fact be the turntable
+      servo's, in which case it is coupled to turntable_servo_lag rather than independent of it.
+
+  max_angular_velocity:
+    provenance: UNKNOWN
+    assumed_value: 1.5
+    unit: rad/s
+    justification: >-
+      THE 1.5 rad/s IN `sim2real/interface.py:60` HAS NO DERIVATION. It is reproduced here as the
+      assumption in force so that nothing silently changes, and tagged UNKNOWN so that nobody
+      mistakes it for a fact. Note what it is NOT: the counter-rotation geometry gives 6.26 rad/s
+      (derived.max_yaw_rate_counter_rotation) and the turntable gives 2.5 rad/s
+      (derived.max_yaw_rate_turntable). 1.5 is 24% of the first and 60% of the second, and matches
+      neither, nor any simple fraction of either. It is most likely a controller-imposed comfort
+      limit -- which is a legitimate thing for it to be, and exactly the kind of thing that must be
+      measured rather than derived. Unlike max_forward_speed, whose 0.8 the URDF corroborated to
+      4%, this number gets NO corroboration from the official model.
+    measurement_procedure: >-
+      Command increasing pure-yaw twists (0.5, 1.0, 1.5, 2.0, 2.5 rad/s) on `/hsrb/command_velocity`
+      and record the ACHIEVED steady-state yaw rate from odometry and from the base IMU
+      (`base_imu/data`, an independent witness that does not depend on the odometry model). The
+      saturation point is this value. Record whether commands above it are clamped or rejected,
+      and log the wheel and turntable joint velocities throughout so the limit can be attributed
+      to a mechanism ceiling or to a software clamp.
+
+  turntable_servo_lag:
+    provenance: UNKNOWN
+    assumed_value: 0.05
+    unit: s
+    justification: >-
+      First-order time constant of `base_roll_joint`'s position servo. A lag EXISTS -- the
+      interface is PositionJointInterface (see control_interface), so a closed loop we cannot see
+      stands between command and motion -- but its value is not in the URDF. The URDF's
+      damping = 0.7 N*m*s/rad is a passive joint property, not the servo's closed-loop response,
+      and must not be mistaken for it. 0.05 s is assumed as one command period at an assumed
+      20 Hz: large enough to be visible in a sim-to-real gap, small enough not to dominate.
+    measurement_procedure: >-
+      With the base jacked up so the wheels are free, command a 0.3 rad step to base_roll_joint and
+      log its measured position at the joint-state rate. Fit a first-order response and read off
+      tau at 63% of the step. Repeat with 0.1 and 1.0 rad steps: if tau grows with step size the
+      response is rate-limited rather than first-order, and this field should be replaced by a
+      velocity clamp. Do this with the wheels free AND with the robot on the ground, since ground
+      friction loads the turntable and may change the effective response.
+
+  command_rate_hz:
+    provenance: UNKNOWN
+    assumed_value: 20.0
+    unit: Hz
+    justification: >-
+      The rate at which the real base accepts and acts on twist commands. Assumed 20 Hz, which is
+      a common ROS base-controller rate; nothing in the official model states it. Note that the
+      only rates the URDF DOES state are sensor rates in the Gazebo blocks -- 30 Hz for the base
+      laser and 10 Hz for the base IMU -- and those are neither the command rate nor evidence
+      about it. The mismatch that matters: HSRLab's policy runs at 60 Hz
+      (`sim2real/interface.py` control_hz), so a 20 Hz base would act on roughly every third
+      action and hold it for three policy steps.
+    measurement_procedure: >-
+      Publish twist commands at 200 Hz with a distinctive sequence (e.g. a slow square wave) and
+      log both the publish timestamps and the wheel joint velocities. The staircase in the
+      response gives the controller's update period directly. Cross-check by publishing a single
+      command and measuring how long the base keeps executing it before any watchdog zeroes it --
+      that timeout is a second number worth recording.
+
+  command_latency:
+    provenance: VERIFIED_FROM_LAB_SYSTEM
+    value: 0.029
+    unit: s
+    spread: [0.017, 0.049]
+    source: "data/hardware/2026-10-09/hsr_{spin,spin2,strafe,strafe2,fwd,fwd2,fast05,fast05b,back1,back2,back3}.json :: t_cmd -> first `js` sample with |joint velocity| above the pre-command noise band (the lab hardware record 9.1, 10.6)"
+    reconciliation: >-
+      internal note hardware_latency_reconciliation (2026-10-31): the 29 ms median is NOT reproducible as a
+      precise value -- the band rule was not recorded, and floors of 0-0.05 rad/s on the same files give
+      medians of 17-37 ms. The value is kept as recorded; the documentation cites the threshold-dependent range.
+    justification: >-
+      MEASURED, 2026-10-09, replacing an assumption that was wrong in the dangerous direction.
+      Transport-plus-processing delay from command publication to the start of wheel motion, as a
+      PURE DELAY, distinct from turntable_servo_lag's first-order shaping; a real system has both
+      and they are not interchangeable. The old entry assumed 0.05 s as one command period at an
+      assumed 20 Hz -- a number with no measurement behind it, which happened to land near the
+      end-to-end figure for the wrong reason.
+      WHAT WAS MEASURED. internal file hsr_measure.py (not released) published one Twist on
+      `/omni_base_controller/cmd_vel` and recorded `/joint_states` (100.3 Hz, with velocity),
+      `/omni_base_controller/wheel_odom` and `/imu/data` against receive timestamps, over eleven
+      base manoeuvres. Three signals, three different answers, and the difference between them is
+      the point:
+        actuator onset (joint velocity leaves the noise band)   median 29 ms, 17-49 ms, n = 11
+        body onset (IMU yaw rate)                               median 60 ms over 10 runs; 52.3 /
+                                                                52.9 / 53.7 ms on the three
+                                                                cleanly rotating runs of 9.1
+        wheel_odom onset                                        59-131 ms, and open_loop_control
+                                                                is true so this channel reports
+                                                                intent, not motion
+      THIS LEAF TAKES THE ACTUATOR NUMBER, because this leaf is defined as the delay to the start
+      of wheel motion. The body figure is larger for a physical reason, not a measurement error:
+      10.4 established the base is a FIRST-ORDER LAG with tau ~= 150 ms (340 ms to 90 % of command
+      at both 0.2 and 0.5 m/s), so by the time the chassis has moved enough for a gyro to see it,
+      the pure delay has been added to part of that rise. Note the consequence for this field's own
+      measurement_procedure, which said "the first wheel velocity sample that exceeds 5% of the
+      commanded value": applied to these recordings that criterion gives a median of 56 ms, because
+      with tau ~= 150 ms the 5 % crossing is already inside the rise. The 5 % rule silently measures
+      delay PLUS lag, which is exactly the conflation the field was written to avoid, so the
+      earliest resolvable onset is used instead.
+      WHAT THIS MEANS FOR THE POLICY, and the three numbers that needed reconciling. The simulated
+      plant has `ACTION_DELAY_STEPS = 2` (33 ms) in
+      `source/hsrlab/hsrlab/tasks/manager_based/pickplace/pickplace_env_cfg.py`; this file assumed
+      50 ms; the robot gives 29 ms of pure delay and 53-60 ms to visible body motion. At 60 Hz that
+      is 1.7 steps of transport and 3.2-3.6 steps end to end -- so 33 ms is optimistic, and
+      an internal record records 33 ms as already costing -0.345 success when trained against.
+      It is also a SPREAD, 17-59 ms depending on manoeuvre and signal, which no single integer can
+      represent: hence `mdp.DelayedActionCfg.delay_steps` now accepts a (min, max) range sampled per
+      episode per environment.
+      ROBOT CAVEAT. This datasheet describes hsrb4s; the measurement is from the lab's HSR-C. It is
+      recorded here anyway because latency is a property of the shared ROS 2 command path
+      (DDS -> `omni_base_controller` -> motor driver) rather than of the geometry this file
+      otherwise records, and because the alternative is keeping a number we now know is wrong. Every
+      geometric HSR-C difference stays out of this file, per the header.
+      CLOCK. Publish timestamp and subscription timestamp are taken in the same process on the
+      robot's own clock, so no cross-machine sync is assumed. The figure is an UPPER bound on
+      actuation latency at each stage: it includes the 10 ms `/joint_states` sample period and
+      callback scheduling.
+    measurement_procedure: >-
+      STILL OPEN, and worth closing: (1) latency under representative CPU load, which is the figure
+      that governs deployment and was measured on an otherwise idle robot; (2) the arm's command
+      path, which is what `DelayedAction` actually wraps -- every run here commanded the BASE only,
+      the arm was never commanded, and the arm goes through `HsrbHW`'s position interface rather
+      than `omni_base_controller`; (3) the first command after stack startup cost 81 ms against
+      59 ms steady state on the same manoeuvre, so a trial should either discard its first command
+      or budget for the warm-up. Method to repeat: publish a step command, timestamp it with the
+      same clock that stamps `/joint_states`, and take the delay to the first joint velocity sample
+      outside the pre-command noise band; report the median AND the spread, since the jitter matters
+      as much as the mean for a 60 Hz policy.
+
+  spin_in_place_allocation:
+    provenance: UNKNOWN
+    assumed_value: counter_rotate_turntable
+    unit: none
+    justification: >-
+      For a commanded pure yaw, which of the two routes does Toyota's controller take? Option A,
+      `counter_rotate_turntable`: hold the wheels still and rotate the turntable, which is the
+      EXACT inverse kinematics -- `base_roll_joint`'s axis is the `base_link` z axis, so this yaws
+      the body about its own origin with no wheel motion and no slip, capped at 2.5 rad/s.
+      Option B, `rotate_about_axle_midpoint`: counter-rotate the wheels, which spins about a point
+      0.110 m behind the turntable axis and therefore drags the body origin around a small circle,
+      capped at 6.26 rad/s. Option A is assumed because it is the exact solution and because the
+      turntable exists precisely to provide it. But this is a guess about someone else's control
+      software, the two options give measurably different wheel behaviour and different yaw
+      ceilings, and the choice changes which limit binds. Permitted values:
+      counter_rotate_turntable, rotate_about_axle_midpoint, blended.
+    measurement_procedure: >-
+      Command a pure yaw (zero linear velocity) on the real robot and record
+      `base_r_drive_wheel_joint`, `base_l_drive_wheel_joint` and `base_roll_joint` velocities from
+      `/hsrb/joint_states`. Wheels at zero while base_roll_joint moves means Option A; wheels
+      equal and opposite while base_roll_joint holds means Option B; both moving means `blended`,
+      and then the allocation ratio should be recorded as its own field. Repeat at several yaw
+      rates, since a controller may switch strategies above the turntable's 2.5 rad/s ceiling --
+      above that rate Option A is not even available, so the behaviour there is informative.

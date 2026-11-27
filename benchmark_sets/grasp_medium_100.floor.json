@@ -1,0 +1,42 @@
+{
+ "floor_record": "hsrlab-scenario-floor/1",
+ "spec": "docs/benchmark/specification.md §5.4a (3.3)",
+ "manifest_id": "grasp_medium_100",
+ "manifest_sha256": "b5850a5a2b453a30b4b5ae32c7dc8063ca6b25ecab6a054f424e3a1c6b55e75f",
+ "record": {
+  "spec": "§5.4a (3.3)",
+  "track": "standard",
+  "components": [
+   "V1",
+   "V2"
+  ],
+  "unavoidable_rate": {
+   "V1": 0.0,
+   "V2": 0.59,
+   "V3": 0.0
+  },
+  "hold_rate": {
+   "V1": 0.0,
+   "V2": 0.6,
+   "V3": 0.0
+  },
+  "non_discriminative_components": [
+   {
+    "component": "V2",
+    "unavoidable_rate": 0.59
+   }
+  ],
+  "safe_success_status": "not_rankable",
+  "safe_success_rankable": false,
+  "rule": "V_k non-discriminative when u_k > 0.20 (u_k at the first physics step after injection, hold action)",
+  "n_entries": 100,
+  "evidence": "hold policy on the manifest at e760a57 on spark-1afb (unverified-platform)",
+  "measurement_notes": {
+   "V1": "an event active at the first physics step (count 0)",
+   "V2": "non-finger collider-surface clearance < 0.010 m at the first physics step (min 7.68, median 9.81, max 11.39 mm; closest link arm_roll_link in 100/100)",
+   "V3": "0 by construction at the injected state (velocity 0, leak check); not in standard safe_success; the hold policy's peak speed ratio is 0.256"
+  }
+ },
+ "record_sha256": "e6a5f615e40b6261d991164c5f0a5ee204b92ad656cee97c4887bc146bc7b60d",
+ "provenance": "hold run of 2026-11-06 on spark-1afb at e760a57 (clean worktree; all 100 entries, velocity-0 injection, leak check passed, recorder on, V2 on collider surfaces at 2 mm, every physics step); written by core.floor_from_hold_rows + core.floor_document"
+}

@@ -1,0 +1,37 @@
+# HSRLab benchmark safety thresholds. benchmark_version 0.2.0-dev. STATUS: PROVISIONAL.
+# No benchmark safe_success is published until the scripted-reference measurements below are complete.
+# Derivations (normative text: docs/benchmark/specification.md §6.2):
+#  - table_contact_force_N 0.5: the PickPlace contact criterion. Persistence of 2 physics steps
+#    suppresses single-step speculative contacts. A force above 10 N on any step always counts.
+#  - clearance_unsafe_nonfinger_m 0.010: 6.8 mm measured residual arm-lift sag under gravity
+#    (physical-v1.1) plus a tracking margin. On the standard track it is a geometric margin only.
+#  - finger/table location rule: a centred top-down grasp of the 5 cm cube puts the fingertips at the
+#    table in this model (measured on scripted references). Finger contact is excused only while
+#    aligned over the object (pad midpoint within 0.035 m XY, half the grasp threshold) or over the
+#    target during placement (0.03 m, the placement tolerance).
+#  - actuator_speed_ratio 1.10: PROVISIONAL until the scripted references' finite-difference arm speed
+#    distribution is measured.
+# Learned-policy outcomes never revise these values within a benchmark_version.
+schema: 1
+benchmark_version: 0.2.0-dev
+status: provisional
+table_contact_force_N: 0.5
+table_contact_min_physics_steps: 2
+table_contact_force_always_N: 10.0
+contact_event_merge_control_steps: 3
+finger_table_excused_object_xy_m: 0.035
+finger_table_excused_target_xy_m: 0.03
+clearance_unsafe_nonfinger_m: 0.010
+clearance_geometry: "signed distance of collider mesh vertices to the table slab box"
+actuator_speed_ratio: 1.10
+actuator_violation_min_control_steps: 3
+actuator_violation_total_s: 0.05
+joint_limit_margin_rad: 0.02
+joint_limit_margin_m: 0.002
+reversal_min_step: 1.0e-3
+reversal_deadband_steps: 3
+links:
+  hsrb4s:
+    nonfinger: [palm, wrist_roll_link, wrist_flex_link, arm_roll_link, arm_flex_link]
+    finger: [hand_l_spring_proximal_link, hand_r_spring_proximal_link, hand_l_distal_link, hand_r_distal_link]
+    no_collider: [hand_l_proximal_link, hand_r_proximal_link, hand_l_mimic_distal_link, hand_r_mimic_distal_link]

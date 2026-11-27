@@ -1,0 +1,132 @@
+# C++
+**/cmake-build*/
+**/build*/
+**/*.so
+**/*.log*
+
+# Omniverse
+**/*.dmp
+**/.thumbs
+
+# No USD files allowed in the repo
+**/*.usd
+**/*.usda
+**/*.usdc
+**/*.usdz
+
+# Python
+.DS_Store
+**/*.egg-info/
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+**/*.pb
+
+# Docker/Singularity
+**/*.sif
+docker/cluster/exports/
+docker/.container.cfg
+
+# IDE
+**/.idea/
+**/.vscode/
+# Don't ignore the top-level .vscode directory as it is
+# used to configure VS Code settings
+!.vscode
+
+# Outputs
+**/output/*
+**/outputs/*
+**/videos/*
+**/wandb/*
+**/.neptune/*
+docker/artifacts/
+*.tmp
+
+# Doc Outputs
+**/docs/_build/*
+**/generated/*
+
+# Isaac-Sim packman
+_isaac_sim*
+_repo
+_build
+.lastformat
+
+# RL-Games
+**/runs/*
+**/logs/*
+**/recordings/*
+
+# Pre-Trained Checkpoints
+/.pretrained_checkpoints/
+
+# Teleop Recorded Dataset
+/datasets/
+
+# NOTE: the Isaac Lab project template ignores /tests/ here. HSRLab does not:
+# its tests ARE the deliverable evidence that the robot model and environments
+# behave, and a clone without them cannot reproduce any claim in docs/.
+# They contain no Toyota assets -- only Python -- so nothing licensed is added.
+
+# Docker history
+.isaac-lab-docker-history
+
+# TacSL sensor
+**/tactile_record/*
+**/gelsight_r15_data/*
+
+# No benchmarks output
+/benchmarks/
+
+# Ruff cache
+**/.ruff_cache/
+
+# Dev-time files, generated stuff.
+# NOT `**/__*` (the Isaac Lab template's rule): that glob matches every dunder
+# file, so it silently excluded EVERY `__init__.py` in the package -- including
+# the `gym.register` calls in tasks/*/__init__.py and the lazy_export in
+# mdp/__init__.py. A clone would have imported no package and registered no
+# tasks. Match the caches explicitly instead.
+**/__pycache__/
+**/__pypackages__/
+
+# Isaac Lab CI environments in native mode
+**/_isaaclab_install_ci_*
+
+
+# ============================================================================
+# HSRLab — Toyota HSR asset licensing boundary. Read docs/assets_and_licenses.md
+# before changing anything below.
+# ============================================================================
+# Upstream Toyota repositories, fetched on demand by scripts/setup_hsr_assets.py:
+#   hsr_description -- URDF/xacro, The Clear BSD License (permissive).
+#   hsr_meshes      -- DAE/STL/OBJ + textures, CC BY-NC-ND 4.0: NonCommercial,
+#                      NoDerivatives. Toyota's own copyrighted geometry. HSRLab
+#                      references it locally for simulation and never
+#                      redistributes it.
+third_party/
+
+# Everything generated downstream of hsr_meshes -- the patched URDF and the
+# converted USD both embed or reference the CC BY-NC-ND geometry, so neither is
+# committed, for the same reason.
+source/hsrlab/hsrlab/assets/hsr/generated/
+
+# Run artifacts
+outputs/
+logs/
+
+
+# Locally fetched Toyota assets and their generated files (also when symlinked; a directory pattern with a
+# trailing slash does not match a symlink). Never commit them.
+/third_party
+/source/hsrlab/hsrlab/assets/hsr/generated
+
+# experiments/: raw outputs, videos and checkpoints never enter git
+experiments/**/outputs/
+experiments/**/videos/
+experiments/**/*.pt
+experiments/**/*.mp4
+
+# locally built release assets, never committed
+/dist/

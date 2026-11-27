@@ -1,0 +1,94 @@
+# HSRLab reference platform. Headline benchmark numbers are produced HERE (Policy B,
+# internal note cross_machine_reproducibility). Every results.json written by scripts/evaluate.py
+# carries a `platform` block; a headline number whose block does not match this file is not
+# a headline number.
+#
+# Recorded 2026-09-15 from the provenance of the cross-machine evaluation runs.
+
+reference:
+  name: reference-node
+  role: training, headline evaluation, video rendering (Slurm, partition gpu)
+  cpu:
+    arch: x86_64
+    model: AMD Ryzen Threadripper 3990X 64-Core Processor
+    cores: 128   # logical
+  memory_gb: 251
+  gpu:
+    model: NVIDIA GeForce RTX 3090
+    count: 2
+    memory: 24576 MiB
+    driver: "595.84"
+  os: Ubuntu 24.04 LTS
+  kernel: 7.0.0-31-generic
+  software:
+    python: "3.12.14"
+    isaac_sim: "6.0.0.1"
+    isaac_lab_version: "6.1.18"
+    isaac_lab_commit: 0603cb1710dcda13087665f63abf9ac483b63c05   # v3.0.0-beta2.patch1-25
+    pytorch: 2.10.0+cu128
+    cuda: "12.8"
+    rsl_rl_lib: "5.0.1"
+  physics:   # shared by every HSRLab task unless its config says otherwise
+    backend: PhysX (isaaclab_physx), GPU pipeline, solver_type 1 (TGS)
+    sim_dt: 0.008333   # 1/120 s
+    decimation: 2
+    control_dt: 0.016667   # 60 Hz
+    enable_enhanced_determinism: false
+    articulation_solver_iterations: {position: 32, velocity: 8}
+  evaluation_protocol:   # normative text: an internal record sec. 2 (B4, 2026-10-31)
+    episodes: 100
+    num_envs: 16
+    seed: 1000
+    evaluator: scripts/evaluate.py           # on the task's eval id (-Play- / -EvalPlay-), never a training id
+    stochastic_gripper: pickplace_family_only   # PickPlace and MobilePickPlace; deterministic for the rest
+    worktree: clean                          # --allow_dirty is debugging only, never a benchmark number
+    # evaluate.py ENFORCES only the clean tree; episodes/num_envs/seed, the gripper mode, the eval id
+    # and this platform are its defaults or are recorded in results.json, and are checked at audit
+    # time (an internal record sec. 2.3).
+  # Measured 2026-10-31 (B4): lab-node-2 replays this node exactly on Grasp (DR @1998, success and
+  # every stage rate, all three seeds). Evidence of equivalence, not permission to mix the two in
+  # one figure -- `pickplace_fulldep` does, and is flagged for it in frozen_baselines.yaml.
+  # A non-interactive run needs both of these: ISAACLAB_PATH must point at the node's Isaac Lab checkout, and
+  # without the EULA variable Isaac Sim blocks on an interactive prompt
+  # ("Unable to bootstrap inner kit kernel: EOF when reading a line").
+  shell_environment:
+    ISAACLAB_PATH: $HOME/IsaacLab    # expanded by the job's shell on the node
+    OMNI_KIT_ACCEPT_EULA: "yes"
+    note: >
+      Set these before ./hsrlab.sh for any non-interactive run on the reference or secondary node.
+
+# Also measured, NOT a headline platform. Kept so cross-machine tables are traceable.
+secondary:
+  - name: spark-1afb
+    role: development machine; all pre-2026-09-15 published numbers were measured here
+    cpu: {arch: aarch64, model: Cortex-X925 (NVIDIA DGX Spark)}
+    gpu: {model: NVIDIA GB10, driver: "580.95.05"}
+    os: Ubuntu 24.04.3 LTS
+    software:
+      isaac_sim: "6.0.1.0"
+      isaac_lab_version: "6.1.14"
+      isaac_lab_commit: 6d756cb11d481fb741f70b7286bced780b8c7b95
+      pytorch: 2.10.0+cu130
+      cuda: "13.0"
+  - name: lab-node-2
+    role: second Slurm node, added 2026-09-16; training only, no headline evaluation
+    cpu: {arch: x86_64, model: AMD Ryzen Threadripper 3990X 64-Core Processor}
+    gpu: {model: 2x NVIDIA GeForce RTX 3090 24 GB, driver: "595.91.07"}
+    os: Ubuntu 24.04 LTS
+    kernel: 7.0.0-31-generic
+    software:
+      isaac_lab_commit: 0603cb171   # same as the reference node
+      pytorch: 2.10.0+cu128
+      cuda: "12.8"
+      python: "3.12.14"
+    note: >
+      Separate home directory (no shared filesystem with the reference node): its own clone, its own
+      copy of the licensed HSR assets, its own <lab-store>/jobs. Arms trained here are compared only with
+      arms trained here (internal note grasp_stabilization, finding 3 on per-seed reproducibility).
+
+# Cross-platform verification records (docs/benchmark/specification.md sec. 9). A host listed under
+# `secondary` is a `verified-secondary-platform` for a (track, task id, manifest) only when a record here
+# exists for it; otherwise its results are `unverified-platform` (reported, never rejected, never pooled).
+# Record shape: {host, track, task_id, manifest_sha256, date, evidence}. Tolerances for safe_success, V1-V3
+# and efficiency are TO BE DEFINED before the first record is added. None exists yet.
+cross_checks: []

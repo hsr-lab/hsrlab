@@ -1,0 +1,85 @@
+# HSR-C robot profile metadata (release-facing summary, HSRLab v0.2.0).
+#
+# Descriptive metadata only; not read by any task or test. HSR-C is NOT equivalent to HSR-B and has no
+# calibrated profile. Every statement below cites the repository record it comes from.
+#
+# Status vocabulary: calibrated | partially calibrated | measured | uncalibrated | not evaluated
+
+robot: HSR-C
+vendor_model: Toyota Human Support Robot, HSR-C (description hsrc1s)
+physical_robot_id: "the lab's HSR-C unit, read 2026-10-09 as ROBOT_VERSION=HSRC-PHASE1 (the lab hardware record sec. 1)"
+identity_note: >-
+  The same unit's software was relabelled HSRD-PHASE1 on 2026-10-16 (description hsrd1s). Every arm, hand and IK
+  quantity checked was identical to hsrc1s; the extra links are sensors (the lab hardware record sec. 12.35).
+  HSRLab keeps the hsrc1s plant for this unit and calls it HSR-C.
+hardware_data_window: 2026-10-09 .. 2026-10-21   # data/hardware/2026-10-* (internal note README)
+docs: docs/robots/hsr_c.md
+
+plants:
+  hsrc1s:   {name: HSR-C-v1, source: vendor description read off the robot, through urdf_patch, code: source/hsrlab/hsrlab/robots/hsr_c.py}
+  hsrc_v2:  {name: HSR-C-v2, change: "hand-link inertials geometry-derived (+/-30 % expected), not measured", code: source/hsrlab/hsrlab/assets/hsrc_v2.py}
+
+overall_status: "measured (kinematics, base response, command latency, gripper opening); arm dynamics uncalibrated"
+
+components:
+  kinematics_geometry:
+    status: measured
+    evidence: "asset rotational chain agrees with the robot to sub-millimetre except gravity sag (the lab hardware record sec. 12.16)"
+  joint_limits:
+    status: measured
+    evidence: "live robot confirms arm_roll [-1.92, 3.67], wrist_flex [-1.75, 1.22] (the lab hardware record sec. 12.2)"
+  base_response:
+    status: measured
+    evidence: "first-order lag, 340 ms to 90 % of command at 0.2 and 0.5 m/s (the lab hardware record sec. 10.4)"
+  command_latency:
+    status: measured
+    evidence: "~29 ms actuator to ~57 ms body onset, base command path (the lab hardware record sec. 9.1, 10.6; EVIDENCE P2)"
+  gripper:
+    status: measured
+    evidence: "opening / fingertip-distance readings (the lab hardware record sec. 10.2, 12.4); grip FORCE not measured"
+  arm_drives:
+    status: uncalibrated
+    note: "HSR-B gains reused unchanged; HSR-C declares 300 N effort on arm_lift/torso vs HSR-B 100 N (robots/hsr_c.py)"
+  hand_inertia:
+    status: uncalibrated
+    note: "HSR-C-v2 replaces placeholder inertials with geometry-derived values; not measured"
+  reach_command_ranges:
+    status: not evaluated
+    note: "HSR-B ranges deliberately not reused; re-measure before training Reach on HSR-C (robots/hsr_c.py)"
+
+limits:
+  arm_roll_rad: [-1.92, 3.67]
+  wrist_flex_rad: [-1.75, 1.22]
+  velocities: "vendor values from the hsrc1s description; no HSR-C speed ceiling measured"
+
+control_rates:
+  policy: 60 Hz (simulation default); 30 Hz variants exist for the deployment-path PickPlace study
+
+source_measurements:
+  - an internal data folder (2026-10-09)
+  - an internal data folder (2026-10-14)
+  - an internal data folder (2026-10-15)
+  - an internal data folder (2026-10-16)
+  - an internal data folder (2026-10-19)
+  - an internal data folder (2026-10-21)
+  - the lab hardware record
+
+backend_availability:
+  isaac_lab:
+    status: available (research variants; not on any benchmark track)
+    environment_ids: [HSR-Reach-HSRC-v0, HSR-Reach-HSRC-Play-v0, HSR-Grasp-G5-HSRC-v0, HSR-Grasp-G5-HSRC-Play-v0,
+                      HSR-Grasp-G5-HSRCv2-Play-v0, HSR-Navigation-HSRC-v0, HSR-Navigation-HSRC-Play-v0,
+                      HSR-PickPlace-HSRC-Play-v0, "HSR-PickPlace-FullyDeployable-HSRC-* (12 ids)",
+                      "HSR-PickPlace-PickOnly-HSRC-30Hz-Latency-Friction[-Play]-v0"]
+  mujoco:
+    status: not available
+
+findings_in_simulation:
+  - "swapping the simulated robot from HSR-B to HSR-C costs a frozen PickPlace policy 0.168 success (EVIDENCE P1)"
+
+hardware_policy_runs: not evaluated     # no learned or benchmark policy has been run on the HSR-C
+
+known_limitations:
+  - "HSR-C is currently characterized only for kinematics/geometry, base response, command latency and gripper opening"
+  - "no calibrated arm profile; no MuJoCo model; no hardware policy evaluation"
+  - "data predate the 2026-11 HSR-B campaign; scripts were written for the HSR-C software stack"

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# ============================================================================
+# bin/hsrlab -- HSRLab's user CLI (source/hsrlab/hsrlab/cli.py)
+# ============================================================================
+#   bin/hsrlab list [--all]
+#   bin/hsrlab train --task Reach --fidelity physical --max_iterations 2 --num_envs 16
+#   bin/hsrlab evaluate --task Grasp --checkpoint pretrained
+#   bin/hsrlab <subcommand> --help
+#
+# The dispatcher itself needs no Isaac Sim (stdlib + PyYAML), so it runs under
+# plain python3 and answers `list`, `--help` and `--dry-run` instantly. Work
+# that needs the simulator is started from cli.py as `./hsrlab.sh -p ...`
+# (the Isaac python), inside the same crash guard scripts/train.py uses
+# (scripts/_launcher.py: Isaac Sim's fast_shutdown discards exit codes).
+#
+# If plain python3 lacks PyYAML, the Isaac python is used for the dispatcher.
+# ============================================================================
+set -euo pipefail
+HSRLAB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CLI="$HSRLAB_ROOT/source/hsrlab/hsrlab/cli.py"
+
+PY="${HSRLAB_PYTHON:-python3}"
+if command -v "$PY" >/dev/null 2>&1 && "$PY" -c "import yaml" >/dev/null 2>&1; then
+  exec "$PY" "$CLI" "$@"
+fi
+exec "$HSRLAB_ROOT/hsrlab.sh" -p "$CLI" "$@"

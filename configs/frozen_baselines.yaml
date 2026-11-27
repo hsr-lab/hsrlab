@@ -1,0 +1,690 @@
+# Frozen baselines: checkpoints later tasks are compared against.
+# Checkpoints are not in git (logs/ is ignored); they live on the machine named, identified by sha256.
+# A frozen entry is never retrained or replaced; a successor gets a new entry.
+# Plant labels: `hsrc1s_*` = HSR-C-v1 (vendor description with placeholder hand inertials, N44;
+# git tag hsrc1s-v1-last). `hsrc_v2_*` = HSR-C-v2 (corrected hand, B2e), the HSR-C plant for
+# physical-fidelity claims from 2026-10-31. v1 figures stay v1 figures and are not restated.
+#
+# `classification:` (B4, 2026-10-31; an internal record is the full table). Every entry
+# carries exactly one, and a sub-block that holds figures of a DIFFERENT class carries its own,
+# which then governs everything beneath it. Allowed values:
+#   canonical               the task's benchmark figure: quote it as THE number for that task id
+#   ablation                a measured variant of the task or policy; quotable, never as the headline
+#   historical              measured, kept, never restated, not the current figure: pre-reset-fix
+#                           (N43, 30310cf) records, superseded figures, every HSR-C-v1 (hsrc1s_*)
+#                           figure (retained as measured for B2a-B2d, sec. 0b-0y and B3a-Eval)
+#   physical-fidelity-only  HSR-C-v2 figures: the plant for physical-fidelity claims, not a headline
+#   abstract-only           measured on an abstraction no physical claim may rest on (MobilePickPlace
+#                           V1's abstract planar base; NOT sim-to-real validated)
+# `no-result` is permitted ONLY on an entry that carries no figure at all (mobile_pickplace_v2).
+# tests/test_baseline_consistency.py enforces all of this.
+
+grasp:
+  frozen: 2026-09-16
+  plant: hsrb4s_fixed_base             # HSR-B 4S, base welded; the lab's robot is an HSR-C (N22)
+  task: HSR-Grasp-G5-v0
+  play_task: HSR-Grasp-G5-Play-v0
+  hsrc_eval_task: HSR-Grasp-G5-HSRC-Play-v0   # the N22 robot-swap gap arm; same protocol, one plant apart
+  role: ablation                     # BENCH-A8 (2026-10-30): Grasp's headline is `grasp_dr`, below
+  classification: ablation           # G5 non-DR @999 on current code, 0.683 +/- 0.193
+  # N43 (internal note known_issues): the figure recorded at freeze (now under `superseded:`) was scored
+  # 2026-09-16, BEFORE commit 30310cf (2026-09-19) fixed cross-episode reset leakage. It reproduces
+  # exactly at the freeze commit and NOT on current code (bisected to 30310cf). `evaluation:` is the
+  # current-code figure; quote that one.
+  evaluation:
+    measured: 2026-10-30
+    jobs: [587]
+    machine: reference-node
+    commit: 86f21f6
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    success_per_seed: {42: 0.80, 43: 0.46, 44: 0.79}
+    success_mean_sd: [0.683, 0.193]
+    freeze_commit_rerun: {classification: historical, commit: 499963f, job: 589,
+                          success_per_seed: {42: 0.93, 43: 0.59, 44: 0.81}}
+    first_changing_commit: 30310cf
+    # B4 provenance audit (2026-10-31): source results.json read on reference-node,
+    # <lab-store>/HSRLab_b2a/outputs/b2a/grasp/hsrb4s_s4{2,3,4}/ -- per-seed values match, clean
+    # tree, 100 eps / 16 envs / seed 1000. They predate A11 (b9b8396), so they carry NO
+    # checkpoint_sha256 and NO evaluated_at; the hash binding rests on the paths plus B2d/B2e's BB
+    # cells, which carry the sha256s above and reproduce these values exactly.
+    source: reference-node:<lab-store>/HSRLab_b2a/outputs/b2a/grasp/hsrb4s_s4{2,3,4}/results.json
+  hsrc_transfer:                     # B2a; both plants re-run at 86f21f6 on one node
+    classification: historical       # HSR-C-v1 figure (hsrc1s); retained as measured
+    measured: 2026-10-30
+    jobs: [587]
+    hsrb4s_rerun_per_seed: {42: 0.80, 43: 0.46, 44: 0.79}
+    hsrc1s_per_seed: {42: 0.46, 43: 0.39, 44: 0.62}
+    hsrc1s_mean_sd: [0.490, 0.118]
+    paired_diff_mean_sd: [-0.193, 0.137]                    # C - B; t = -2.45, df 2; 3 of 3 seeds lose
+  dr_2000_current_code:              # the BENCH-A8 alternative, g5drx_s4x/model_1998.pt, copied from lab-node-2
+    # historical as a BLOCK because it is the B2a HSR-C-v1 transfer record. Its hsrb4s arm is the
+    # same measurement as grasp_dr.evaluation, which is where it is canonical; quote it from there.
+    classification: historical
+    measured: 2026-10-30
+    jobs: [591]
+    machine: reference-node
+    commit: 86f21f6
+    checkpoints_sha256:
+      42: ca06ee9ced1c54891edaa50c533ab40c0a1c7f2bf8b5caccfa9c3af129685a4e
+      43: 45d0d591ec1874f4a632ff9676c1a749c22cc4fb3c3daf9f7de9d36c21d6d53b
+      44: cca1269585ba81955dc3e27af972185cd2c39217677622aa29173df76217ddbd
+    recorded_pre_fix: {success_per_seed: {42: 0.86, 43: 0.89, 44: 0.91}, machine: lab-node-2}
+    hsrb4s_per_seed: {42: 0.84, 43: 0.83, 44: 0.67}
+    hsrb4s_mean_sd: [0.780, 0.095]
+    hsrc1s_per_seed: {42: 0.51, 43: 0.59, 44: 0.58}
+    hsrc1s_mean_sd: [0.560, 0.044]
+    paired_diff_mean_sd: [-0.220, 0.121]                    # C - B; t = -3.14, df 2; 3 of 3 seeds lose
+  hsrc_v2_transfer:                  # B2e, the internal benchmark plan; pre-registered at 8d2da31, run at 14d3bbe
+    classification: physical-fidelity-only   # HSR-C-v2 (hsrc_v2)
+    measured: 2026-10-31
+    jobs: [610, 611, 612, 613]
+    machine: reference-node
+    commit: 14d3bbe
+    g5:                              # model_999; BB and v1 reproduced hsrc_transfer exactly
+      hsrc_v2_per_seed: {42: 0.57, 43: 0.45, 44: 0.61}
+      hsrc_v2_mean_sd: [0.543, 0.083]
+      paired_diff_mean_sd: [-0.140, 0.115]                  # v2 - B; v1 was -0.193; 0.72 of the gap remains
+    dr:                              # model_1998, the Grasp headline policy; BB and v1 reproduced dr_2000_current_code
+      hsrc_v2_per_seed: {42: 0.83, 43: 0.69, 44: 0.58}
+      hsrc_v2_mean_sd: [0.700, 0.125]
+      paired_diff_mean_sd: [-0.080, 0.066]                  # v2 - B; v1 was -0.220; 0.36 of the gap remains
+  b2c_links_vs_window:               # the internal benchmark plan B2c, pre-registered at c3043f3 before any run
+    classification: historical       # HSR-C-v1 decomposition; retained as measured
+    measured: 2026-10-30
+    jobs: [592, 593, 594, 595]
+    machine: reference-node
+    commit: c3043f3
+    cells: {BB: HSR-Grasp-G5-Play-v0, CC: HSR-Grasp-G5-HSRC-Play-v0, BC: HSR-Grasp-G5-BGeomCWindow-Play-v0, CB: HSR-Grasp-G5-CGeomBWindow-Play-v0}   # <links><window>
+    diagonal_reproduces_b2a: true    # BB and CC equal B2a per seed, both policies
+    g5_999:
+      BC_per_seed: {42: 0.72, 43: 0.49, 44: 0.83}
+      CB_per_seed: {42: 0.47, 43: 0.41, 44: 0.53}
+      window_effect_mean_sd: [0.008, 0.055]                 # t = +0.26
+      links_effect_mean_sd: [-0.202, 0.114]                 # t = -3.07
+      interaction_mean_sd: [0.023, 0.064]
+    dr_1998:
+      BC_per_seed: {42: 0.91, 43: 0.73, 44: 0.65}
+      CB_per_seed: {42: 0.49, 43: 0.62, 44: 0.55}
+      window_effect_mean_sd: [-0.005, 0.056]                # t = -0.16
+      links_effect_mean_sd: [-0.215, 0.144]                 # t = -2.58
+      interaction_mean_sd: [0.023, 0.064]
+    decision: links > half of the loss in both policies -> reported as a finding; no adapter, no retraining
+  b2d_body_vs_hand:                  # the internal benchmark plan B2d, pre-registered at bcfa4ab before any hybrid existed
+    classification: historical       # HSR-C-v1 decomposition (hybrids are instruments, never plants)
+    measured: 2026-10-30
+    jobs: [598, 599, 600, 601, 602, 603]
+    machine: reference-node
+    commit: 5c190f5
+    cells: {BhC: HSR-Grasp-G5-BBodyCHand-Play-v0, ChB: HSR-Grasp-G5-CBodyBHand-Play-v0, CI: HSR-Grasp-G5-CBHandInertia-Play-v0}
+    diagonal_reproduces_b2c: true
+    g5_999:
+      BhC_per_seed: {42: 0.41, 43: 0.34, 44: 0.66}
+      ChB_per_seed: {42: 0.78, 43: 0.48, 44: 0.78}
+      CI_per_seed: {42: 0.59, 43: 0.41, 44: 0.60}
+      hand_effect_mean_sd: [-0.202, 0.134]                  # t = -2.60
+      body_effect_mean_sd: [0.008, 0.031]
+      inertial_effect_mean_sd: [-0.043, 0.078]              # CC - CI; 21 % of the hand effect
+    dr_1998:
+      BhC_per_seed: {42: 0.52, 43: 0.68, 44: 0.52}
+      ChB_per_seed: {42: 0.85, 43: 0.73, 44: 0.71}
+      CI_per_seed: {42: 0.84, 43: 0.75, 44: 0.62}
+      hand_effect_mean_sd: [-0.205, 0.108]                  # t = -3.28
+      body_effect_mean_sd: [-0.015, 0.074]
+      inertial_effect_mean_sd: [-0.177, 0.146]              # CC - CI; 86 % of the hand effect
+    decision: hand >= half in both; CI < half in G5 -> hand geometry per the rule; finding, no follow-up
+  agent: HSRGraspPrivilegedCriticNormPPORunnerCfg
+  selection: >
+    Grasp stabilisation gate (internal note grasp_stabilization). G5 is the only arm passing both success
+    and smoothness against its own-machine control; checkpoint 999 is the only G5 checkpoint whose
+    joint jitter meets the pre-set threshold (checkpoint 800 scores 0.82 vs 0.78, within the intervals).
+  trained_on: reference-node
+  git_commit: 499963f
+  iterations: 1000
+  num_envs: 512
+  superseded:                        # as recorded at freeze, pre-30310cf (N43); history only
+    classification: historical
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    machine: reference-node
+    success_per_seed: {42: 0.93, 43: 0.59, 44: 0.81}
+    success_mean_sd: [0.78, 0.17]
+    success_pooled_ci95: [0.73, 0.82]
+    flip_rate_mean: 0.14
+    joint_jitter_mrad_mean: 6.3
+    results: results/grasp_gate_evaluation.csv
+  checkpoints:
+    - seed: 42
+      path: logs/rsl_rl/hsr_grasp/2026-09-15_22-55-30_g5_s42/model_999.pt
+      sha256: b1bfa72a9d878634a4a9bb8e9ee033e306ec6e1836a97777f27955ca7a1948ba
+    - seed: 43
+      path: logs/rsl_rl/hsr_grasp/2026-09-15_22-55-50_g5_s43/model_999.pt
+      sha256: 63046561b116e23a66131f1eac6b6bd65ec2b3fc123e09069889a3a2c5cca699
+    - seed: 44
+      path: logs/rsl_rl/hsr_grasp/2026-09-15_22-56-10_g5_s44/model_999.pt
+      sha256: d1613efc99ba96d9f8946fea166f9e34e98895bfe6e37232662f61c94f7a445f
+  supersedes:
+    task: HSR-Grasp-v0
+    note: published 09-06 checkpoints (ent001_s42/43/44, trained on spark-1afb) stay available; same success (0.77), 2.6x the flip rate.
+
+grasp_dr:
+  # Grasp's HEADLINE (BENCH-A8, decided by the maintainers 2026-10-30): the configuration HSRLab recommends,
+  # `medium` domain randomisation on G5 (internal note domain_randomization, adopted 2026-09-18). It was
+  # adopted on 0.89 +/- 0.03, scored on lab-node-2 BEFORE the reset fix 30310cf (N43); that record is
+  # kept under `superseded:`. The headline is the current-code re-evaluation.
+  adopted: 2026-09-18
+  headline_since: 2026-10-30
+  classification: canonical          # Grasp's benchmark figure: 0.780 +/- 0.095, current code
+  plant: hsrb4s_fixed_base             # HSR-B 4S, base welded; the lab's robot is an HSR-C (N22)
+  task: HSR-Grasp-G5-DR-v0           # training task (medium DR); evaluated on the NOMINAL play task
+  eval_task: HSR-Grasp-G5-DR-Play-v0  # same config class as HSR-Grasp-G5-Play-v0, the id jobs 591/594 ran
+  hsrc_eval_task: HSR-Grasp-G5-HSRC-Play-v0
+  agent: HSRGraspPrivilegedCriticNormPPORunnerCfg
+  trained_on: lab-node-2
+  iterations: 2000                   # 1000, then continued +1000 (job 110); checkpoint model_1998
+  num_envs: 512
+  evaluation:
+    measured: 2026-10-30
+    jobs: [591]
+    machine: reference-node            # checkpoints copied from lab-node-2, sha256-verified
+    commit: 86f21f6
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    success_per_seed: {42: 0.84, 43: 0.83, 44: 0.67}
+    success_mean_sd: [0.780, 0.095]
+    reproduced: {jobs: [594], commit: c3043f3}   # B2c's diagonal, identical per seed
+    # B4 provenance audit (2026-10-31), read-only on both nodes:
+    # * source: reference-node:<lab-store>/HSRLab_b2a/outputs/b2a/grasp_dr/hsrb4s_s4{2,3,4}/
+    #   results.json -- 0.84/0.83/0.67, clean tree, pinned protocol, deterministic gripper. Pre-A11,
+    #   so no checkpoint_sha256/evaluated_at in the file; B2d (5c190f5) and B2e (14d3bbe) BB cells
+    #   carry sha256 ca06ee9c/45d0d591/cca12695 (= checkpoints below) and reproduce the values.
+    # * also reproduced, identically in success AND every stage rate, on lab-node-2 at 30310cf
+    #   (the reset-fix commit itself, 2026-09-19): outputs/g5_final_nominal/*_g5drx_s4x_it1998/.
+    #   So the canonical figure was first measured on 2026-09-19, the day of the fix, and the two
+    #   RTX 3090 nodes replay this contact-rich evaluation exactly.
+    source: reference-node:<lab-store>/HSRLab_b2a/outputs/b2a/grasp_dr/hsrb4s_s4{2,3,4}/results.json
+  checkpoints:
+    - seed: 42
+      path: logs/rsl_rl/hsr_grasp/2026-09-17_18-23-33_g5drx_s42/model_1998.pt
+      sha256: ca06ee9ced1c54891edaa50c533ab40c0a1c7f2bf8b5caccfa9c3af129685a4e
+    - seed: 43
+      path: logs/rsl_rl/hsr_grasp/2026-09-17_18-23-53_g5drx_s43/model_1998.pt
+      sha256: 45d0d591ec1874f4a632ff9676c1a749c22cc4fb3c3daf9f7de9d36c21d6d53b
+    - seed: 44
+      path: logs/rsl_rl/hsr_grasp/2026-09-17_18-24-13_g5drx_s44/model_1998.pt
+      sha256: cca1269585ba81955dc3e27af972185cd2c39217677622aa29173df76217ddbd
+  superseded:                        # the adoption record, pre-30310cf (N43), other machine
+    classification: historical
+    # source (B4 audit): lab-node-2:<lab-store>/HSRLab/outputs/sim2real_g5_nominal/*_g5drx_s4x_it1998/
+    # results.json, commit 7fa0665 (pre-30310cf), 0.86/0.89/0.91.
+    machine: lab-node-2
+    success_per_seed: {42: 0.86, 43: 0.89, 44: 0.91}
+    success_mean_sd: [0.89, 0.03]
+  hsrc_transfer: see grasp.dr_2000_current_code and grasp.b2c_links_vs_window.dr_1998
+
+navigation:
+  # REWRITTEN 2026-10-30 (the internal benchmark plan, Gap A3). Until then this entry's TOP-LEVEL
+  # fields carried the SUPERSEDED 2026-09-19 figures (0.58 +/- 0.17 at checkpoint 200) while the
+  # current ones sat below under `superseded_by:`. A reader or a script taking the obvious field
+  # got the wrong number. The layout is now inverted: current figures at the top, history below.
+  status: first baseline, not frozen (internal note navigation_validation)
+  # canonical as the benchmark figure for HSR-Navigation-v0 on its declared plant. That plant is the
+  # abstract planar base, so no PHYSICAL claim rests on it (an internal record, sec. 6).
+  classification: canonical
+  plant: abstract_planar_base          # same three virtual joints as mobile_pickplace_v1
+  task: HSR-Navigation-v0
+  play_task: HSR-Navigation-Play-v0
+  hsrc_eval_task: HSR-Navigation-HSRC-Play-v0
+  hsrc_transfer:                     # B2a; plant is abstract_planar_base on both robots
+    classification: historical       # HSR-C-v1 figure (hsrc1s); retained as measured
+    measured: 2026-10-30
+    jobs: [588]
+    machine: reference-node
+    commit: 86f21f6
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    hsrb4s_rerun_per_seed: {42: 0.73, 43: 0.75, 44: 0.77}   # reproduces the recorded figure exactly
+    hsrc1s_per_seed: {42: 0.74, 43: 0.71, 44: 0.77}
+    hsrc1s_mean_sd: [0.740, 0.030]
+    paired_diff_mean_sd: [-0.010, 0.026]                    # C - B; t = -0.65, df 2; 1 of 3 seeds lose
+  best_checkpoint_iteration: 999
+  measured: 2026-09-26
+  evaluation:
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    machine: reference-node            # the reference platform
+    success_per_seed: {42: 0.73, 43: 0.75, 44: 0.77}
+    success_mean_sd: [0.750, 0.020]
+    source: internal note navigation_validation
+    # B4 provenance audit (2026-10-31), recovered from the files themselves:
+    commit: fea7139                    # clean tree; post-30310cf and post-cd8a8cf
+    results: reference-node:<lab-store>/HSRLab/outputs/nav9/nav_s4{2,3,4}/results.json
+    jobs: unknown                      # not recorded anywhere found; the commit and files trace it
+  also_measured:
+    at_200: {success_per_seed: {42: 0.68, 43: 0.63, 44: 0.62}, success_mean_sd: [0.643, 0.032]}
+  checkpoints:
+    - {seed: 42, path: logs/rsl_rl/hsr_navigation/2026-09-26_09-22-27_nav9_s42/model_999.pt,
+       sha256: cdf44817796dacc2fe1d3ffa3469c899ed19b0a00db3a5298d7b07dffc32ab00}
+    - {seed: 43, path: logs/rsl_rl/hsr_navigation/2026-09-26_09-22-47_nav9_s43/model_999.pt,
+       sha256: ea3ce0bc00c9be68784947e0840dd4ab696e21a5317d23f270da19509f68af84}
+    - {seed: 44, path: logs/rsl_rl/hsr_navigation/2026-09-26_09-23-07_nav9_s44/model_999.pt,
+       sha256: 13bf11481018f3f5c031749232f6bd7bae6ca5a8f35b4c92c3460ae6d7d91c13}
+  superseded:
+    classification: historical
+    measured_before: 2026-09-19
+    best_checkpoint_iteration: 200
+    success_mean_sd: [0.58, 0.17]
+    success_per_seed: {42: 0.67, 43: 0.68, 44: 0.38}
+    results: results/navigation_baseline.csv
+    reason: >
+      Re-measured (new nav9 checkpoints, 2026-09-26) on code after the joint-target reset fix
+      30310cf. Both the mean and the seed spread moved, and the spread collapsed: 0.17 -> 0.032.
+      Reach moved the same way at the same time (sd 0.07 -> 0.036). This was once read as the
+      reset leak having been a suite-wide variance source; that reading is withdrawn: 30310cf
+      changed only grasp/grasp_env_cfg.py's EventCfg (shared by Grasp and PickPlace), and Reach and
+      Navigation have their own EventCfg without reset_hand / reset_joint_targets, so the fix
+      cannot explain their shift. The cause is not attributed.
+    note: >
+      "Performance is flat from checkpoint 200 on" no longer holds -- it keeps improving to 999,
+      which is why the headline is quoted at 999 and not at 200. 200 was chosen when the later
+      checkpoints looked worse (not attributable to the reset leak: see reason). This entry stays
+      unfrozen.
+
+# Added 2026-09-29. HSRLab now has more than one robot model, so an entry without a `plant:` is
+# ambiguous. See an internal record, "Every reported number states its plant".
+mobile_pickplace_v1:
+  frozen: 2026-09-29
+  classification: abstract-only        # abstract planar base; never a physical or V2 comparison
+  plant: abstract_planar_base          # three virtual joints; NOT sim-to-real valid
+  asset: hsrb4s_hsrlab_mipj
+  # sha256 over the asset's .usda/.usd layers in sorted order, binary mesh payloads excluded
+  # (they are CC BY-NC-ND and fetched separately, so their presence is not a property of the
+  # patch). This is the hash tests/test_v1_frozen.py compares against; without it that test
+  # SKIPPED, so the strongest drift guard in the repo was inert from 2026-09-29 to 2026-10-09.
+  #
+  # Recorded 2026-10-09, before the hsrc1s (HSR-C) asset work, because Isaac Lab writes
+  # .asset_hash and config.yaml to the SHARED generated/ directory rather than per-stem, so a
+  # second robot's build would make the next hsrb4s build reconvert V1 in place.
+  #
+  # Verified identical on all three machines before recording -- including lab-node-2, where V1's
+  # checkpoints were actually trained -- and every layer is dated 2026-09-04, unmodified since
+  # before the freeze. So this is the asset those checkpoints really ran against, not just the
+  # copy that happens to sit on one machine.
+  asset_sha256: e7dfab28710a31fbae26307e0fcc84801bf52d2b476c73f8952dc1e509ea1229
+  asset_layers: 9                      # 1 root + 8 payloads, 1,367,946 bytes
+  #
+  # THE HASH ABOVE IDENTIFIES THIS ARTIFACT; IT DOES NOT SURVIVE A REBUILD (found 2026-10-30).
+  # The USD conversion is not byte-reproducible: Isaac Lab's URDF importer bakes the `mkdtemp`
+  # directory it worked in into a `doc` string in EVERY layer, binary ones included. Measured on
+  # hsrc1s, which -- unlike V1 -- was built independently on each node: all nine layers differ
+  # between reference-node and lab-node-2, and the diff is exactly three `doc` lines per text
+  # layer naming /tmp/tmpx9hu00x0 against /tmp/tmp0bymndt3. So the three-machine agreement
+  # recorded for V1 above is evidence that V1 was built ONCE (2026-09-04) and COPIED, which is
+  # what the freeze intends -- not evidence that a rebuild would reproduce it. Rebuilding V1 from
+  # source would fail tests/test_v1_frozen.py for a reason that has nothing to do with the robot.
+  #
+  # The reproducible identity is the PATCHED URDF, which is deterministic and is what carries
+  # every physical parameter the converter consumes. Byte-identical on all three machines:
+  patched_urdf_sha256: 34a21b03db75c76accebde5ad35dde0b3c530c5e107128d4521cedb4df3ce491
+  patched_urdf: source/hsrlab/hsrlab/assets/hsr/generated/hsrb4s_hsrlab_mipj.urdf
+  task_train: HSR-MobilePickPlace-ReleaseStopFloorArmFirstEMA-v0
+  task_eval: HSR-MobilePickPlace-ArmFirstEMA-EvalPlay-v0
+  checkpoint: model_2999.pt
+  seeds: [42, 43, 44]
+  success: [0.00, 0.31, 0.00]
+  machine: lab-node-2
+  protocol: 100 episodes, 16 envs, seed 1000, sampled gripper
+  note: >
+    Abstraction experiment, not hardware-transfer evidence. Two of three seeds never grasp.
+    See internal note v1_abstract_base for what the base abstracts away and the rules for handling it.
+    Never retrain, never regenerate the asset, never run these checkpoints against the V2 robot
+    and report the result as V1. tests/test_v1_frozen.py is the lock.
+  # B4 provenance audit (2026-10-31), read-only on lab-node-2. Until now this entry had no
+  # checkpoint path, no checkpoint hash, no evaluation commit and no results path. Recovered:
+  evaluation_provenance:
+    results: lab-node-2:<lab-store>/HSRLab/outputs/mpp_ema/mppema_s4{2,3,4}_sg/results.json
+    commit: c0b31b5                    # clean tree; 100 eps / 16 envs / seed 1000 / sampled gripper
+    success_per_seed: {42: 0.00, 43: 0.31, 44: 0.00}   # = `success` above; also reproduced
+                                       # identically at 448e30c (mpp_decomp) and 18ad51a (mpp_window)
+    stages_seed43: {navigation: 0.01, reached: 0.93, secure_grasp: 0.67, transported: 0.67,
+                    released_in_target: 0.34}
+    checkpoints:                       # sha256 computed on lab-node-2, 2026-10-31
+      - {seed: 42, path: logs/rsl_rl/hsr_mobile_pickplace/2026-09-25_18-40-51_mppema_s42/model_2999.pt,
+         sha256: 4ef1ea05668587c799146e701896aa4d9741efb1783018985654504a4a51af7f}
+      - {seed: 43, path: logs/rsl_rl/hsr_mobile_pickplace/2026-09-25_18-41-11_mppema_s43/model_2999.pt,
+         sha256: 3eb2bc0b78be901eff4ec706b572d9d37d717ad51604cf980caef1bcb850ecc5}
+      - {seed: 44, path: logs/rsl_rl/hsr_mobile_pickplace/2026-09-25_18-41-31_mppema_s44/model_2999.pt,
+         sha256: 27ed4d5e9b06f69cf37216638e514a61cfcd02022e43bb9e30a293467aa5595e}
+    note: >
+      First evaluated on lab-node-2, not the reference node. Re-evaluated in v0.1-protocol mode
+      (--protocol paper-v0.1) on reference-node at 109b1ec (outputs/paper_repro/fig2/mpp_v1_s4x;
+      an internal record), which reproduced the lab-node-2 per-seed values exactly
+      (0.00 / 0.31 / 0.00), so the reference-node rule is now met by that run. It remains an
+      abstract-only figure; the checkpoints were evaluated, never retrained.
+
+# ------------------------------------------------------------------------------------------------
+# Added 2026-10-30 (the internal benchmark plan, Gap A1). Three of the five tasks had no entry at
+# all, so `frozen_baselines.yaml` could not serve as the single source of truth a benchmark needs.
+# Every figure below is traced to a named document and every checkpoint carries a sha256 computed
+# on the machine that holds it.
+# ------------------------------------------------------------------------------------------------
+
+reach:
+  status: baseline, not frozen -- Reach has no stabilisation gate of its own yet
+  classification: canonical          # early checkpoint @150, not the maximum; quote only with the also_measured curve (caveat:)
+  plant: hsrb4s_fixed_base             # base welded at odom_root_link; torso held at 0 (N32)
+  task: HSR-Reach-v0
+  play_task: HSR-Reach-Play-v0
+  hsrc_eval_task: HSR-Reach-HSRC-Play-v0
+  hsrc_transfer:                     # B2a, the internal benchmark plan; frozen checkpoints, evaluation only
+    classification: historical       # HSR-C-v1 figure (hsrc1s); retained as measured
+    measured: 2026-10-30
+    jobs: [586]
+    machine: reference-node
+    commit: 86f21f6
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    hsrb4s_rerun_per_seed: {42: 0.88, 43: 0.83, 44: 0.90}   # reproduces the recorded figure exactly
+    hsrc1s_per_seed: {42: 0.90, 43: 0.87, 44: 0.86}
+    hsrc1s_mean_sd: [0.877, 0.021]
+    paired_diff_mean_sd: [+0.007, 0.042]                    # C - B; t = +0.28, df 2; 1 of 3 seeds lose
+    command_box_beyond_threshold: {hsrb4s: 0.017, hsrc1s: 0.046}   # measure_workspace.py, one seed each
+  agent: HSRReachPPORunnerCfg          # critic.obs_normalization = False (adopted)
+  measured: 2026-09-26
+  trained_on: reference-node
+  iterations: 1000
+  headline_checkpoint: 150
+  evaluation:
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, observation_noise: false}
+    machine: reference-node            # the reference platform
+    success_per_seed: {42: 0.88, 43: 0.83, 44: 0.90}
+    success_mean_sd: [0.870, 0.036]
+    source: an internal record
+    # B4 provenance audit (2026-10-31), recovered from the files themselves:
+    commit: fea7139                    # clean tree; post-30310cf
+    results: reference-node:<lab-store>/HSRLab/outputs/reach9/reach_s4{2,3,4}_it150/results.json
+    jobs: unknown                      # not recorded anywhere found; the commit and files trace it
+  also_measured:
+    at_300: {success_per_seed: {42: 0.88, 43: 0.84, 44: 0.95}, success_mean_sd: [0.890, 0.056]}
+    at_999: {success_per_seed: {42: 0.11, 43: 0.25, 44: 0.49}, success_mean_sd: [0.283, 0.192]}
+  checkpoints:
+    - {seed: 42, path: logs/rsl_rl/hsr_reach/2026-09-26_09-22-27_reach9_s42/model_150.pt,
+       sha256: 9da093bc1d15f8c46da28ea01ab33803bef719cade85958e979239931a02dbdc}
+    - {seed: 43, path: logs/rsl_rl/hsr_reach/2026-09-26_09-22-47_reach9_s43/model_150.pt,
+       sha256: 774e94651f9e22a93df5c3307c16f3492216bb9278354c3727b239aeda9d7fb1}
+    - {seed: 44, path: logs/rsl_rl/hsr_reach/2026-09-26_09-23-07_reach9_s44/model_150.pt,
+       sha256: c69b3bb03b4fa1dbdc6f53f0580fdabd986d8c54ccc41833ecd751561a082e1f}
+  checkpoints_at_300:
+    - {seed: 42, sha256: 3f2097817c184ff58df0e9a23356dfa663e5e12f1a6ce987167d3e0f03f71671}
+    - {seed: 43, sha256: 06d5f48ecefeda43c1e9b916132d020822f5c0934d1af95641ae68b29cbbb988}
+    - {seed: 44, sha256: 8b8479f11041bafa27dcabb4b393f98126c7328c933d56cb542283bbbe77e809}
+  caveat: >
+    THE HEADLINE IS AN EARLY CHECKPOINT ON A NARROW PLATEAU, NOT THE MAXIMUM. 0.870 at 150 and
+    0.890 at 300 (equal within seed noise; 300 is the higher read) fall to 0.283 +/- 0.192 by 999.
+    Quoting 150 alone is defensible only alongside the decay curve, which
+    is why `also_measured` carries 300 and 999 rather than leaving them in prose. The decay is
+    partly diagnosed -- critic observation-normalisation drift, fixed and adopted -- and no critic
+    metric predicts it (an internal record). Benchmark tables must print the curve, not the peak.
+
+pickplace_fulldep:
+  status: >
+    THE DEPLOYMENT CONFIGURATION, and the one every cross-variant result is measured on
+    (internal note sim_to_real_critical_path sections 0b, 0c, 0d). Not frozen: it is still the subject of
+    open experiments.
+  # ablation: a deployment configuration of PickPlace, not the task's headline (that is
+  # pickplace_ema unless the maintainers decide otherwise -- an internal record, sec. 6).
+  classification: ablation
+  plant: hsrb4s_fixed_base
+  task: HSR-PickPlace-FullyDeployable-v0
+  hsrc_eval_task: HSR-PickPlace-FullyDeployable-HSRC-Play-v0
+  play_task: HSR-PickPlace-FullyDeployable-Play-v0
+  measured: 2026-10-08
+  trained_on: [reference-node, lab-node-2]   # seeds 42-47 and 48-50; NO SHARED FILESYSTEM
+  iterations: 3000
+  evaluation:
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, stochastic_gripper: true}
+    # CORRECTED by the B4 audit (2026-10-31). This field read `reference-node` for all nine seeds.
+    # The results.json files say otherwise: seeds 48-50 were evaluated on lab-node-2 (their
+    # checkpoints live there and no copy or result for them exists on reference-node), so this
+    # figure is NOT reference-node-only and does not meet Policy B as recorded. Same commit and
+    # protocol on both nodes; the Grasp DR checkpoints replay identically on the two nodes
+    # (grasp_dr.evaluation), which makes a node effect unlikely but is not a PickPlace measurement.
+    machine: [reference-node, lab-node-2]
+    machine_by_seed: {42: reference-node, 43: reference-node, 44: reference-node,
+                      45: reference-node, 46: reference-node, 47: reference-node,
+                      48: lab-node-2, 49: lab-node-2, 50: lab-node-2}
+    commit: 1941a7b                    # recovered from results.json; clean tree on both nodes
+    results: <node>:<lab-store>/HSRLab/outputs/fulldep/2026-10-08_*_fulldep_s<seed>_sg/results.json
+    success_per_seed: {42: 0.55, 43: 0.64, 44: 0.53, 45: 0.72, 46: 0.62, 47: 0.76,
+                       48: 0.01, 49: 0.87, 50: 0.76}
+    success_mean_sd: [0.6067, 0.2489]
+    source: internal note sim_to_real_critical_path section 0b
+  excludes:
+    latency: >
+      DELIBERATELY EXCLUDED and this is the largest known gap, not an oversight.
+      pickplace_env_cfg.py states why: latency costs -0.345 at 33 ms and -0.203 at 17 ms, and the
+      measured base-path onset on hardware is 17-37 ms at the wheel joints (threshold-dependent) and
+      52-54 ms at the chassis gyro (internal note hardware_latency_reconciliation; the earlier '~40 / ~57 ms'
+      had no reproducible source). The arm path was never measured. Any quotation of 0.6067 must carry this.
+  cross_variant:
+    # The headline result. Same nine checkpoints, evaluated unchanged on the hsrc1s plant.
+    # historical: HSR-C-v1 (hsrc1s) AND pre-N42 (the HSR-C config dropped the arm's
+    # velocity_limit_sim until 86f21f6). Retained as measured, never restated.
+    # B4 audit: commit cabf20b, outputs/gap_hsrc/*_fulldep_s<seed>_sg/results.json; seeds 42-47 on
+    # reference-node, 48-50 on lab-node-2 (same split as above). Per-seed values match.
+    classification: historical
+    hsrc1s_frozen_transfer:
+      success_per_seed: {42: 0.31, 43: 0.76, 44: 0.11, 45: 0.30, 46: 0.50, 47: 0.62,
+                         48: 0.00, 49: 0.82, 50: 0.53}
+      success_mean_sd: [0.4389, 0.2806]
+      paired_difference: -0.1678
+      paired_sd: 0.1806
+      paired_t: -2.787          # critical 2.306 at df 8
+      worse_on: 8               # of 9 seeds; sign test p = 0.039
+      mechanism: >
+        HSR-C loses 0.17 rad of wrist_flex lower travel (-1.75 vs -1.92); the ready posture sits at
+        -1.57, leaving 0.18 rad of reach-down margin against HSR-B's 0.35. 38 of 100 HSR-C grasps
+        pin against the limit, with no other joint saturating on either robot. Predicted from the
+        URDF before measurement. NOT an asset defect -- Toyota's number for the real robot.
+      confound: >
+        Geometry and action rescaling are superimposed: the arm action rescales to whatever joint
+        limits are present at runtime. The decomposition is owed (plan B2c).
+    hsrc1s_finetuned_500: {success_mean_sd: [0.4956, 0.3175]}
+    hsrc1s_from_scratch:   {success_mean_sd: [0.5356, 0.2410]}
+    read: >
+      NONE of the three adaptation routes separates from any other. The supportable output is a
+      RANGE, 0.44-0.54, and no route can be recommended over another on this evidence. Retrain
+      comparisons are underpowered by ~2x at n = 9 (paired sd ~0.40 vs the frozen design's 0.1806);
+      detecting 0.168 that way needs ~45 seeds.
+  checkpoints:
+    - {seed: 42, machine: reference-node, path: logs/rsl_rl/hsr_pickplace/2026-10-08_11-24-00_fulldep_s42/model_2999.pt,
+       sha256: e2b8d752ede4db00bae0677f9d08aae2e5d7ad3c7ec538d5e3be967a0968fc1a}
+    - {seed: 43, machine: reference-node, path: logs/rsl_rl/hsr_pickplace/2026-10-08_11-24-20_fulldep_s43/model_2999.pt,
+       sha256: 312346fd407d40beaec61257a227b1440d6512205deb81da3a9ef63af4cba291}
+    - {seed: 44, machine: reference-node, path: logs/rsl_rl/hsr_pickplace/2026-10-08_11-24-40_fulldep_s44/model_2999.pt,
+       sha256: 30ce802f0ab5cc4589275ca6398569383b746a82aeffbf405676bacb340f593e}
+    - {seed: 45, machine: reference-node, path: logs/rsl_rl/hsr_pickplace/2026-10-08_11-24-00_fulldep_s45/model_2999.pt,
+       sha256: 78c85a7add4739f7e3921d3e6f53fb371030034fd003d086ea842e692aacb919}
+    - {seed: 46, machine: reference-node, path: logs/rsl_rl/hsr_pickplace/2026-10-08_11-24-20_fulldep_s46/model_2999.pt,
+       sha256: 75c74ed8a6248f8b101d05ea99e6c97c5680e7238973cbe95dbfe700a1e302f1}
+    - {seed: 47, machine: reference-node, path: logs/rsl_rl/hsr_pickplace/2026-10-08_11-24-40_fulldep_s47/model_2999.pt,
+       sha256: 309b050fb634aefe645acc5248d2fa3a4e1a338d1b416f47c29006377223c056}
+    - {seed: 48, machine: lab-node-2, sha256: 0d3f4be6300ee6a3da6f96eb819d4f8ff0d5000111ea3a3a11fc57e199103bf8}
+    - {seed: 49, machine: lab-node-2, sha256: 740d292cd511235b31a3385568b9632a9a85665f342e4b43dad448d96a9a16fd}
+    - {seed: 50, machine: lab-node-2, sha256: bd9cb8ba26dcda78e43f71da00eb45b373a48ca88cfb2db4f0475c4c30a21939}
+
+pickplace_ema:
+  status: >
+    The HISTORICAL PickPlace headline, and the figure an internal record quotes for
+    "PickPlace". PROVENANCE RECOVERED 2026-10-30 from the reference node: per-seed values,
+    checkpoint paths, sha256s and the evaluating machine are all below, and the recorded
+    0.601 +/- 0.155 reproduces exactly from them. One gap remains -- the UNFILTERED CONTROL arm
+    that the paired difference is measured against is still summary-only; see
+    control_unfiltered_provenance: below. Quote the EMA figure freely; quote the +0.189 paired
+    difference only with that caveat.
+  # canonical (B4, 2026-10-31): it is the PickPlace figure README.md and an internal record
+  # quote, measured post-30310cf and post-cd8a8cf on the reference node with complete per-seed
+  # provenance. "HISTORICAL" in `status:` above means "longest-standing", not this class. Which
+  # PickPlace configuration is the headline has never been decided the way BENCH-A8 decided Grasp;
+  # if pickplace_fulldep were chosen, the two classifications swap (an internal record).
+  classification: canonical
+  plant: hsrb4s_fixed_base
+  task: HSR-PickPlace-DGCN-FreeGraspEMAFloor-v0       # train; env HSRPickPlaceFreeGraspEMAEnvCfg
+  eval_task: HSR-PickPlace-DGCN-FreeGraspEMA-Play-v0   # as recorded in every results.json below
+  task_id_was_wrong_until_2026_10_30: >
+    This entry read `task: HSR-PickPlace-EMA-LongHorizon-v0` when it was first written on
+    2026-10-30. That id shares the EMA ENVIRONMENT but not the AGENT: it is the gamma = 0.998
+    discount arm. The recovered run configs carry gamma = 0.99 and
+    FlooredGaussianBernoulliDistribution(open_probability_floor = 0.001), which is
+    HSRPickPlaceDiscreteGripperFloorCriticNormPPORunnerCfg, so the arm is the plain
+    FreeGraspEMAFloor one -- confirmed independently by the internal job log jobs 230/231, which name
+    that id for runs ema_s45..s50. The long-horizon arm's own 6-seed read is 0.3017 +/- 0.2346
+    (outputs/pp_emalh on lab-node-2), so the mistake would have attributed a 0.30 arm's id to a
+    0.60 arm's number.
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50]
+  evaluation:
+    protocol: {episodes: 100, num_envs: 16, seed: 1000, stochastic_gripper: true}
+    machine: reference-node                 # the reference node; seeds 42-44 were copied here
+    success_per_seed:
+      {42: 0.73, 43: 0.46, 44: 0.59, 45: 0.67, 46: 0.77, 47: 0.65, 48: 0.26, 49: 0.65, 50: 0.63}
+    success_mean_sd: [0.6011, 0.1549]       # recomputed from the nine values above
+    knock_before_grasp_per_seed:
+      {42: 0.89, 43: 0.66, 44: 0.95, 45: 0.86, 46: 0.80, 47: 0.89, 48: 0.97, 49: 0.84, 50: 0.91}
+    knock_rate: 0.8633                      # WORSE than the unfiltered control's 0.789
+    source: >
+      outputs/pp_emactl_n1/*_emaN1_s4{2,3,4}_it2999_sg/results.json (seeds 42-44) and
+      outputs/pp_ema9/ema_s4{5,6,7}_sg, ema_s4{8,9}_sg, ema_s50_sg/results.json (seeds 45-50),
+      all on reference-node. Each file records task, checkpoint, protocol and platform.
+    commit: {42: 377ef81, 43: 377ef81, 44: 377ef81, 45: af337c7, 46: af337c7, 47: af337c7,
+             48: af337c7, 49: af337c7, 50: af337c7}   # B4 audit, from results.json; clean trees
+  checkpoints:                              # sha256 computed on reference-node, 2026-10-30
+    - {seed: 42, path: logs/rsl_rl/hsr_pickplace/2026-09-22_09-4X-XX_emaN1_s42/model_2999.pt,
+       sha256: 5c99744f65b535cbbf09485dc98f67c9596e4c2610dae011607993eca6a4cc95}
+    - {seed: 43, path: logs/rsl_rl/hsr_pickplace/2026-09-22_09-4X-XX_emaN1_s43/model_2999.pt,
+       sha256: ea2b53fa749ad55b0a3025b18d3f71cde0ebe7e1c51cd11430b3f4c80ba54ab4}
+    - {seed: 44, path: logs/rsl_rl/hsr_pickplace/2026-09-22_09-4X-XX_emaN1_s44/model_2999.pt,
+       sha256: e82c5613b8156ca8b421f8223a182f62eca548be5fb159f3ed17779f1c454dec}
+    - {seed: 45, path: logs/rsl_rl/hsr_pickplace/2026-09-25_11-16-46_ema_s45/model_2999.pt,
+       sha256: 72f0b6dd9095f97c984a2d35aeb11b30e110d0f00b18e489e32922e0d5090ea5}
+    - {seed: 46, path: logs/rsl_rl/hsr_pickplace/2026-09-25_11-17-06_ema_s46/model_2999.pt,
+       sha256: 3571bc90f701574df1e4541f55b36ca0387eeebccdb0358bea7bda118ffc2441}
+    - {seed: 47, path: logs/rsl_rl/hsr_pickplace/2026-09-25_11-17-26_ema_s47/model_2999.pt,
+       sha256: af94dab71430edb3c8c87411e958efa2e90d5bfddda58a9a2ccf84065a8b79fa}
+    - {seed: 48, path: logs/rsl_rl/hsr_pickplace/2026-09-25_11-16-46_ema_s48/model_2999.pt,
+       sha256: ead8e9157fb0778a930ac9d0cd37a3954b17a4f801ba3cc1371516080dbc8487}
+    - {seed: 49, path: logs/rsl_rl/hsr_pickplace/2026-09-25_11-17-06_ema_s49/model_2999.pt,
+       sha256: 0bcf157b563b433a97a7ecfa2a9f185a20870d66336fa6844e60c035cbd7843f}
+    - {seed: 50, path: logs/rsl_rl/hsr_pickplace/2026-09-25_11-17-26_ema_s50/model_2999.pt,
+       sha256: d373f46d8c8b809cbaf0917253729943ca89efd88b8a40ec39ae830cf9aae492}
+  checkpoint_note: >
+    Seeds 42-44 live in directories whose timestamps are literally `09-4X-XX`: they were copied
+    from a secondary node to the reference node for job 216, which removed the machine confound (the copies
+    reproduced a secondary node to the decimal). The placeholder in the directory name is a copying artefact,
+    not a corrupted log.
+  control_unfiltered:
+    classification: ablation         # the unfiltered control arm; summary-only (see below)
+    success_mean_sd: [0.412, 0.235]
+    paired_difference: +0.189      # SE 0.091, t = 2.08 on 8 df, one-sided p ~ 0.035
+    better_on: 6                   # of 9 seeds; sign test p = 0.25
+    knock_rate: 0.789
+  control_unfiltered_provenance: >
+    STILL SUMMARY-ONLY. A sweep of every results.json under outputs/ on BOTH nodes on 2026-10-30
+    found no 9-seed non-EMA PickPlace group whose mean and sd match 0.412 +/- 0.235; the one near
+    match (outputs/pp_emavl, 0.39 +/- 0.2358) is three seeds of the velocity-limit arm and is a
+    coincidence. So the EMA arm's nine values are now checkable and the control's are not, which
+    means the +0.189 paired difference, its SE, its t and the 6-of-9 sign count cannot currently be
+    recomputed. Recovering them is an evaluation-only re-run of the control checkpoints.
+  supportable: >
+    The halved variance and the absence of a dead seed -- NOT the mean gain, which is better on only
+    6 of 9 seeds with a sign test at p = 0.25. Seed 48 at 0.26 is the weakest and is the same seed
+    that collapses to 0.01 on the FullyDeployable arm.
+  not_a_discrepancy_with_fulldep: >
+    0.601 +/- 0.155 (this entry) and 0.6067 +/- 0.2489 (pickplace_fulldep) are TWO CONFIGURATIONS,
+    not two readings of one number. Their means agree to 0.006 while their SDs differ by 60 %,
+    because fulldep carries a collapsed seed (48 at 0.01) and this arm does not -- here the same
+    seed 48 is the weakest at 0.26, which is low but alive. The near-identical means are a
+    coincidence that has already caused confusion; state the configuration, always.
+
+mobile_pickplace_v2:
+  status: >
+    NO ENTRY POSSIBLE YET. V2 -- the hardware-faithful base mechanism, as against V1's abstract
+    planar base -- has no evaluated multi-seed baseline recorded anywhere in the tree as of
+    2026-10-30. internal note base_v2 states only the PREDICTION that "V2's success rate should be lower
+    than V1's, and a lower number with physically realisable motion is the better result".
+  classification: no-result            # carries no figure; permitted only on such an entry
+  plant: hsrb_base_v2                  # see internal note base_v2, internal note hsr_base_audit
+  blocked_on: >
+    MPP-DECIDE, the open user decision about what MobilePickPlace is for, now that six hypotheses
+    are refuted and the cause is task geometry. No MobilePickPlace compute until that is answered.
+  do_not_confuse_with: >
+    mobile_pickplace_v1 above is FROZEN, runs on the abstract planar base, is NOT sim-to-real
+    validated, and must never be retrained, never have its asset regenerated, and never have its
+    checkpoints run against the V2 robot and reported as V1.
+
+pickplace_n45_physical_limits:
+  # N45-Eval (the internal benchmark plan, pre-registered at 0399ff6): the frozen speed-limited PickPlace
+  # policies and the canonical EMA policy on the original limit model (-v0: arm_lift at the unit-error
+  # 11.459) and the corrected physical-limit model (-v1: arm_lift 0.2 m/s). Verdict MATERIAL.
+  classification: physical-fidelity-only
+  plant: hsrb4s_fixed_base
+  measured: 2026-10-31
+  jobs: [614-642]
+  machine: reference-node
+  commit: f80bc91
+  protocol: {name: paper-v0.1, episodes: 100, num_envs: 16, seed: 1000, gripper: sampled}
+  results_root: reference-node:<lab-store>/HSRLab_bench/outputs/v01/n45
+  vellim:
+    tasks: [HSR-PickPlace-EMA-VelLimit-Play-v0, HSR-PickPlace-EMA-VelLimit-Play-v1]
+    v0_per_seed: {42: 0.15, 43: 0.54, 44: 0.65, 45: 0.48, 46: 0.53, 47: 0.79, 48: 0.45, 49: 0.13, 50: 0.59}
+    v0_mean_sd: [0.479, 0.217]
+    v1_per_seed: {42: 0.11, 43: 0.07, 44: 0.25, 45: 0.06, 46: 0.15, 47: 0.04, 48: 0.13, 49: 0.08, 50: 0.17}
+    v1_mean_sd: [0.118, 0.066]
+    paired_diff_mean_sd: [-0.361, 0.216]       # v1 - v0
+  deployable:
+    tasks: [HSR-PickPlace-Deployable-Play-v0, HSR-PickPlace-Deployable-Play-v1]
+    v0_per_seed: {42: 0.13, 43: 0.59, 44: 0.35, 45: 0.26, 46: 0.14, 47: 0.40, 48: 0.24, 49: 0.45, 50: 0.61}
+    v0_mean_sd: [0.352, 0.177]
+    v1_per_seed: {42: 0.04, 43: 0.44, 44: 0.12, 45: 0.01, 46: 0.09, 47: 0.02, 48: 0.01, 49: 0.02, 50: 0.31}
+    v1_mean_sd: [0.118, 0.154]
+    paired_diff_mean_sd: [-0.234, 0.126]       # v1 - v0
+  staged:
+    tasks: [HSR-PickPlace-DeployableStaged-Play-v0, HSR-PickPlace-DeployableStaged-Play-v1]
+    v0_per_seed: {42: 0.69, 43: 0.71, 44: 0.71, 45: 0.39, 46: 0.20, 47: 0.67, 48: 0.69, 49: 0.33, 50: 0.66}
+    v0_mean_sd: [0.561, 0.198]
+    v1_per_seed: {42: 0.06, 43: 0.32, 44: 0.29, 45: 0.17, 46: 0.01, 47: 0.18, 48: 0.45, 49: 0.08, 50: 0.28}
+    v1_mean_sd: [0.204, 0.143]
+    paired_diff_mean_sd: [-0.357, 0.146]       # v1 - v0
+  fully_deployable:
+    tasks: [HSR-PickPlace-FullyDeployable-Play-v0, HSR-PickPlace-FullyDeployable-Play-v1]
+    v0_per_seed: {42: 0.55, 43: 0.64, 44: 0.53, 45: 0.72, 46: 0.62, 47: 0.76, 48: 0.01, 49: 0.87, 50: 0.76}
+    v0_mean_sd: [0.607, 0.249]
+    v1_per_seed: {42: 0.04, 43: 0.38, 44: 0.02, 45: 0.19, 46: 0.00, 47: 0.08, 48: 0.00, 49: 0.26, 50: 0.05}
+    v1_mean_sd: [0.113, 0.134]
+    paired_diff_mean_sd: [-0.493, 0.224]       # v1 - v0
+  ema_canonical_policy:              # trained with no arm ceiling; descriptive
+    tasks: [HSR-PickPlace-DGCN-FreeGraspEMA-Play-v0, HSR-PickPlace-EMA-VelLimit-Play-v0, HSR-PickPlace-EMA-VelLimit-Play-v1]
+    own_per_seed: {42: 0.73, 43: 0.46, 44: 0.59, 45: 0.67, 46: 0.77, 47: 0.65, 48: 0.26, 49: 0.65, 50: 0.63}
+    own_mean_sd: [0.601, 0.155]
+    v0_per_seed: {42: 0.69, 43: 0.46, 44: 0.56, 45: 0.66, 46: 0.70, 47: 0.62, 48: 0.25, 49: 0.63, 50: 0.65}
+    v0_mean_sd: [0.580, 0.144]
+    v1_per_seed: {42: 0.25, 43: 0.04, 44: 0.07, 45: 0.16, 46: 0.19, 47: 0.24, 48: 0.00, 49: 0.00, 50: 0.26}
+    v1_mean_sd: [0.134, 0.108]
+    v1_minus_own_mean_sd: [-0.467, 0.117]
+
+n45_reach_grasp_exposure:
+  # internal note n45_reach_grasp_exposure_plan, pre-registered at 5003fff; run at da7754e, jobs 653-654.
+  # Canonical frozen Reach and Grasp DR on -v0 vs -v1 (arm_lift 0.2 m/s). Both category A (negligible).
+  classification: physical-fidelity-only
+  plant: hsrb4s_fixed_base
+  measured: 2026-10-31
+  machine: reference-node
+  commit: da7754e
+  protocol: {name: paper-v0.1, episodes: 100, num_envs: 16, seed: 1000, gripper: deterministic}
+  reach:
+    tasks: [HSR-Reach-Play-v0, HSR-Reach-Play-v1]
+    v0_per_seed: {42: 0.88, 43: 0.83, 44: 0.90}
+    v0_mean_sd: [0.870, 0.036]
+    v1_per_seed: {42: 0.76, 43: 0.83, 44: 0.89}
+    v1_mean_sd: [0.827, 0.065]
+    paired_diff_mean_sd: [-0.043, 0.067]       # v1 - v0; category A
+  grasp_dr:
+    tasks: [HSR-Grasp-G5-Play-v0, HSR-Grasp-G5-Play-v1]
+    v0_per_seed: {42: 0.84, 43: 0.83, 44: 0.67}
+    v0_mean_sd: [0.780, 0.095]
+    v1_per_seed: {42: 0.69, 43: 0.82, 44: 0.75}
+    v1_mean_sd: [0.753, 0.065]
+    paired_diff_mean_sd: [-0.027, 0.116]       # v1 - v0; category A
